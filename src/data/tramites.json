@@ -1,0 +1,98 @@
+[
+  {
+    "titulo": "Admisión Automática",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-admision-automatica"
+  },
+  {
+    "titulo": "Aval de Asignaturas Definitivas Movilidad Saliente",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-aval-de-asignaturas-definitivas-movilidad-saliente"
+  },
+  {
+    "titulo": "Cambio de Tutor",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-cambio-de-tutor"
+  },
+  {
+    "titulo": "Cancelación de Asignatura(s)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-cancelacion-de-asignatura-s"
+  },
+  {
+    "titulo": "Cancelación del Periodo Académico",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-cancelacion-del-periodo-academico"
+  },
+  {
+    "titulo": "Carga Inferior a la Mínima",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-carga-inferior-a-la-minima"
+  },
+  {
+    "titulo": "Devolución de Dinero",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-devolucion-de-dinero"
+  },
+  {
+    "titulo": "Doble Titulación (misma sede, otra carrera)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-doble-titulacion"
+  },
+  {
+    "titulo": "Doble Titulación Internacional",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-doble-titulacion-internacional"
+  },
+  {
+    "titulo": "Evaluación de Actividad Académica",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-evaluacion-de-actividad-academica"
+  },
+  {
+    "titulo": "Inscripción/Adición de Asignatura(s) y/o Actividad(es)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-inscripcion-adicion-asignatura-s-y-o-actividad-es-academica-s"
+  },
+  {
+    "titulo": "Jurado(s)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-jurado-s"
+  },
+  {
+    "titulo": "Modificación de Actividad Académica",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-modificacion-de-actividad-academica"
+  },
+  {
+    "titulo": "Modificación de Trabajo de Grado (TDG)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-modificacion-de-trabajo-de-grado-tdg"
+  },
+  {
+    "titulo": "Movilidad Interna Entre Sedes",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-movilidad-interna-entre-sedes"
+  },
+  {
+    "titulo": "Práctica Académica Especial (PAE)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-practica-academica-especial-pae"
+  },
+  {
+    "titulo": "Reconocimiento de Asignatura(s)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-reconocimiento-de-asignatura-s"
+  },
+  {
+    "titulo": "Recurso de reposición y/o apelación",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-recurso-de-reposicion-y-o-apelacion"
+  },
+  {
+    "titulo": "Reingreso",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-reingreso"
+  },
+  {
+    "titulo": "Reserva de Cupo Adicional",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-reserva-de-cupo-adicional"
+  },
+  {
+    "titulo": "Retiro de la Universidad",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-retiro-de-la-universidad"
+  },
+  {
+    "titulo": "Trabajo de Grado (TDG)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-trabajo-de-grado-tdg"
+  },
+  {
+    "titulo": "Tránsito (Nivel de Formación Superior POS)",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-transito-nivel-de-formacion-superior-pos"
+  },
+  {
+    "titulo": "Traslado",
+    "url": "https://minas.medellin.unal.edu.co/estudiantes/gestion-de-asuntos-estudiantiles/gae-solicitudes-estudiantiles/gae-solicitud-traslado"
+  }
+]

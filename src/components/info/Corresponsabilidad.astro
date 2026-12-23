@@ -1,0 +1,20 @@
+---
+import Tema from './Tema.astro';
+import Selector from '../Selector.astro';
+const PASOS = [['Busca tu plaza', 'Al iniciar el semestre, por correo o en Bienestar Minas (bloque M4).'], ['Acuerda el horario', 'Eliges biblioteca, sala de cómputo o eventos, sin cruzarte con clase.'], ['Firma la planilla', 'Registras cada hora con la firma de tu supervisor.'], ['Queda a paz y salvo', 'Tu supervisor lo reporta a Bienestar y puedes renovar el apoyo.']];
+---
+<Tema id="corresponsabilidad" titulo="Horas de corresponsabilidad" clave="¿Recibes apoyo de Bienestar? Devuelves *desde 16 horas*."
+  puntos={[
+    ['hand-heart', '¿A quién le toca?', 'A quien tiene apoyo alimentario, residencia o apoyo económico de Bienestar.'],
+    ['triangle-alert', 'Si no cumples, lo pierdes', 'Sin las horas al cierre del periodo, te quitan el apoyo el semestre siguiente.'],
+  ]}
+  consejo="Empieza en las primeras semanas. En finales no vas a tener tiempo."
+  enlace={{ texto: 'Bienestar Medellín', url: 'https://bienestar.medellin.unal.edu.co/' }}>
+  <div class="escena horas-j" id="horas">
+    <Selector nombre="apoyo" etiqueta="Tu apoyo" opciones={[{ valor: '16', texto: 'Alimentario: 16 h' }, { valor: '40', texto: 'Residencia: 40 h' }]} />
+    <div class="cuadros" aria-hidden="true">{Array.from({ length: 40 }, () => <i></i>)}</div>
+    <div class="campo"><label for="ritmo">Horas por semana <output for="ritmo">2</output></label><input id="ritmo" type="range" min="1" max="6" value="2" /></div>
+    <p class="respuesta" id="horas-t" aria-live="polite"><b>Terminas en la semana 8.</b> Te sobran 8 semanas del semestre.</p>
+  </div>
+  <ol class="cuatro">{PASOS.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ol>
+</Tema>

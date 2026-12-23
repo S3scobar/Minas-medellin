@@ -1,0 +1,30 @@
+---
+import Tema from './Tema.astro';
+import Icono from '../Icono.astro';
+const MATERIAS = [['Cálculo', 4, 3.6], ['Física', 3, 2.8], ['Electiva', 2, 4.5]];
+---
+<Tema id="papa" titulo="PAPA y notas" clave="Por debajo de *3.0* pierdes el cupo."
+  puntos={[
+    ['calculator', 'Pesa por créditos', 'Una materia de 4 créditos mueve tu promedio el doble que una de 2.'],
+    ['repeat', 'Repetir no borra', 'La nota vieja se queda. Al aprobar la materia, las dos siguen contando.'],
+    ['star', 'Estímulo por promedio', 'Los 15 mejores promedios de cada programa quedan exentos del pago de la matrícula siguiente, con mínimo 10 créditos inscritos.'],
+  ]}
+  enlace={{ texto: 'Estatuto Estudiantil', url: 'https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=34983' }}>
+  <div class="escena papa" id="papa-j">
+    <div class="papa__g">
+      <p class="mini">Arrastra cada columna. Su ancho son los créditos y su altura, la nota.</p>
+      <div class="papa__m">
+        {[...MATERIAS, ['Repetida', 4, 4.2]].map(([nombre, creditos, nota], i) => (
+          <label class="col" style={`--c:${creditos};--v:${nota / 5}`} data-creditos={creditos} hidden={i === 3} data-repite={i === 3 ? '' : undefined}>
+            <span class="col__a"><i></i><output>{nota.toFixed(1)}</output><input type="range" min="0" max="5" step="0.1" value={nota} aria-label={`Nota de ${nombre}, ${creditos} créditos`} /></span>
+            <span class="col__n"><b>{nombre}</b>{creditos} créditos</span>
+          </label>
+        ))}
+        <span class="papa__min" aria-hidden="true"><em>3.0</em></span>
+        <span class="papa__linea" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="boton boton--claro" id="papa-repite" aria-pressed="false"><Icono nombre="repeat" px={18} /><span>Repetir Cálculo</span></button>
+    </div>
+    <div class="papa__r" aria-live="polite"><p>Tu PAPA</p><span class="num" id="papa-n">3.5</span><p id="papa-t">Sigues en la Universidad.</p></div>
+  </div>
+</Tema>

@@ -1,0 +1,33 @@
+---
+import Tema from './Tema.astro';
+import Selector from '../Selector.astro';
+import cal from '../../data/calendario.json';
+
+// La línea va del 24 de agosto al 20 de diciembre de 2026. Al cargar otro semestre en calendario.json, cambia estas dos fechas.
+const INICIO = '2026-08-24', FIN = '2026-12-20';
+const t = (f) => Date.parse(f), pos = (f) => ((t(f) - t(INICIO)) / (t(FIN) - t(INICIO))) * 100;
+const corta = (f) => new Date(`${f}T12:00:00Z`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', '').replace(' de ', ' ').replace('sept', 'sep');
+const meses = ['2026-09-01', '2026-10-01', '2026-11-01', '2026-12-01'].map((f) => ({ x: pos(f), n: new Date(`${f}T12:00:00Z`).toLocaleDateString('es-CO', { month: 'short', timeZone: 'UTC' }).replace('.', '').replace('sept', 'sep') }));
+const grupos = cal.grupos.map((g) => ({ ...g, conFecha: g.filas.filter((f) => f.fin), sinFecha: g.filas.filter((f) => !f.fin) }));
+---
+<Tema id="calendario" titulo={`Calendario ${cal.periodo}`} clave="Cancelar al inicio es gratis. Después, *te cuesta créditos*." enlace={{ texto: 'Fechas oficiales', url: cal.fuente.url }}
+  consejo="El conteo usa la fecha de hoy en Colombia. Confirma siempre en la fuente oficial. Las fechas de 2027-1S van aquí cuando la Universidad las publique.">
+  <div class="escena cal" id="cal" data-inicio={INICIO} data-fin={FIN}>
+    <Selector nombre="cal" etiqueta="Tipo de fecha" opciones={[{ valor: 'academico', texto: 'Del semestre' }, { valor: 'solicitudes', texto: 'Solicitudes' }]} />
+    <div class="cal__detalle" aria-live="polite"><b id="cal-cuando">Toca una fecha</b><p><span id="cal-que">Aquí ves cuándo abre, cuándo cierra y cuánto falta.</span> <strong id="cal-estado"></strong></p></div>
+    {grupos.map((g, i) => (
+      <div class="cal__g" data-grupo={g.id} hidden={i !== 0}>
+        <div class="cal__meses" aria-hidden="true">{meses.map((m) => <span style={`left:${m.x}%`}>{m.n}</span>)}</div>
+        <ul>
+          {g.conFecha.map((f, j) => (
+            <li><button type="button" data-inicio={f.inicio} data-fin={f.fin} data-cuando={f.inicio ? `${corta(f.inicio)} → ${corta(f.fin)}` : corta(f.fin)} data-nota={[f.aplica !== cal.periodo && f.aplica && `Para ${f.aplica}.`, f.nota && `${f.nota}.`].filter(Boolean).join(' ')}>
+              <span class="cal__n">{f.actividad}{f.aplica && f.aplica !== cal.periodo && ` (${f.aplica})`}</span>
+              <span class="cal__v"><i class={f.inicio ? 'barrita' : 'punto'} style={`${f.inicio ? `left:${pos(f.inicio)}%;right:${100 - pos(f.fin)}%` : `left:${pos(f.fin)}%`};--j:${j}`}></i></span>
+            </button></li>
+          ))}
+        </ul>
+        {g.sinFecha.length > 0 && <p class="mini">Sin fecha fija: {g.sinFecha.map((f) => f.actividad.toLowerCase() + (f.nota ? ` (${f.nota})` : '')).join(', ')}.</p>}
+      </div>
+    ))}
+  </div>
+</Tema>

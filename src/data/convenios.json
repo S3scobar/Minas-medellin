@@ -1,0 +1,330 @@
+[
+  {
+    "id": "kiro",
+    "nombre": "Kiro (AWS)",
+    "tipo": "convenio",
+    "categoria": "Inteligencia artificial",
+    "icono": "bot",
+    "resumen": "1 año gratis de programación con IA (1.000 créditos/mes) de AWS para estudiantes UNAL.",
+    "pasos": [
+      {
+        "titulo": "Entra a Kiro for Students",
+        "texto": "Ingresa al portal oficial para estudiantes en kiro.dev/students desde tu navegador web."
+      },
+      {
+        "titulo": "Inicia sesión o crea tu cuenta",
+        "texto": "Accede con tu cuenta de AWS Builder ID o con GitHub asegurándote de usar tu correo institucional @unal.edu.co."
+      },
+      {
+        "titulo": "Verifica tu estatus estudiantil con SheerID",
+        "texto": "Haz clic en el banner de elegibilidad («Kiro Students»). Busca y selecciona «Universidad Nacional de Colombia», diligencia tus datos y confirma con tu correo universitario."
+      },
+      {
+        "titulo": "Confirma la activación de tus 1.000 créditos mensuales",
+        "texto": "Una vez aprobada la validación en segundos, tu cuenta quedará vinculada al convenio por 12 meses con 1.000 créditos renovables cada mes."
+      },
+      {
+        "titulo": "Instala Kiro y sigue el videotutorial",
+        "texto": "Descarga la aplicación de Kiro y consulta el videotutorial oficial para aprender paso a paso a crear especificaciones y generar proyectos con IA."
+      }
+    ],
+    "enlace": {
+      "texto": "Activar Kiro for Students",
+      "url": "https://kiro.dev/students"
+    }
+  },
+  {
+    "id": "coursera",
+    "nombre": "Coursera",
+    "tipo": "convenio",
+    "categoria": "Cursos en línea",
+    "icono": "graduation-cap",
+    "resumen": "Cursos y programas en línea para estudiantes activos, docentes y administrativos, con tu correo @unal.edu.co.",
+    "pasos": [
+      {
+        "titulo": "Entra al enlace oficial del convenio",
+        "texto": "Abre la dirección del convenio. También puedes usar el botón «Join Now» del correo de invitación de la Universidad Nacional + Coursera."
+      },
+      {
+        "titulo": "Regístrate o inicia sesión con tu correo @unal.edu.co",
+        "texto": "Si es tu primer ingreso con el correo UNAL, elige la opción de registro; si ya eres usuario del convenio, inicia sesión. Si Coursera te pregunta, elige «usuario nuevo» o «usuario existente» y usa siempre el correo institucional. Si eres usuario nuevo, revisa que el correo esté bien escrito: según el instructivo, la contraseña inicial es la misma de tu correo institucional."
+      },
+      {
+        "titulo": "Verifica tu correo si te lo piden",
+        "texto": "Abre tu bandeja de entrada, busca el mensaje de Coursera, confirma la dirección y cierra la ventana que aparece después."
+      },
+      {
+        "titulo": "Vuelve a entrar al convenio y únete al programa",
+        "texto": "Ingresa de nuevo con el enlace oficial. Si aparece una ventana emergente, confirma con «Unirse al programa»."
+      },
+      {
+        "titulo": "Comprueba que estás dentro del convenio",
+        "texto": "Debes ver tu nombre arriba a la derecha, el escudo de la Universidad Nacional arriba a la izquierda y, en la imagen principal, el texto «Coursera para la Universidad Nacional de Colombia». Si no es así, repite el ingreso con el enlace del convenio."
+      },
+      {
+        "titulo": "Elige tu curso e inscríbete",
+        "texto": "Explora los cursos de la página principal del convenio. Para inglés, revisa «Recomendado por tu organización» y «English Universidad Nacional de Colombia» y elige la oferta de tu interés o la que te recomiende tu docente de inglés o el Centro de Idiomas de tu sede. Luego pulsa para inscribirte y entra con «ir al curso»."
+      }
+    ],
+    "enlace": {
+      "texto": "Entrar al convenio de Coursera",
+      "url": "https://www.coursera.org/programs/coursera-para-la-universidad-nacional-de-colombia-ji3sj"
+    }
+  },
+  {
+    "id": "matlab",
+    "nombre": "MATLAB y Simulink",
+    "tipo": "convenio",
+    "categoria": "Software de cálculo",
+    "icono": "square-function",
+    "resumen": "Licencia de MATLAB y Simulink de la Universidad, disponible a través de MathWorks.",
+    "pasos": [
+      {
+        "titulo": "Abre la página de la Universidad Nacional en MathWorks",
+        "texto": "Usa el botón de abajo. Allí se indica que MATLAB y Simulink están disponibles a través de la licencia de la Universidad."
+      },
+      {
+        "titulo": "Pulsa «Sign in to get started»",
+        "texto": "Es el acceso al centro de licencias. Inicia sesión o crea tu cuenta de MathWorks."
+      },
+      {
+        "titulo": "Sigue las indicaciones de MathWorks para descargar e instalar",
+        "texto": "Una vez dentro, MathWorks te guía con las opciones disponibles para tu licencia. Si necesitas ayuda, consulta la guía de usuario del programa campus."
+      },
+      {
+        "titulo": "Aprende con los recursos gratuitos",
+        "texto": "Los cursos autoguiados de MATLAB Academy y la documentación oficial están en su página."
+      }
+    ],
+    "enlace": {
+      "texto": "Página de la Universidad Nacional en MathWorks",
+      "url": "https://www.mathworks.com/academia/tah-portal/universidad-nacional-de-colombia-31430618.html"
+    }
+  },
+  {
+    "id": "microsoft-365",
+    "nombre": "Microsoft 365 (Office)",
+    "tipo": "convenio",
+    "categoria": "Ofimática y nube",
+    "icono": "file-text",
+    "resumen": "Word, Excel, PowerPoint y más con tu correo institucional. Pasos por confirmar con la Universidad.",
+    "pasos": [
+      {
+        "titulo": "Entra a Microsoft 365 con tu correo institucional",
+        "texto": "Abre el portal de Office (botón de abajo) e inicia sesión con tu correo @unal.edu.co y la contraseña asignada por la Universidad."
+      },
+      {
+        "titulo": "Deja que Microsoft verifique tu elegibilidad",
+        "texto": "En muchos casos se confirma al instante de forma automática. En otros, la verificación de la institución puede tardar hasta un mes; si te queda poco de la prueba de 30 días y no hay respuesta, Microsoft recomienda contactar con atención al cliente."
+      },
+      {
+        "titulo": "Usa las aplicaciones web o descarga las de escritorio",
+        "texto": "Con el plan activo puedes usar Outlook, Word, Excel, PowerPoint y OneNote desde el navegador, y según la licencia instalar las aplicaciones en tus equipos."
+      },
+      {
+        "titulo": "Si no eres elegible, usa la versión gratuita para la web",
+        "texto": "Puedes crear y editar documentos de Word, Excel y PowerPoint con Microsoft 365 para la web, sin depender del plan educativo."
+      }
+    ],
+    "enlace": {
+      "texto": "Portal de Office",
+      "url": "https://portal.office.com"
+    }
+  },
+  {
+    "id": "autodesk",
+    "nombre": "Autodesk",
+    "tipo": "beneficio",
+    "categoria": "Diseño e ingeniería",
+    "icono": "box",
+    "resumen": "Acceso educativo gratuito de un año (renovable) a AutoCAD, Revit, Inventor, Fusion y más.",
+    "pasos": [
+      {
+        "titulo": "Crea tu Autodesk Account",
+        "texto": "Entra a la página «Obtener productos» (botón de abajo) y haz clic en «Introducción» para crear tu cuenta de Autodesk."
+      },
+      {
+        "titulo": "Indica tu institución",
+        "texto": "Inicia sesión, escribe el nombre de tu institución (Universidad Nacional de Colombia) y selecciónala de la lista desplegable. Si no aparece, usa el formulario «¿No encuentras tu institución educativa?»: la validación puede tardar hasta siete días."
+      },
+      {
+        "titulo": "Revisa tus datos antes de verificar",
+        "texto": "Deben coincidir con los del registro de la institución, porque no podrás modificarlos después. Confirma también el tipo de institución seleccionado."
+      },
+      {
+        "titulo": "Pulsa «Verificar»",
+        "texto": "Autodesk comprobará tu elegibilidad."
+      },
+      {
+        "titulo": "Sube documentación si te la piden",
+        "texto": "Debe incluir tu nombre completo (igual al del registro institucional), el nombre completo de la institución y una fecha dentro del período escolar actual. Se aceptan, por ejemplo, el recibo de inscripción o matrícula, la credencial de estudiante, el expediente académico o una carta oficial de la institución. La confirmación suele tardar hasta dos días y no tendrás acceso al software hasta que se confirme."
+      },
+      {
+        "titulo": "Descarga tus productos y renueva cada año",
+        "texto": "Con la elegibilidad confirmada tienes acceso por un año. Al terminar, inicia sesión en «Obtener productos» y haz clic en «Renovar ahora» en el banner: tras confirmar tu elegibilidad, el acceso se extiende otro año."
+      }
+    ],
+    "enlace": {
+      "texto": "Obtener productos de Autodesk (educación)",
+      "url": "https://www.autodesk.com/education/edu-software/overview"
+    }
+  },
+  {
+    "id": "github-education",
+    "nombre": "GitHub Student Developer Pack",
+    "tipo": "beneficio",
+    "categoria": "Desarrollo de software",
+    "icono": "code",
+    "resumen": "Herramientas de desarrollo gratuitas para estudiantes, con una cuenta de GitHub verificada.",
+    "pasos": [
+      {
+        "titulo": "Añade y verifica tu correo @unal.edu.co en GitHub",
+        "texto": "En los ajustes de tu cuenta, agrega tu correo institucional y confírmalo con el mensaje que te llegue, antes de aplicar."
+      },
+      {
+        "titulo": "Ve a «Education benefits» en tu cuenta de GitHub",
+        "texto": "Está en la configuración de tu cuenta."
+      },
+      {
+        "titulo": "Pulsa «Start an application»",
+        "texto": "Se encuentra en la sección «GitHub Education»."
+      },
+      {
+        "titulo": "Completa el formulario y sube tu comprobante",
+        "texto": "Se aceptan, por ejemplo, una foto de tu credencial con fecha de matrícula vigente, tu horario de clases, tu historial académico o una carta de afiliación o verificación de matrícula. Luego pulsa «Submit application»."
+      },
+      {
+        "titulo": "Entra al portal cuando te aprueben",
+        "texto": "Una vez aprobada la solicitud, accede al portal de GitHub Education para usar tus beneficios."
+      }
+    ],
+    "enlace": {
+      "texto": "Cómo aplicar como estudiante (documentación de GitHub)",
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    }
+  },
+  {
+    "id": "jetbrains",
+    "nombre": "JetBrains Student Pack",
+    "tipo": "beneficio",
+    "categoria": "Entornos de programación",
+    "icono": "terminal",
+    "resumen": "IDEs, complementos y cursos de JetBrains para tus estudios.",
+    "pasos": [
+      {
+        "titulo": "Entra a la página oficial del Student Pack",
+        "texto": "Usa el botón de abajo."
+      },
+      {
+        "titulo": "Solicita la licencia con tu correo universitario",
+        "texto": "La guía estudiantil de la UNAL de 2017 indicaba que bastaba crear la cuenta con el correo universitario. Confirma en la página oficial el método de verificación vigente."
+      },
+      {
+        "titulo": "Descarga el IDE que necesites e inicia sesión con tu cuenta de JetBrains",
+        "texto": "La licencia queda asociada a tu cuenta."
+      }
+    ],
+    "enlace": {
+      "texto": "Free JetBrains Student Pack",
+      "url": "https://www.jetbrains.com/academy/student-pack/"
+    }
+  },
+  {
+    "id": "spotify",
+    "nombre": "Spotify Premium Estudiantes",
+    "tipo": "beneficio",
+    "categoria": "Música",
+    "icono": "music",
+    "resumen": "Descuento para estudiantes de educación superior, verificado con SheerID, hasta por 4 años.",
+    "pasos": [
+      {
+        "titulo": "Completa el formulario de verificación de SheerID",
+        "texto": "Empieza desde la página de Premium para Estudiantes de Spotify (botón de abajo) y selecciona tu institución."
+      },
+      {
+        "titulo": "Verifica que estudias allí",
+        "texto": "Inicia sesión en el portal de tu institución o sube un documento que acredite tu inscripción."
+      },
+      {
+        "titulo": "Espera el correo de SheerID",
+        "texto": "Te confirma tu condición de estudiante. El proceso puede tardar varios días."
+      },
+      {
+        "titulo": "Aplica el descuento a tu cuenta",
+        "texto": "Usa el enlace del correo para aplicar el descuento a una cuenta nueva o a una existente."
+      },
+      {
+        "titulo": "Suscríbete a Premium para Estudiantes",
+        "texto": "Vuelve a tu cuenta de Spotify y elige el plan. Recuerda reverificar cada 12 meses."
+      }
+    ],
+    "enlace": {
+      "texto": "Spotify Colombia · Premium para Estudiantes",
+      "url": "https://www.spotify.com/co/student/"
+    }
+  },
+  {
+    "id": "bienestar-auxilios",
+    "nombre": "Auxilios y Apoyos Socioeconómicos (Bienestar Universitario)",
+    "tipo": "auxilio",
+    "categoria": "Gestión y Fomento Socioeconómico",
+    "icono": "hand-heart",
+    "resumen": "Apoyo alimentario, subsidios económicos, bono de transporte y alojamiento estudiantil de Bienestar Universitario Sede Medellín.",
+    "pasos": [
+      {
+        "titulo": "Consulta el cronograma de convocatorias",
+        "texto": "Ingresa a bienestaruniversitario.medellin.unal.edu.co/secciones/gestion-y-fomento al inicio de cada semestre para conocer las fechas de apertura de cada subsidio."
+      },
+      {
+        "titulo": "Ingresa con tu correo institucional",
+        "texto": "Accede al módulo de convocatorias de bienestar en el SIA o en la plataforma institucional designada con tu usuario @unal.edu.co."
+      },
+      {
+        "titulo": "Diligencia el formulario socioeconómico",
+        "texto": "Selecciona los apoyos a los que deseas postularte (alimentario, económico, transporte o alojamiento) y carga los soportes requeridos (facturas de servicios, certificados de ingresos familiares, etc.)."
+      },
+      {
+        "titulo": "Revisa los resultados de adjudicación",
+        "texto": "La Dirección de Bienestar publica las listas oficiales de beneficiarios tras la valoración socioeconómica y visita de trabajadoras sociales si aplica."
+      },
+      {
+        "titulo": "Legaliza el beneficio y cumple tu corresponsabilidad",
+        "texto": "Acepta el auxilio y coordina las horas de corresponsabilidad en el laboratorio de Construcción (Bloque 25), bibliotecas o eventos de la Sede."
+      }
+    ],
+    "enlace": {
+      "texto": "Gestión y Fomento Socioeconómico · Bienestar UNAL Medellín",
+      "url": "https://bienestaruniversitario.medellin.unal.edu.co/secciones/gestion-y-fomento"
+    }
+  },
+  {
+    "id": "alianzas-estrategicas",
+    "nombre": "Alianzas Estratégicas para el Bienestar",
+    "tipo": "auxilio",
+    "categoria": "Gestión y Fomento Socioeconómico",
+    "icono": "handshake",
+    "resumen": "Convenios con ICETEX, Sapiencia, Metro de Medellín y entidades aliadas para financiación, tiquete estudiantil y becas.",
+    "pasos": [
+      {
+        "titulo": "Explora la alianza de tu interés",
+        "texto": "Revisa los requisitos específicos de cada entidad (ICETEX, Sapiencia, Metro de Medellín o Bienestar) y sus fechas de convocatoria semestral."
+      },
+      {
+        "titulo": "Solicita orientación en el Bloque 11A",
+        "texto": "Acude a la oficina de la Sección de Gestión y Fomento Socioeconómico (Edificio de Bienestar, Campus El Volador) o escribe a agestionfse_med@unal.edu.co para recibir asesoría con tu postulación."
+      },
+      {
+        "titulo": "Radica documentos y soportes",
+        "texto": "Diligencia los formularios oficiales de la entidad aliada adjuntando tu certificado de matrícula activa de la UNAL y los soportes socioeconómicos requeridos."
+      },
+      {
+        "titulo": "Legaliza el beneficio",
+        "texto": "Una vez aprobada la postulación, formaliza la entrega o desembolso del apoyo ante la Universidad y la entidad aliada."
+      }
+    ],
+    "enlace": {
+      "texto": "Gestión y Fomento Socioeconómico · Bienestar UNAL Medellín",
+      "url": "https://bienestaruniversitario.medellin.unal.edu.co/secciones/gestion-y-fomento"
+    }
+  }
+]

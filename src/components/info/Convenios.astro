@@ -1,0 +1,28 @@
+---
+import Tema from './Tema.astro';
+import Icono from '../Icono.astro';
+import Selector from '../Selector.astro';
+import convenios from '../../data/convenios.json';
+const TIPOS = [['convenio', 'De la UNAL', 'Se activan con tu correo institucional.'], ['beneficio', 'Estudiantes', 'Los da la empresa: no son convenios de la UNAL.'], ['auxilio', 'Auxilios', 'Apoyos de Bienestar Universitario.']];
+---
+<Tema id="convenios" titulo="Convenios y beneficios" clave="Con tu correo @unal.edu.co *ya tienes* software y cursos gratis.">
+  <div id="conv">
+    <Selector nombre="conv" etiqueta="Tipo" opciones={TIPOS.map(([valor, texto]) => ({ valor, texto }))} />
+    {TIPOS.map(([tipo, , nota], i) => (
+      <div data-grupo={tipo} hidden={i !== 0}>
+        <p class="mini">{nota} Toca uno para ver cómo se activa.</p>
+        <div class="conv">
+          {convenios.filter((c) => c.tipo === tipo).map((c) => (
+            <details name="convenio">
+              <summary><span class="ic"><Icono nombre={c.icono} px={26} /></span><span><b>{c.nombre}</b>{c.resumen}</span><Icono nombre="chevron-down" px={24} /></summary>
+              <div class="conv__d">
+                <ol>{c.pasos.map((p) => <li><b>{p.titulo}</b><p>{p.texto}</p></li>)}</ol>
+                <a class="boton" href={c.enlace.url}>Activar <Icono nombre="external-link" px={18} /></a>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</Tema>

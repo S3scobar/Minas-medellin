@@ -1,0 +1,34 @@
+---
+import Tema from './Tema.astro';
+import Icono from '../Icono.astro';
+const GRUPOS = [
+  ['Acciones afirmativas', 'Tengo una discapacidad registrada, cuido a alguien o represento a la U en un deporte', 'Entran primero quienes tienen discapacidad registrada, deportistas de representación, cuidadores y poblaciones con enfoque diferencial.'],
+  ['Permanencia', 'La Universidad me está acompañando porque voy en riesgo', 'Estudiantes en transición o en riesgo académico temprano que la Universidad identificó para acompañarlos.'],
+  ['Por graduarse', 'Ya pasé del 80 % de la carrera', 'Con más del 80 % de avance tienes prioridad para asegurar tus últimas materias.'],
+  ['Todos los demás', 'Ninguna de las anteriores', 'El grupo más grande. Aquí adentro el orden lo da tu IPA: súbelo con estos tres.'],
+];
+const IPA = ['Hice el RII', 'Me fue bien este semestre', 'Llené los cuestionarios de Bienestar'];
+---
+<Tema id="citas" titulo="Citas de inscripción" clave="Ya no manda el PAPPI. Manda *tu grupo*."
+  puntos={[
+    ['clock', 'Entra a tu hora exacta', 'Antes o después, el SIA no habilita el formulario.'],
+    ['search', 'Lleva dos o tres horarios', 'Búscalos antes en el Buscador de Cursos, por si se acaban los cupos.'],
+    ['moon', '¿Se te pasó? 5:50 p. m.', 'A esa hora abre la cita nocturna para inscribir lo que quedó pendiente.'],
+  ]}
+  consejo="Usa una ventana de incógnito limpia para que la sesión no se bloquee."
+  enlace={{ texto: 'Ver mi cita', url: 'https://dninfoa.unal.edu.co/citaciones/' }}>
+  <div class="escena citas" id="citas-j">
+    <p class="pregunta">¿Cuál eres tú?</p>
+    <div class="fichas" role="group" aria-label="¿Cuál eres tú?">{GRUPOS.map(([, yo], i) => <button type="button" data-grupo={i} aria-pressed={String(i === 3)}>{yo}</button>)}</div>
+    <p class="mini fila__s" aria-hidden="true"><Icono nombre="arrow-left" px={18} /> Primero en inscribir</p>
+    <div class="fila" aria-hidden="true">
+      <ol>
+      {GRUPOS.map(([n], i) => <li class:list={{ on: i === 3 }}><span class="fila__p">{Array.from({ length: i === 3 ? 9 : 4 }, () => <i></i>)}</span><b>{i + 1}</b><span>{n}</span></li>)}
+      </ol>
+      <span class="tu" id="tu">Tú</span>
+    </div>
+    <div class="respuesta" aria-live="polite">{GRUPOS.map(([n, , d], i) => <p hidden={i !== 3}><b>Grupo {i + 1}. {n}.</b> {d}</p>)}</div>
+    <div class="fichas" id="ipa" role="group" aria-label="Suma a tu IPA">{IPA.map((t) => <button type="button" aria-pressed="false"><Icono nombre="check" px={18} />{t}</button>)}</div>
+    <p class="mini">La fila es un ejemplo. Los puntos exactos los define la DNINFOA y los empates se resuelven al azar.</p>
+  </div>
+</Tema>

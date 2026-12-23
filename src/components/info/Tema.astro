@@ -1,0 +1,15 @@
+---
+// Un tema de Información: frase clave, algo para tocar (slot), lo que debes saber y la fuente oficial.
+// En «clave», lo que va entre *asteriscos* se resalta.
+import Icono from '../Icono.astro';
+interface Props { id: string; titulo: string; clave: string; puntos?: string[][]; consejo?: string; enlace?: { texto: string; url: string } }
+const { id, titulo, clave, puntos = [], consejo, enlace } = Astro.props;
+const partes = clave.split('*');
+---
+<section class="tema" id={id} data-tema aria-label={titulo}>
+  <h2 class="clave">{partes.map((p, i) => (i % 2 ? <em>{p}</em> : p))}</h2>
+  <slot />
+  {puntos.length > 0 && <ul class="puntos">{puntos.map(([icono, t, d]) => <li><span class="ic"><Icono nombre={icono} px={24} /></span><div><b>{t}</b><p>{d}</p></div></li>)}</ul>}
+  {consejo && <p class="consejo"><b>Consejo.</b> {consejo}</p>}
+  {enlace && <a class="boton boton--claro" href={enlace.url}>{enlace.texto} <Icono nombre="external-link" px={18} /></a>}
+</section>
