@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-23
+
+### Corregido
+
+- Carreras: la tarjeta de Minas y Metalurgia ya lleva a su web.
+
 ## [0.3.0] - 2026-12-23
 
 ### Añadido

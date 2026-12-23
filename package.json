@@ -1,6 +1,6 @@
 {
   "name": "minas-medellin",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Hub estudiantil de la Facultad de Minas, UNAL Medellín",
   "private": true,
   "type": "module",
