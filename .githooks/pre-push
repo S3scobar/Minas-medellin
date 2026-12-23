@@ -1,0 +1,13 @@
+#!/bin/sh
+# Última revisión antes de que algo salga de tu equipo: cada commit nuevo y las pruebas
+remoto="$1"
+while read -r _ local rama anterior; do
+  case "$local" in *[!0]*) ;; *) continue ;; esac   # borrar una rama
+  case "$anterior" in *[!0]*)
+    case "$rama" in refs/heads/main|refs/heads/develop)
+      echo "No se sube directo a ${rama#refs/heads/}: abre un pull request." >&2; exit 1 ;;
+    esac ;;
+  esac
+  node tools/revisar.mjs rango "$local" --not --remotes="$remoto" || exit 1
+done
+npm test --silent

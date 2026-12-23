@@ -1,0 +1,38 @@
+name: Versión
+
+# Al llegar a main una versión nueva de package.json: etiqueta vX.Y.Z y publicación con las notas de CHANGELOG.md.
+# El despliegue lo hace Vercel, que está conectado al repositorio.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    name: Etiqueta y notas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publicar si la versión es nueva
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "La v$version ya existe: no hay nada que publicar."
+            exit 0
+          fi
+          awk -v v="## [$version]" 'index($0, "## [") == 1 { dentro = index($0, v) == 1; next } dentro' CHANGELOG.md > notas.md
+          if ! grep -q '[^[:space:]]' notas.md; then
+            echo "::error::Falta la entrada [$version] en CHANGELOG.md"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$version" -m "Versión $version"
+          git push origin "v$version"
+          gh release create "v$version" --title "v$version" --notes-file notas.md
