@@ -35,6 +35,9 @@ const url = Astro.site && new URL(Astro.url.pathname.replace(/(index)?\.html$/, 
     <Barra pagina={pagina} />
     <slot />
     <Pie />
-    <script>import '../scripts/movimiento.js';</script>
+    <script>
+      import '../scripts/movimiento.js';
+      import '../scripts/transito.js';
+    </script>
   </body>
 </html>
