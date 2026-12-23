@@ -1,8 +1,20 @@
+---
+import Icono from './Icono.astro';
+import Letras from './Letras.astro';
+import { AUTORES } from '../data/autores.js';
+---
+<section class="hechos" aria-label="Quiénes hicieron esta web">
+  <div class="ancho">
+    <p class="hechos__t">Esta web la diseñaron y programaron</p>
+    <ul>
+      {AUTORES.map((a) => <li><Letras texto={a.nombre} /><a href={a.url} rel="author"><Icono nombre={a.icono} px={20} />{a.usuario}</a></li>)}
+    </ul>
+  </div>
+</section>
 <footer class="pie">
   <div class="ancho pie__in">
     <img class="pal" src="/img/marca.svg" alt="Minas Medellín" width="210" height="104" loading="lazy" />
     <div>
-      <p class="autores">Desarrollada por <strong>Santiago Escobar Arias</strong> y <strong>Jerónimo Hoyos Botero</strong></p>
       <p>Proyecto estudiantil sin ánimo de lucro. No es un sitio oficial de la Universidad Nacional de Colombia: confirma fechas y trámites en <a href="https://minas.medellin.unal.edu.co/">minas.medellin.unal.edu.co</a>.</p>
       <p>Fotos: Facultad de Minas y Semana de Sistemas.</p>
     </div>

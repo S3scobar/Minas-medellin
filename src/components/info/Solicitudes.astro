@@ -4,15 +4,15 @@ import Icono from '../Icono.astro';
 import tramites from '../../data/tramites.json';
 const PASOS = [
   ['file-text', 'Llena el formulario', 'Abre tu solicitud en el SGS con el botón «Medios para realizar su solicitud».'],
-  ['send', 'Revisa y envía', 'Mira bien los correos: ahí le escribe el sistema a cada persona. Sube todos los soportes dentro del formulario.'],
-  ['mail', 'Confirmen por correo', 'Cada persona confirma con el enlace que le llega. Toca a los dos para que confirmen.'],
+  ['send', 'Revisa y envía', 'Mira que tu correo esté bien escrito: ahí te escribe el sistema. Sube todos los soportes dentro del formulario.'],
+  ['mail', 'Confirma por correo', 'Te llega un correo con un enlace: ábrelo y confirma. Toca el botón para probar.'],
   ['search', 'Espera la recepción', 'En dos días hábiles debe llegarte un mensaje. Si no, escribe a asesorestu_med@unal.edu.co.'],
   ['check', 'Recibe la respuesta', 'Llega a tu correo institucional, máximo 15 días calendario después de la sesión del Consejo de Facultad.'],
 ];
 ---
-<Tema id="solicitudes" titulo="Solicitudes estudiantiles" clave="Si alguien *no confirma*, no se tramita."
+<Tema id="solicitudes" titulo="Solicitudes estudiantiles" clave="Si *no confirmas*, no se tramita."
   puntos={[
-    ['clock', 'Vale la última confirmación', 'Esa es la fecha de tu solicitud. Una cancelación de asignatura sin confirmar en 12 días hábiles se descarta.'],
+    ['clock', 'Cuenta desde que confirmas', 'Esa es la fecha de tu solicitud. Una cancelación de asignatura sin confirmar en 12 días hábiles se descarta.'],
     ['files', 'Soportes completos', 'Con tu nombre, documento, fecha de expedición y contacto. En la cancelación de asignaturas no reciben nada por fuera del formulario.'],
     ['triangle-alert', 'Algunas no tienen reversa', 'Como la cancelación de asignaturas: no se puede apelar ni devolver.'],
   ]}
@@ -23,7 +23,7 @@ const PASOS = [
       <ol>{PASOS.map(([icono, t], i) => <li><button type="button" data-paso={i} aria-current={i === 0 ? 'step' : undefined} aria-label={`Paso ${i + 1}: ${t}`}><Icono nombre={icono} px={22} /></button></li>)}</ol>
     </div>
     <div class="respuesta" aria-live="polite">{PASOS.map(([, t, d], i) => <p hidden={i !== 0}><b>{i + 1}. {t}</b>{d}</p>)}</div>
-    <div class="fichas" id="confirman" hidden><button type="button" aria-pressed="false"><Icono nombre="check" px={18} />Tú confirmas</button><button type="button" aria-pressed="false"><Icono nombre="check" px={18} />Tu docente confirma</button></div>
+    <div class="fichas"><button type="button" id="confirma" aria-pressed="false" hidden><Icono nombre="check" px={18} />Confirmar mi solicitud</button></div>
     <button type="button" class="boton" id="soli-sigue"><span>Siguiente paso</span> <Icono nombre="arrow-right" px={18} /></button>
   </div>
   <div class="busca">

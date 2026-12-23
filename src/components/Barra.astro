@@ -14,7 +14,7 @@ const PESTANAS = [
     <div class="barra__in vidrio"><a class="barra__marca" href="/" aria-label="Minas Medellín, ir al inicio"><img class="pal" src="/img/marca-barra.svg" alt="" width="107" height="50" /></a></div>
     <nav class="barra__tabs vidrio" aria-label="Secciones">
       {PESTANAS.map((p) => (
-        <a class="tab" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>
+        <a class="tab" data-astro-prefetch="load" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>
           {p.id === pagina && <span class="tab__fondo"></span>}<Icono nombre={p.icono} />{p.texto}
         </a>
       ))}

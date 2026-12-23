@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { aMinutos as min, calcularMetro, calcularViaje, estadoFecha, notaQueFalta, papa } from '../src/scripts/calculos.js';
+import { aMinutos as min, calcularMetro, calcularViaje, estadoFecha, notaQueFalta, proyectarPapa } from '../src/scripts/calculos.js';
 
 const datos = JSON.parse(readFileSync(new URL('../src/data/intercampus.json', import.meta.url), 'utf8'));
 const horas = (id) => datos.rutas.find((r) => r.id === id).franjas.flatMap((f) => f.horarios).map(min);
@@ -37,15 +37,17 @@ test('metro: ordena las salidas y dice desde dónde sale', () => {
   assert.deepEqual([v.sale, v.desdeDonde, v.detalle], [min('19:30'), 'vol', 'Sale de El Volador. Es la última del día.']);
 });
 
-test('¿Coroné?', () => {
-  assert.equal(notaQueFalta(60, 2.8), 3.2);
-  assert.equal(notaQueFalta(80, 3.5), 0.8);
-  assert.ok(notaQueFalta(90, 1) > 5);
-  assert.ok(notaQueFalta(90, 4) <= 0);
+test('¿Coroné?: nota que falta', () => {
+  assert.equal(notaQueFalta({ peso: 60, acumulado: 1.68 }), 3.2);
+  assert.equal(notaQueFalta({ peso: 50, acumulado: 1.5, minima: 3.5 }), 3.9);
+  assert.ok(notaQueFalta({ peso: 90, acumulado: 0.9 }) > 5);
+  assert.ok(notaQueFalta({ peso: 80, acumulado: 2.95 }) <= 0);
 });
 
-test('PAPA: cada materia pesa según sus créditos', () => {
-  assert.equal(papa([{ nota: 4, creditos: 4 }, { nota: 1, creditos: 2 }]), 3);
+test('PAPA: pesa los créditos anteriores y los del semestre', () => {
+  const r = proyectarPapa({ papaActual: 4, creditosAcumulados: 40, materias: [{ nota: 5, creditos: 4 }, { nota: 2, creditos: 6 }] });
+  assert.deepEqual(r, { nuevo: 3.84, pappi: 3.2, credsSem: 10, credsTot: 50, diff: -0.16 });
+  assert.equal(proyectarPapa({ papaActual: NaN, creditosAcumulados: 0, materias: [] }).nuevo, 0);
 });
 
 test('estado de las fechas', () => {

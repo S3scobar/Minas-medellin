@@ -10,9 +10,28 @@ import '../styles/global.css';
 import Barra from '../components/Barra.astro';
 import Pie from '../components/Pie.astro';
 
-interface Props { titulo: string; descripcion: string; pagina: string }
-const { titulo, descripcion, pagina } = Astro.props;
-const url = Astro.site && new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+import { AUTORES } from '../data/autores.js';
+
+interface Props { titulo: string; descripcion: string; pagina: string; indexar?: boolean }
+const { titulo, descripcion, pagina, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+const imagen = new URL('/img/og.jpg', Astro.site).href;
+// Datos para buscadores (schema.org): qué es el sitio, de qué trata y quiénes lo hicieron. No se presenta como oficial.
+const inicio = new URL('/', Astro.site).href;
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': `${inicio}#web`, url: inicio, name: 'Minas Medellín', alternateName: 'Web estudiantil de la Facultad de Minas', inLanguage: 'es-CO',
+      creator: AUTORES.map((a) => ({ '@type': 'Person', name: a.nombre, sameAs: a.url })),
+      about: {
+        '@type': 'CollegeOrUniversity', name: 'Facultad de Minas, Universidad Nacional de Colombia, sede Medellín', url: 'https://minas.medellin.unal.edu.co/', foundingDate: '1887',
+        address: { '@type': 'PostalAddress', streetAddress: 'Carrera 80 # 65-223', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
+      },
+    },
+    { '@type': 'WebPage', '@id': url, url, name: titulo, description: descripcion, inLanguage: 'es-CO', isPartOf: { '@id': `${inicio}#web` } },
+  ],
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -26,7 +45,11 @@ const url = Astro.site && new URL(Astro.url.pathname.replace(/(index)?\.html$/, 
     <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    {url && <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><meta property="og:image" content={new URL('/img/og.jpg', Astro.site)} /></>}
+    <meta property="og:site_name" content="Minas Medellín" />
+    <meta property="og:image" content={imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content={AUTORES.map((a) => a.nombre).join(', ')} />
+    {indexar ? <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} /></> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <slot name="head" />
@@ -35,6 +58,9 @@ const url = Astro.site && new URL(Astro.url.pathname.replace(/(index)?\.html$/, 
     <Barra pagina={pagina} />
     <slot />
     <Pie />
-    <script>import '../scripts/movimiento.js';</script>
+    <script>
+      import '../scripts/movimiento.js';
+      import '../scripts/transito.js';
+    </script>
   </body>
 </html>
