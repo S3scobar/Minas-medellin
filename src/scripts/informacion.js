@@ -1,5 +1,5 @@
 // /informacion: un tema a la vez y una escena para tocar en cada uno. Sin JS se ven todos, uno debajo del otro.
-import { estadoFecha, papa, relojColombia } from './calculos.js';
+import { estadoFecha, relojColombia } from './calculos.js';
 import { alTocar } from './selector.js';
 
 const $ = (s, en = document) => en.querySelector(s), $$ = (s, en = document) => [...en.querySelectorAll(s)];
@@ -57,30 +57,14 @@ alTocar($('[data-seg]', cal), (v) => { verGrupo(cal, v); verFecha($(`[data-grupo
 verFecha($('.cal__g button', cal));
 
 /* ---------- PAPA ---------- */
-const juego = $('#papa-j'), columnas = $$('.col', juego), repite = $('#papa-repite');
-function calcularPapa() {
-  const vivas = columnas.filter((c) => !c.hidden).map((c) => {
-    const nota = Number($('input', c).value);
-    $('output', c).textContent = nota.toFixed(1);
-    c.style.setProperty('--v', nota / 5);
-    c.toggleAttribute('data-baja', nota < 3);
-    return { nota, creditos: Number(c.dataset.creditos) };
-  });
-  const p = Math.round(papa(vivas) * 10) / 10, baja = p < 3;
-  $('.papa__m', juego).style.setProperty('--p', p / 5);
-  $('#papa-n').textContent = p.toFixed(1);
-  $('#papa-t').textContent = baja ? 'Pierdes la calidad de estudiante.' : 'Sigues en la Universidad.';
-  $('.papa__r', juego).toggleAttribute('data-baja', baja);
-}
-juego.addEventListener('input', calcularPapa);
-repite.addEventListener('click', () => {
-  const otra = $('[data-repite]', juego), activa = otra.hidden;
-  otra.hidden = !activa;
-  repite.setAttribute('aria-pressed', activa);
-  $('span', repite).textContent = activa ? 'Quitar la repetida' : 'Repetir Cálculo';
-  calcularPapa();
+const regla = $('#tramo'), tramos = $$('#tramos .respuesta p');
+regla.addEventListener('input', () => {
+  const v = Number(regla.value), i = v >= 5 ? tramos.length - 1 : tramos.findIndex((p) => v < Number(p.dataset.hasta));
+  $('#tramos output').textContent = v.toFixed(1);
+  $$('.tramos__b i').forEach((n, k) => n.classList.toggle('on', k === i));
+  if (tramos[i].hidden) mostrar(tramos, i);
 });
-calcularPapa();
+regla.dispatchEvent(new Event('input')); // el navegador puede restaurar el valor al volver
 
 /* ---------- Citas ---------- */
 const citas = $('#citas-j'), grupos = $$('[data-grupo]', citas), ipa = $$('#ipa button'), tu = $('#tu');
@@ -105,26 +89,26 @@ citas.addEventListener('click', (e) => {
 });
 
 /* ---------- Solicitudes ---------- */
-const soli = $('#soli'), pasos = $$('[data-paso]', soli), confirman = $$('#confirman button'), sigue = $('#soli-sigue');
+const soli = $('#soli'), pasos = $$('[data-paso]', soli), confirma = $('#confirma'), sigue = $('#soli-sigue');
 const CONFIRMAR = 2;
 let paso = 0;
-const confirmados = () => confirman.every((b) => b.getAttribute('aria-pressed') === 'true');
+const confirmada = () => confirma.getAttribute('aria-pressed') === 'true';
 function irAPaso(n) {
-  paso = n > CONFIRMAR && !confirmados() ? CONFIRMAR : n; // sin las dos confirmaciones no se avanza, como en la vida real
+  paso = n > CONFIRMAR && !confirmada() ? CONFIRMAR : n; // sin confirmar no se avanza, como en la vida real
   $('#ruta').style.setProperty('--p', paso);
   pasos.forEach((b, i) => { b.toggleAttribute('data-hecho', i < paso); if (i === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   const textos = $$('.respuesta p', soli);
   if (textos[paso].hidden) mostrar(textos, paso);
-  $('#confirman').hidden = paso !== CONFIRMAR;
-  const espera = paso === CONFIRMAR && !confirmados();
+  confirma.hidden = paso !== CONFIRMAR;
+  const espera = paso === CONFIRMAR && !confirmada();
   sigue.disabled = espera;
-  $('span', sigue).textContent = espera ? 'Falta que confirmen' : paso === pasos.length - 1 ? 'Empezar de nuevo' : 'Siguiente paso';
+  $('span', sigue).textContent = espera ? 'Falta que confirmes' : paso === pasos.length - 1 ? 'Empezar de nuevo' : 'Siguiente paso';
 }
 soli.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b === sigue) {
-    if (paso === pasos.length - 1) { marcar(confirman, -1); irAPaso(0); } else irAPaso(paso + 1);
+    if (paso === pasos.length - 1) { confirma.setAttribute('aria-pressed', 'false'); irAPaso(0); } else irAPaso(paso + 1);
   } else if (b.dataset.paso) irAPaso(Number(b.dataset.paso));
   else { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); irAPaso(paso); }
 });

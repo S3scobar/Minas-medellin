@@ -1,30 +1,35 @@
 ---
 import Tema from './Tema.astro';
 import Icono from '../Icono.astro';
-const MATERIAS = [['Cálculo', 4, 3.6], ['Física', 3, 2.8], ['Electiva', 2, 4.5]];
+// Lo que decide el PAPA en cada tramo. Estatuto Estudiantil (Acuerdo 008 de 2008) y reglas de citas de la DINARA.
+const TRAMOS = [
+  { desde: 2, hasta: 2.7, titulo: 'Sales y no hay reingreso', texto: 'Pierdes la calidad de estudiante y, por debajo de 2.7, no puedes pedir reingreso.' },
+  { desde: 2.7, hasta: 3, titulo: 'Sales, pero puedes volver', texto: 'Pierdes la calidad de estudiante. Puedes pedir reingreso una sola vez y antes de tres años.' },
+  { desde: 3, hasta: 3.2, titulo: 'Sigues, con prioridad', texto: 'Hasta 3.1 estás en riesgo: la Universidad te pone en el grupo 2 y tu cita de inscripción sale antes.' },
+  { desde: 3.2, hasta: 4.3, titulo: 'Sigues tranquilo', texto: 'Tu cupo está a salvo. Entre más alto, más cerca del estímulo por promedio y de las becas.' },
+  { desde: 4.3, hasta: 5, titulo: 'Se abre la doble titulación', texto: 'Desde 4.3 puedes pedir una segunda carrera sin que te exijan tener los créditos disponibles.' },
+];
+const INICIO = 3;
 ---
 <Tema id="papa" titulo="PAPA y notas" clave="Por debajo de *3.0* pierdes el cupo."
   puntos={[
-    ['calculator', 'Pesa por créditos', 'Una materia de 4 créditos mueve tu promedio el doble que una de 2.'],
     ['repeat', 'Repetir no borra', 'La nota vieja se queda. Al aprobar la materia, las dos siguen contando.'],
+    ['file-text', 'PAPA y PA no son lo mismo', 'El PAPA suma todas tus notas, también las perdidas. El PA solo mira la última de cada materia.'],
     ['star', 'Estímulo por promedio', 'Los 15 mejores promedios de cada programa quedan exentos del pago de la matrícula siguiente, con mínimo 10 créditos inscritos.'],
   ]}
   enlace={{ texto: 'Estatuto Estudiantil', url: 'https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=34983' }}>
-  <div class="escena papa" id="papa-j">
-    <div class="papa__g">
-      <p class="mini">Arrastra cada columna. Su ancho son los créditos y su altura, la nota.</p>
-      <div class="papa__m">
-        {[...MATERIAS, ['Repetida', 4, 4.2]].map(([nombre, creditos, nota], i) => (
-          <label class="col" style={`--c:${creditos};--v:${nota / 5}`} data-creditos={creditos} hidden={i === 3} data-repite={i === 3 ? '' : undefined}>
-            <span class="col__a"><i></i><output>{nota.toFixed(1)}</output><input type="range" min="0" max="5" step="0.1" value={nota} aria-label={`Nota de ${nombre}, ${creditos} créditos`} /></span>
-            <span class="col__n"><b>{nombre}</b>{creditos} créditos</span>
-          </label>
-        ))}
-        <span class="papa__min" aria-hidden="true"><em>3.0</em></span>
-        <span class="papa__linea" aria-hidden="true"></span>
-      </div>
-      <button type="button" class="boton boton--claro" id="papa-repite" aria-pressed="false"><Icono nombre="repeat" px={18} /><span>Repetir Cálculo</span></button>
+  <div class="escena tramos" id="tramos">
+    <p class="pregunta">¿Qué decide tu PAPA?</p>
+    <p class="mini">Mueve la regla y mira qué cambia.</p>
+    <div class="tramos__r campo">
+      <div class="tramos__b" aria-hidden="true">{TRAMOS.map((t, i) => <i class:list={{ on: i === INICIO }} style={`flex:${(t.hasta - t.desde).toFixed(1)}`}></i>)}</div>
+      <input id="tramo" type="range" min="2" max="5" step="0.1" value="3.6" aria-label="PAPA" />
+      <div class="tramos__e" aria-hidden="true">{[2.7, 3, 4.3].map((n) => <span style={`--x:${((n - 2) / 3).toFixed(4)}`}>{n.toFixed(1)}</span>)}</div>
     </div>
-    <div class="papa__r" aria-live="polite"><p>Tu PAPA</p><span class="num" id="papa-n">3.5</span><p id="papa-t">Sigues en la Universidad.</p></div>
+    <div class="tramos__v">
+      <output for="tramo">3.6</output>
+      <div class="respuesta" aria-live="polite">{TRAMOS.map((t, i) => <p hidden={i !== INICIO} data-hasta={t.hasta}><b>{t.titulo}</b>{t.texto}</p>)}</div>
+    </div>
+    <a class="boton" href="/herramientas#papa">Calcular el mío <Icono nombre="arrow-right" px={18} /></a>
   </div>
 </Tema>
