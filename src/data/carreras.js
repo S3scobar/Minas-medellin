@@ -11,7 +11,7 @@ export const CARRERAS = [
   { id: 'mecanica', nombre: 'Mecánica', fondo: '#11284D', acento: '#F8AF3C', url: 'https://mecanicaunmed.vercel.app/', texto: 'Diseña, simula y fabrica las máquinas y los motores que mueven la industria.' },
   { id: 'geologica', nombre: 'Geológica', fondo: '#2B5346', acento: '#C45130', url: 'https://geologica.vercel.app/index.html', texto: 'Lee la Tierra para construir seguro, hallar recursos y anticipar deslizamientos.' },
   { id: 'petroleos', nombre: 'Petróleos', de: true, fondo: '#0B1F3A', acento: '#D4AF37', url: 'https://petroleos.vercel.app/', texto: 'Explora, perfora y produce petróleo y gas con geociencias, física y simulación.' },
-  { id: 'minas', nombre: 'Minas y Metalurgia', de: true, fondo: '#0A0A0A', acento: '#FFC107', url: '', texto: 'La carrera con la que nació la Facultad: del yacimiento al metal.' },
+  { id: 'minas', nombre: 'Minas y Metalurgia', de: true, fondo: '#0A0A0A', acento: '#FFC107', url: 'https://minas-self.vercel.app/', texto: 'La carrera con la que nació la Facultad: del yacimiento al metal.' },
 ];
 
 export const EN_CONSTRUCCION = [
