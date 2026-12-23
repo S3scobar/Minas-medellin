@@ -1,0 +1,382 @@
+/* Botón del menú y franja del inicio: no salen si ya está instalada */
+html[data-instalada] [data-instalar] {
+  display: none !important;
+}
+@media (display-mode: standalone) {
+  [data-instalar] {
+    display: none !important;
+  }
+}
+.instalar {
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+  margin-right: auto;
+  padding: 0 24px;
+  font-size: 14px;
+  box-shadow:
+    inset 0 0 0 4px var(--ama),
+    inset 0 0 0 6px #fff,
+    0 14px 30px -14px rgba(67, 74, 84, 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Al entrar, un brillo lo cruza y la flecha baja dos veces: se nota sin quedarse pidiendo atención */
+  .instalar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+    transform: translateX(-100%);
+    animation: destello 1s var(--mov) 900ms 2;
+  }
+  .instalar svg {
+    animation: baja 700ms var(--mov) 900ms 3;
+  }
+}
+@keyframes destello {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes baja {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Franja del inicio */
+.lleva {
+  background: var(--ama);
+  overflow: hidden;
+}
+.lleva__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px 80px;
+  align-items: center;
+}
+.lleva__t {
+  padding: 64px 0;
+}
+.lleva h2 {
+  font-family: var(--tit);
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.lleva p {
+  max-width: 30em;
+  margin: 16px 0 26px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.lleva .boton svg {
+  transition: transform 200ms var(--sal);
+}
+.tel {
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-content: start;
+  align-items: start;
+  height: 300px;
+  padding: 62px 26px 0;
+  border: 10px solid var(--car);
+  border-bottom: 0;
+  border-radius: 46px 46px 0 0;
+  background: #fff;
+}
+.tel i {
+  aspect-ratio: 1;
+  border-radius: 17px;
+  background: var(--gri);
+}
+.tel span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.tel img {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+  box-shadow: 0 10px 22px -10px rgba(67, 74, 84, 0.7);
+}
+
+/* Ventana */
+.inst {
+  width: min(520px, 100vw - 32px);
+  max-width: none;
+  max-height: min(760px, 100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--car);
+  box-shadow: 0 34px 80px -24px rgba(67, 74, 84, 0.65);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition:
+    transform 240ms var(--sal),
+    opacity 240ms var(--sal);
+}
+.inst::backdrop {
+  background: rgba(67, 74, 84, 0.55);
+  transition: opacity 240ms ease;
+}
+@starting-style {
+  .inst[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .inst[open]::backdrop {
+    opacity: 0;
+  }
+}
+.inst__c {
+  position: relative;
+  padding: 28px;
+}
+.inst__x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cal);
+  transition: transform 160ms var(--sal);
+}
+.inst__x:active {
+  transform: scale(0.94);
+}
+.inst__cab {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-right: 48px;
+}
+.inst__cab img {
+  border-radius: 15px;
+}
+.inst .h {
+  font-size: 28px;
+}
+.inst p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--piz);
+}
+.inst p svg {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--car);
+}
+.inst__n {
+  margin-top: 22px;
+}
+.inst .inst__n {
+  font-weight: 600;
+  color: var(--car);
+}
+.inst__p {
+  counter-reset: p;
+  margin-top: 8px;
+}
+.inst__p li:not([hidden]) {
+  counter-increment: p;
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 18px 0 18px 52px;
+}
+.inst__p li::before {
+  content: counter(p);
+  position: absolute;
+  left: 0;
+  top: 15px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ama);
+  font-family: var(--tit);
+  font-size: 18px;
+}
+.inst__p li:not([hidden]) ~ li {
+  border-top: 1px solid var(--linea);
+}
+.inst__p b {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.inst .boton {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Dibujos de cada paso: amarillo es lo que hay que tocar */
+.dib {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--gri);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+.dib > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  border-radius: 12px;
+  background: #fff;
+}
+.dib__barra {
+  justify-content: space-between;
+  padding: 0 5px 0 16px;
+  color: var(--piz);
+}
+.dib .dib__barra {
+  border-radius: 99px;
+}
+.dib__barra i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--car);
+}
+.dib__fila {
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.dib .dib__fila--ini {
+  justify-content: flex-start;
+}
+.dib .dib__fila--gris {
+  color: var(--piz);
+  opacity: 0.75;
+}
+.dib .toca {
+  background: var(--ama);
+}
+.dib .dib__ok {
+  justify-self: end;
+  padding: 0 22px;
+  border-radius: 99px;
+}
+.dib__si {
+  position: relative;
+  width: 46px;
+  height: 27px;
+  border-radius: 99px;
+  background: #2c9a5b;
+}
+.dib__si::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dib .toca {
+    animation: pulsa 1.6s ease-in-out 500ms 3;
+  }
+}
+@keyframes pulsa {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 182, 18, 0.4);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .lleva .boton:hover svg {
+    transform: translateY(3px);
+  }
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  /* Aquí el menú deja poco espacio: queda el ícono y el nombre lo dice el lector de pantalla */
+  .instalar {
+    padding: 0 19px;
+  }
+  .instalar span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 860px) {
+  .instalar {
+    min-height: 50px;
+    margin: 0 0 0 auto;
+    padding: 0 20px;
+    gap: 9px;
+  }
+}
+@media (max-width: 600px) {
+  /* En el celular sube desde abajo, cerca del dedo */
+  .inst {
+    width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 28px 28px 0 0;
+  }
+  @starting-style {
+    .inst[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+  .inst[open] {
+    transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .inst__c {
+    padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+  }
+  .lleva__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .lleva__t {
+    padding: 44px 0 30px;
+  }
+  .lleva p {
+    font-size: 18px;
+  }
+  .lleva .boton {
+    width: 100%;
+  }
+  .tel {
+    justify-self: center;
+    width: 250px;
+    height: 190px;
+    padding: 34px 24px 0;
+    border-radius: 40px 40px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inst[open] {
+    transition: none;
+  }
+}

@@ -12,6 +12,7 @@ const PESTANAS = [
 <header class:list={['barra', { 'barra--inicio': pagina === 'inicio' }]}>
   <div class="ancho barra__f">
     <div class="barra__in vidrio"><a class="barra__marca" href="/" aria-label="Minas Medellín, ir al inicio"><img class="pal" src="/img/marca-barra.svg" alt="" width="107" height="50" /></a></div>
+    <button type="button" class="boton instalar" data-instalar><Icono nombre="download" px={20} /><span>Instalar</span></button>
     <nav class="barra__tabs vidrio" aria-label="Secciones">
       {PESTANAS.map((p) => (
         <a class="tab" data-astro-prefetch="load" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>

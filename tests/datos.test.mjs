@@ -17,6 +17,12 @@ test('las imágenes escritas en las páginas existen', () => {
   for (const p of paginas) for (const [, ruta] of readFileSync(p, 'utf8').matchAll(/"(\/img\/[\w.-]+)"/g)) assert.ok(existe(ruta), `${p.pathname}: ${ruta}`);
 });
 
+test('la app tiene sus íconos y sus accesos llevan a páginas que existen', () => {
+  const app = JSON.parse(readFileSync(new URL('public/manifest.webmanifest', raiz), 'utf8'));
+  for (const i of [...app.icons, ...app.shortcuts.flatMap((s) => s.icons)]) assert.ok(existe(i.src), i.src);
+  for (const s of app.shortcuts) assert.ok(existsSync(new URL(`src/pages${s.url}.astro`, raiz)), s.url);
+});
+
 test('los estilos generales van en una capa, para que no pisen los de cada página', () => {
   const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8').replace(/\/\*.*?\*\//gs, '').trim();
   assert.match(css, /^@layer base \{\n(?: .*\n|\n)*\}$/);

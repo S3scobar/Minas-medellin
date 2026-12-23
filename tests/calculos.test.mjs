@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { aMinutos as min, calcularMetro, calcularViaje, estadoFecha, notaQueFalta, proyectarPapa } from '../src/scripts/calculos.js';
+import { aMinutos as min, calcularMetro, calcularViaje, equipoDe, estadoFecha, notaQueFalta, proyectarPapa } from '../src/scripts/calculos.js';
 
 const datos = JSON.parse(readFileSync(new URL('../src/data/intercampus.json', import.meta.url), 'utf8'));
 const horas = (id) => datos.rutas.find((r) => r.id === id).franjas.flatMap((f) => f.horarios).map(min);
@@ -48,6 +48,17 @@ test('PAPA: pesa los créditos anteriores y los del semestre', () => {
   const r = proyectarPapa({ papaActual: 4, creditosAcumulados: 40, materias: [{ nota: 5, creditos: 4 }, { nota: 2, creditos: 6 }] });
   assert.deepEqual(r, { nuevo: 3.84, pappi: 3.2, credsSem: 10, credsTot: 50, diff: -0.16 });
   assert.equal(proyectarPapa({ papaActual: NaN, creditosAcumulados: 0, materias: [] }).nuevo, 0);
+});
+
+test('instalar: reconoce el equipo', () => {
+  const ios = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)', android = 'Mozilla/5.0 (Linux; Android 16; SM-A556E) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36';
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15';
+  const casos = [
+    [{ ua: `${ios} Version/26.0 Mobile/15E148 Safari/604.1` }, 'iphone'], [{ ua: `${ios} CriOS/143.0 Mobile/15E148 Safari/604.1` }, 'ios-otro'],
+    [{ ua: `${ios} Mobile/15E148 Instagram 400.0` }, 'en-app'], [{ ua: `${android} Instagram 400.0` }, 'en-app'], [{ ua: android }, 'android'],
+    [{ ua: mac, plataforma: 'MacIntel', toques: 5 }, 'ipad'], [{ ua: mac, plataforma: 'MacIntel', toques: 0 }, 'pc'],
+  ];
+  for (const [equipo, esperado] of casos) assert.equal(equipoDe(equipo), esperado, equipo.ua);
 });
 
 test('estado de las fechas', () => {

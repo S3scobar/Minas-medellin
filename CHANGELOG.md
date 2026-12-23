@@ -6,6 +6,14 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-23
+
+### Añadido
+
+- La web se puede instalar como app en celular y computador, con un botón «Instalar» en todas las páginas y una franja en el inicio.
+- Paso a paso dibujado para iPhone y iPad, y explicado para Android, computador y quien entra desde Instagram.
+- Lo último que se vio funciona sin internet.
+
 ## [0.2.1] - 2026-12-23
 
 ### Corregido
