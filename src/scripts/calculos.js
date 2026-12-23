@@ -58,14 +58,26 @@ export function calcularMetro({ viajes, ...cuando }) {
 }
 
 /* ---------- Notas ---------- */
-/** ¿Coroné?: nota necesaria en lo que falta para cerrar en 2.95, que redondea a 3.0 */
-export function notaQueFalta(pct, nota) {
-  const q = pct / 100;
-  return Math.ceil(((2.95 - q * nota) / (1 - q)) * 10 - 1e-9) / 10;
-}
+/**
+ * ¿Coroné?: nota necesaria en lo que falta. La definitiva se aproxima a un decimal, por eso basta llegar
+ * a la mínima menos 0.05; se redondea hacia arriba para no quedarse corto. peso: % ya evaluado.
+ */
+export const notaQueFalta = ({ peso, acumulado, minima = 3 }) => Math.ceil(((minima - 0.05 - acumulado) / ((100 - peso) / 100)) * 10 - 1e-9) / 10;
 
-/** Promedio ponderado por créditos. materias: [{ nota, creditos }] */
-export const papa = (materias) => materias.reduce((t, m) => t + m.nota * m.creditos, 0) / materias.reduce((t, m) => t + m.creditos, 0);
+const acotar = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
+/** PAPA que queda al sumar las materias del semestre. materias: [{ nota, creditos }] */
+export function proyectarPapa({ papaActual, creditosAcumulados, materias }) {
+  const antes = acotar(papaActual, 0, 5), creditosAntes = acotar(creditosAcumulados, 0, Infinity);
+  let puntos = 0, credsSem = 0;
+  for (const m of materias) {
+    const c = acotar(m.creditos, 0, Infinity);
+    puntos += c * acotar(m.nota, 0, 5);
+    credsSem += c;
+  }
+  const credsTot = creditosAntes + credsSem, nuevo = credsTot ? (antes * creditosAntes + puntos) / credsTot : 0;
+  const a2 = (n) => Number(n.toFixed(2));
+  return { nuevo: a2(nuevo), pappi: a2(credsSem ? puntos / credsSem : 0), credsSem, credsTot, diff: a2(nuevo - antes) };
+}
 
 /* ---------- Calendario ---------- */
 const DIA = 86400000;
