@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.2.1] - 2026-12-23
+
+### Corregido
+
+- Rutas: en computador el panel de la próxima salida vuelve a la derecha del mapa. Los estilos generales ya no pisan los de cada página.
+
 ## [0.2.0] - 2026-12-23
 
 ### Añadido
