@@ -4,19 +4,28 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Letras from '../components/Letras.astro';
 import Paso from '../components/Paso.astro';
-import { CARRERAS, EN_CONSTRUCCION } from '../data/carreras.js';
+import { CARRERAS, completo, EN_CONSTRUCCION } from '../data/carreras.js';
+const NOMBRES = [...CARRERAS, ...EN_CONSTRUCCION].map(completo).sort((a, b) => a.localeCompare(b, 'es'));
+const enLista = `${NOMBRES.slice(0, -1).join(', ')} y ${NOMBRES.at(-1)}`;
+const PREGUNTAS = [
+  ['¿Qué carreras tiene la Facultad de Minas?', `Doce ingenierías: ${enLista}. Once de ellas tienen acreditación de alta calidad.`],
+  ['¿Hay más ingenierías en la UNAL Medellín?', 'Sí, en otras facultades de la sede: Ingeniería Biológica e Ingeniería Física en Ciencias, e Ingeniería Agrícola e Ingeniería Agronómica en Ciencias Agrarias.'],
+  ['¿Cómo entro a estudiar ingeniería en la UNAL?', 'Te inscribes en la página de Admisiones y presentas la prueba de admisión. Ahí están las fechas, los requisitos y los programas especiales de ingreso.', ['Ir a Admisiones', 'https://admisiones.unal.edu.co/pregrado/']],
+  ['¿Cuánto cuesta la matrícula?', 'Es una universidad pública y está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.'],
+  ['¿Dónde queda la Facultad de Minas?', 'En el campus Robledo de la UNAL Medellín, Carrera 80 # 65-223. El bus intercampus la une con el campus El Volador.', ['Ver las rutas', '/rutas']],
+];
 ---
-<Base titulo="Carreras · Minas Medellín" pagina="carreras" descripcion="Las doce ingenierías de la Facultad de Minas y la web estudiantil de cada una: malla, avance, rutas, convenios y más.">
+<Base titulo="Carreras de ingeniería en la UNAL Medellín · Minas" pagina="carreras" descripcion="Las doce carreras de ingeniería de la Facultad de Minas de la UNAL Medellín: qué hace cada una, su web con la malla y cómo entrar a la Universidad Nacional.">
   <main class="pagina">
     <div class="ancho">
-      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Carreras" /><p>Toca Ir y entras a la web de esa ingeniería, con su malla, tu avance, las rutas y todo lo demás.</p></div>
+      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Carreras" /><p>Las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Toca Ir y entras a la web de esa carrera, con su malla, tu avance y todo lo demás.</p></div>
       <ul class="tarjetas" data-rvs>
         {CARRERAS.map((c) => (
           <li>
             <article class="tj" style={`--fo:${c.fondo};--ac:${c.acento}`}>
               <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" /></div>
               <div class="tj__t">
-                <h2>{c.nombre}</h2><p>{c.texto}</p>
+                <h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p>
                 {c.url
                   ? <a class="boton" href={c.url} aria-label={`Ir a la web de ${c.nombre}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Ir <Icono nombre="arrow-right" px={18} /></a>
                   : <span class="pronto">Pronto</span>}
@@ -32,11 +41,15 @@ import { CARRERAS, EN_CONSTRUCCION } from '../data/carreras.js';
             <article class="tj obra">
               <div class="tj__l"><img src="/img/m-gris.svg" alt="" width="122" height="122" /></div>
               <div class="cinta">En construcción</div>
-              <div class="tj__t"><h2>{c.nombre}</h2><p>{c.texto}</p><a href="https://minas.medellin.unal.edu.co/formacion/pregrados">Ver en la Facultad</a></div>
+              <div class="tj__t"><h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p><a href="https://minas.medellin.unal.edu.co/formacion/pregrados">Ver en la Facultad</a></div>
             </article>
           </li>
         ))}
       </ul>
+      <h2 class="sub" id="preguntas">Si quieres entrar a Minas</h2>
+      <div class="preg">
+        {PREGUNTAS.map(([p, r, enlace]) => <details><summary><h3>{p}</h3><Icono nombre="chevron-down" px={22} /></summary><p>{r} {enlace && <a href={enlace[1]}>{enlace[0]}</a>}</p></details>)}
+      </div>
     </div>
   </main>
   <Paso />

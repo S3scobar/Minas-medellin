@@ -17,10 +17,10 @@ const TEMAS = [
   ['solicitudes', 'Solicitudes', 'send'], ['creditos', 'Créditos', 'coins'], ['corresponsabilidad', 'Corresponsabilidad', 'heart-handshake'],
 ];
 ---
-<Base titulo="Información · Minas Medellín" pagina="informacion" descripcion="Calendario, convenios, PAPA, citas de inscripción, solicitudes, créditos y corresponsabilidad de la UNAL Medellín, explicados para tocar y entender.">
+<Base titulo="Calendario, citas y trámites UNAL Medellín · Minas" pagina="informacion" descripcion="Calendario académico, citas de inscripción, PAPA, solicitudes, créditos, convenios y corresponsabilidad de la UNAL Medellín, explicados de forma simple.">
   <main class="pagina">
     <div class="ancho">
-      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Información" /><p>Lo que aplica a todas las carreras de Minas, para tocar y entender. Lo particular de tu plan está en la web de tu carrera.</p></div>
+      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Información" /><p>Lo que aplica a todas las carreras de la Facultad de Minas, en la UNAL Medellín, para tocar y entender. Lo particular de tu plan está en la web de tu carrera.</p></div>
       <div class="info">
         <nav class="indice" id="indice" aria-label="Temas"><span class="indice__f" aria-hidden="true"></span>{TEMAS.map(([id, t, icono]) => <a href={`#${id}`}><Icono nombre={icono} px={22} />{t}</a>)}</nav>
         <div class="temas" id="temas"><Calendario /><Convenios /><Papa /><Citas /><Solicitudes /><Creditos /><Corresponsabilidad /></div>

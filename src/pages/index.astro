@@ -16,16 +16,16 @@ const HISTORIA = [
 ];
 const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
 ---
-<Base titulo="Minas Medellín · Las doce ingenierías de la Facultad de Minas" pagina="inicio"
-  descripcion="El hub estudiantil de la Facultad de Minas de la UNAL Medellín: entra a la web de tu carrera, mira las rutas intercampus y encuentra herramientas e información.">
+<Base titulo="Minas Medellín · Facultad de Minas de la UNAL" pagina="inicio"
+  descripcion="Las doce carreras de ingeniería de la Facultad de Minas, en la UNAL Medellín: cómo entrar, rutas intercampus, calendario, trámites y calculadora de PAPA.">
   <link slot="head" rel="preload" as="image" href="/img/h-arco.webp" fetchpriority="high" />
   <main>
     <section class="portada" data-portada>
       <div class="portada__foto" data-foto><img src="/img/h-arco.webp" alt="Fachada del bloque M5 con el letrero Facultad Nacional de Minas y sus murales" width="1200" height="800" /></div>
       <div class="ancho portada__in">
-        <h1><img class="portada__logo" data-logo src="/img/marca.svg" alt="Minas Medellín" width="720" height="357" /></h1>
+        <h1><img class="portada__logo" data-logo src="/img/marca.svg" alt="Minas Medellín" width="720" height="357" /><span class="solo-lector">, la web estudiantil de la Facultad de Minas de la Universidad Nacional de Colombia (UNAL), sede Medellín</span></h1>
         <div class="portada__p vidrio" data-panel>
-          <p>La Facultad de Minas de la Universidad Nacional, en Medellín. Ingeniería desde 1887.</p>
+          <p>La Facultad de Minas de la Universidad Nacional (UNAL), en Medellín. Ingeniería desde 1887.</p>
           <dl class="cifras">{CIFRAS.map(([n, t]) => <div><dt>{t}</dt><dd data-n>{n}</dd></div>)}</dl>
         </div>
       </div>
@@ -40,7 +40,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
           <article class="rz rz--c" data-rv><ul class="rank"><li><b data-n>42</b><span>del mundo en Ingeniería de Petróleos</span></li><li><b data-n>53</b><span>del mundo en Minas y Metalurgia</span></li></ul><h3>Entre las mejores del mundo</h3><p>Ranking QS por áreas, 2026.</p></article>
           <article class="rz" data-rv><img data-px src="/img/g-cupula.webp" alt="Cúpula del Aula Máxima cubierta de murales" width="1300" height="675" loading="lazy" /><div class="rz__v vidrio"><h3>Estudias dentro de una obra de arte</h3><p>Pedro Nel Gómez diseñó los edificios y pintó sus murales. Hoy son Patrimonio Nacional.</p></div></article>
           <article class="rz" data-rv><img data-px src="/img/h-plaza.webp" alt="Estudiantes en la plazoleta de la Facultad" width="1700" height="957" loading="lazy" /><div class="rz__v vidrio"><h3>Hay vida fuera de clase</h3><p>Gimnasio, fútbol sala, ajedrez, baloncesto, voleibol, tenis, música y las semanas de cada carrera.</p></div></article>
-          <article class="rz rz--c" data-rv><h3 class="rz__t">Es pública, y tu matrícula puede salir gratis</h3><p>La Nacional está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p><a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a></article>
+          <article class="rz rz--c" data-rv><h3>Es pública, y tu matrícula puede salir gratis</h3><p>La Nacional está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p><a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a></article>
         </div>
         <p class="fuente">Datos a diciembre de 2025, del <a href="https://minas.medellin.unal.edu.co/">informe de gestión de la Facultad</a>.</p>
       </div>
@@ -64,7 +64,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
 
     <section class="sec">
       <div class="ancho">
-        <div class="sec__cab"><Letras class="titulo" texto="Doce carreras" /><p>Cada una con su propia malla.</p></div>
+        <div class="sec__cab"><Letras class="titulo" texto="Doce carreras" /><p>Cada una con su propia malla. <a href="/carreras">Conoce las doce ingenierías</a>.</p></div>
         <ul class="sellos" data-rvs>
           {CARRERAS.map((c) => {
             const Tag = c.url ? 'a' : 'div';
