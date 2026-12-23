@@ -79,6 +79,16 @@ export function proyectarPapa({ papaActual, creditosAcumulados, materias }) {
   return { nuevo: a2(nuevo), pappi: a2(credsSem ? puntos / credsSem : 0), credsSem, credsTot, diff: a2(nuevo - antes) };
 }
 
+/* ---------- Instalar ---------- */
+/** Qué pasos para instalar le sirven a este equipo. Dentro de Instagram y parecidos no se puede: hay que salir al navegador. */
+export function equipoDe({ ua, plataforma = '', toques = 0 }) {
+  const ipad = /iPad/.test(ua) || (plataforma === 'MacIntel' && toques > 1); // el iPad se hace pasar por Mac
+  const ios = ipad || /iPhone|iPod/.test(ua);
+  if ((ios || /Android/.test(ua)) && /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|GSA\/|\bLine\//.test(ua)) return 'en-app';
+  if (ios) return /CriOS|FxiOS|EdgiOS|OPT\//.test(ua) ? 'ios-otro' : ipad ? 'ipad' : 'iphone';
+  return /Android/.test(ua) ? 'android' : 'pc';
+}
+
 /* ---------- Calendario ---------- */
 const DIA = 86400000;
 const dias = (n) => `${n} ${n === 1 ? 'día' : 'días'}`;

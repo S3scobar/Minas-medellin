@@ -8,6 +8,7 @@ import '@fontsource/barlow/latin-700.css';
 import '@fontsource/barlow-condensed/latin-600.css';
 import '../styles/global.css';
 import Barra from '../components/Barra.astro';
+import Instalar from '../components/Instalar.astro';
 import Pie from '../components/Pie.astro';
 
 import { AUTORES } from '../data/autores.js';
@@ -52,15 +53,19 @@ const datos = {
     {indexar ? <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} /></> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Minas" />
     <slot name="head" />
   </head>
   <body>
     <Barra pagina={pagina} />
     <slot />
     <Pie />
+    <Instalar />
     <script>
       import '../scripts/movimiento.js';
       import '../scripts/transito.js';
+      import '../scripts/instalar.js';
     </script>
   </body>
 </html>

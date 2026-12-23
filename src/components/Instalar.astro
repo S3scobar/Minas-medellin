@@ -1,0 +1,62 @@
+---
+// Ventana con el paso a paso para instalar. En Android y computador casi nunca hace falta: el navegador instala solo.
+// En iPhone no hay botón posible, así que cada paso va dibujado. Pasos según la guía de Safari de Apple (iOS 26 y 27).
+import '../styles/instalar.css';
+import Icono from './Icono.astro';
+import Selector from './Selector.astro';
+const EQUIPOS = [{ valor: 'iphone', texto: 'iPhone' }, { valor: 'android', texto: 'Android' }, { valor: 'pc', texto: 'Computador' }];
+---
+<dialog class="inst" id="instalar" aria-labelledby="instalar-t">
+  <div class="inst__c">
+    <button type="button" class="inst__x" data-cerrar aria-label="Cerrar"><Icono nombre="x" px={22} /></button>
+    <div class="inst__cab"><img src="/img/app/icono-192.png" alt="" width="64" height="64" loading="lazy" /><div><h2 class="h" id="instalar-t">Instala Minas</h2><p>Se abre como una app y lo último que viste funciona sin internet.</p></div></div>
+    <Selector nombre="equipo" etiqueta="Tu equipo" opciones={EQUIPOS} />
+
+    <div data-pasos="iphone ipad ios-otro" hidden>
+      <ol class="inst__p">
+        <li data-pasos="iphone">
+          <div><b>Toca los tres puntos y luego Compartir</b><p>Están al lado de la dirección. Si ya ves el ícono <Icono nombre="share" px={17} /> en la barra, tócalo de una.</p></div>
+          <div class="dib" aria-hidden="true"><span class="dib__barra"><span>minas-medellin</span><i class="toca"><Icono nombre="ellipsis" px={20} /></i></span><span class="dib__fila dib__fila--ini"><Icono nombre="share" px={19} />Compartir</span></div>
+        </li>
+        <li data-pasos="ipad">
+          <div><b>Toca Compartir y luego Ver más</b><p>Compartir es el cuadro con la flecha hacia arriba, en la barra de arriba.</p></div>
+          <div class="dib" aria-hidden="true"><span class="dib__barra"><span>minas-medellin</span><i class="toca"><Icono nombre="share" px={20} /></i></span><span class="dib__fila">Ver más<Icono nombre="chevron-down" px={19} /></span></div>
+        </li>
+        <li data-pasos="ios-otro">
+          <div><b>Toca Compartir en la barra de la dirección</b><p>Es el cuadro con la flecha hacia arriba. Si no lo ves, abre esta página en Safari.</p></div>
+          <div class="dib" aria-hidden="true"><span class="dib__barra"><span>minas-medellin</span><i class="toca"><Icono nombre="share" px={20} /></i></span></div>
+        </li>
+        <li>
+          <div><b>Baja y elige Agregar a Inicio</b><p>¿No aparece? Al final de la lista toca Editar acciones. Si abriste la página desde otra app, ábrela en Safari.</p></div>
+          <div class="dib" aria-hidden="true"><span class="dib__fila dib__fila--gris">Agregar a marcadores</span><span class="dib__fila toca">Agregar a Inicio<Icono nombre="square-plus" px={20} /></span></div>
+        </li>
+        <li>
+          <div><b>Deja encendido «Abrir como app web» y toca Agregar</b><p>Listo: Minas queda en tu pantalla de inicio.</p></div>
+          <div class="dib" aria-hidden="true"><span class="dib__fila">Abrir como app web<i class="dib__si"></i></span><span class="dib__ok toca">Agregar</span></div>
+        </li>
+      </ol>
+    </div>
+
+    <div data-pasos="en-app" hidden>
+      <p class="inst__n">Estás dentro de otra app y desde aquí no se puede instalar. Pásate al navegador:</p>
+      <ol class="inst__p">
+        <li><div><b>Toca el menú de esta app</b><p>Suele ser <Icono nombre="ellipsis" px={17} />, arriba a la derecha.</p></div></li>
+        <li><div><b>Elige abrir en el navegador</b><p>En iPhone debe ser Safari. En Android, Chrome.</p></div></li>
+        <li><div><b>Allá, toca Instalar otra vez</b><p>También puedes copiar el enlace y pegarlo en el navegador.</p></div></li>
+      </ol>
+      <button type="button" class="boton boton--claro" id="instalar-copiar"><Icono nombre="copy" px={18} /><span>Copiar enlace</span></button>
+    </div>
+
+    <ol class="inst__p" data-pasos="android" hidden>
+      <li><div><b>Abre el menú del navegador</b><p>Son los tres puntos <Icono nombre="ellipsis-vertical" px={17} />, arriba a la derecha en Chrome.</p></div></li>
+      <li><div><b>Toca Agregar a la pantalla principal</b><p>En otros navegadores dice «Instalar app».</p></div></li>
+      <li><div><b>Confirma con Instalar</b><p>Minas aparece con tus demás apps.</p></div></li>
+    </ol>
+
+    <ol class="inst__p" data-pasos="pc" hidden>
+      <li><div><b>En Chrome o Edge, busca el ícono de instalar</b><p>Está a la derecha de la dirección: <Icono nombre="monitor-down" px={17} />.</p></div></li>
+      <li><div><b>¿No sale? Ábrelo desde el menú</b><p>Toca <Icono nombre="ellipsis-vertical" px={17} />, luego Guardar y compartir, e Instalar.</p></div></li>
+      <li><div><b>En Safari de Mac</b><p>Menú Archivo, Agregar al Dock. En Firefox no se puede: usa Chrome o Edge.</p></div></li>
+    </ol>
+  </div>
+</dialog>
