@@ -6,6 +6,8 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-23
+
 ### Añadido
 
 - Las cuatro herramientas completas dentro del sitio: ¿Coroné? con varias notas, Calculadora PAPA, Unir PDF e Imagen a PDF (y al revés). Los archivos no salen del dispositivo.
