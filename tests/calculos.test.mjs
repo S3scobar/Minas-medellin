@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { aMinutos as min, calcularMetro, calcularViaje, estadoFecha, notaQueFalta, papa } from '../src/scripts/calculos.js';
+
+const datos = JSON.parse(readFileSync(new URL('../src/data/intercampus.json', import.meta.url), 'utf8'));
+const horas = (id) => datos.rutas.find((r) => r.id === id).franjas.flatMap((f) => f.horarios).map(min);
+const salidas = { 'rob-vol': horas('robledo-volador'), 'vol-rob': horas('volador-robledo'), 'rio-vol': horas('rio-volador') };
+const martes = (h) => ({ m: min(h), dia: 2, fecha: '2026-10-06' });
+const viaje = (o) => calcularViaje({ de: 'rob', a: 'vol', hora: null, reloj: martes('10:00'), fin: datos.finPeriodo, salidas, ...o });
+
+test('los horarios vienen en orden (de eso depende la próxima salida)', () => {
+  for (const lista of Object.values(salidas)) assert.deepEqual(lista, [...lista].sort((a, b) => a - b));
+});
+
+test('en semestre usa el reloj', () => {
+  const v = viaje();
+  assert.deepEqual([v.sale, v.falta], [min('10:05'), 'sale en 5 min']);
+  assert.equal(v.detalle, 'Llegas a El Volador cerca de las 10:20. Después salen 10:35, 11:05 y 11:10.');
+});
+
+test('de Río a Robledo cambia en El Volador', () => {
+  assert.match(viaje({ de: 'rio', a: 'rob', reloj: martes('09:15') }).detalle, /tomas la de las 09:30 y subes a Robledo cerca de las 09:45/);
+  assert.match(viaje({ de: 'rio', a: 'rob', hora: min('19:45') }).detalle, /ya no hay ruta a Robledo/);
+});
+
+test('noche, fin de semana y semestre terminado', () => {
+  assert.equal(viaje({ reloj: martes('21:00') }).rotulo, 'Primera de mañana');
+  assert.equal(viaje({ reloj: { m: 600, dia: 0, fecha: '2026-10-11' } }).falta, 'hoy no hay rutas');
+  const v = viaje({ reloj: { m: min('13:52'), dia: 3, fecha: '2026-12-23' } });
+  assert.deepEqual([v.terminado, v.rotulo, v.falta], [true, 'En día de clase sale a las', '3 min de espera']);
+});
+
+test('metro: ordena las salidas y dice desde dónde sale', () => {
+  const viajes = [{ m: min('19:30'), desde: 'vol', texto: 'Sale de El Volador.' }, { m: min('05:30'), desde: 'metro', texto: 'A.' }];
+  const v = calcularMetro({ viajes, hora: null, reloj: martes('10:00'), fin: datos.finPeriodo });
+  assert.deepEqual([v.sale, v.desdeDonde, v.detalle], [min('19:30'), 'vol', 'Sale de El Volador. Es la última del día.']);
+});
+
+test('¿Coroné?', () => {
+  assert.equal(notaQueFalta(60, 2.8), 3.2);
+  assert.equal(notaQueFalta(80, 3.5), 0.8);
+  assert.ok(notaQueFalta(90, 1) > 5);
+  assert.ok(notaQueFalta(90, 4) <= 0);
+});
+
+test('PAPA: cada materia pesa según sus créditos', () => {
+  assert.equal(papa([{ nota: 4, creditos: 4 }, { nota: 1, creditos: 2 }]), 3);
+});
+
+test('estado de las fechas', () => {
+  const v = { inicio: '2026-08-27', fin: '2026-09-10' };
+  assert.equal(estadoFecha(v, '2026-08-26').texto, 'Abre en 1 día');
+  assert.equal(estadoFecha(v, '2026-08-27').estado, 'abierto');
+  assert.equal(estadoFecha(v, '2026-09-10').texto, 'Abierto: cierra hoy');
+  assert.equal(estadoFecha(v, '2026-09-12').texto, 'Terminó hace 2 días');
+  assert.equal(estadoFecha({ inicio: null, fin: '2026-10-01' }, '2026-09-29').texto, 'Faltan 2 días');
+});
