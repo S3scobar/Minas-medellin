@@ -1,0 +1,44 @@
+# Minas Medellín
+
+[![CI](https://img.shields.io/github/actions/workflow/status/S3scobar/Minas-medellin/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/S3scobar/Minas-medellin/actions)
+[![Astro](https://img.shields.io/badge/Astro-17191E?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
+
+Hub estudiantil de la Facultad de Minas (UNAL Medellín): reúne las webs de cada ingeniería, las rutas intercampus, herramientas e información. Sitio estático hecho con [Astro](https://astro.build), GSAP y Lenis.
+
+## Usarlo
+
+Necesitas Node 22.23.4 o superior.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm test         # cálculos, datos y la guardia del repositorio
+npm run build    # deja el sitio listo en dist/
+```
+
+Antes de cambiar algo, lee [CONTRIBUTING.md](CONTRIBUTING.md): ramas, commits, qué no se puede subir y cómo se publica una versión. Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
+
+## Qué cambiar y dónde
+
+| Quiero… | Archivo |
+| --- | --- |
+| Activar o agregar una carrera | `src/data/carreras.js` (sin `url` muestra «Pronto») |
+| Actualizar horarios de buses y metro | `src/data/intercampus.json` (y `finPeriodo`) |
+| Cambiar el calendario académico | `src/data/calendario.json` y las dos fechas de `src/components/info/Calendario.astro` |
+| Editar convenios o trámites | `src/data/convenios.json`, `src/data/tramites.json` |
+| Editar un tema de Información | `src/components/info/` |
+| Cambiar la galería | `src/data/fotos.js` y `public/img/` |
+| Colores y letras | variables al inicio de `src/styles/global.css` |
+
+Cada página tiene su CSS en `src/styles` y su lógica en `src/scripts`. Los cálculos puros viven en `src/scripts/calculos.js`, que es lo que prueban los tests.
+
+## Créditos
+
+Desarrollada por Santiago Escobar Arias y Jerónimo Hoyos Botero. Proyecto estudiantil, no es un sitio oficial de la Universidad Nacional de Colombia.
+
+Fotos: Facultad de Minas (archivos `g-*` y `h-*`, tomadas de su página web: pide permiso antes de publicar) y Semana de Sistemas (`s-*`). Íconos de [Lucide](https://lucide.dev) (ISC). Fuentes Alfa Slab One, Graduate y Barlow (OFL).
+
+## Licencia
+
+Código visible, no abierto. Ver [LICENSE](LICENSE).
