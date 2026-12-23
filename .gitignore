@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Configuración local de asistentes de IA
+.claude/
+.cursor/
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

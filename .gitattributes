@@ -1,0 +1,5 @@
+# En Windows Git cambia los saltos de línea y rompe los hooks: todo va con LF
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary

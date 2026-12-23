@@ -1,0 +1,27 @@
+{
+  "name": "minas-medellin",
+  "version": "0.1.0",
+  "description": "Hub estudiantil de la Facultad de Minas, UNAL Medellín",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "revisar": "node tools/revisar.mjs preparado",
+    "prepare": "git config core.hooksPath .githooks || echo ''"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/graduate": "^5.3.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32"
+  }
+}
