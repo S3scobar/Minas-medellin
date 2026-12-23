@@ -1,0 +1,15 @@
+---
+// Visor de fotos: abre cualquier botón con data-foto que esté dentro de un [data-galeria]
+import '../styles/visor.css';
+import Icono from './Icono.astro';
+---
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+  <div class="visor__b"><strong id="visor-n"></strong><button type="button" class="redondo vidrio" data-cerrar aria-label="Cerrar"><Icono nombre="x" px={24} /></button></div>
+  <div class="visor__f"><img id="visor-img" alt="" draggable="false" /></div>
+  <div class="visor__p">
+    <button type="button" class="redondo vidrio" data-pasar="-1" aria-label="Foto anterior"><Icono nombre="arrow-left" px={24} /></button>
+    <p id="visor-t" aria-live="polite"></p>
+    <button type="button" class="redondo vidrio" data-pasar="1" aria-label="Foto siguiente"><Icono nombre="arrow-right" px={24} /></button>
+  </div>
+</dialog>
+<script>import '../scripts/visor.js';</script>

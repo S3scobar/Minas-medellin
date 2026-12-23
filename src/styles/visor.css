@@ -1,0 +1,136 @@
+.ft {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.ft img {
+  display: block;
+  height: 268px;
+  width: auto;
+  transition: transform 420ms var(--sal);
+}
+.ft:active img {
+  transform: scale(0.98);
+}
+.visor {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: rgba(228, 230, 233, 0.97);
+  color: var(--car);
+  padding: 14px;
+  gap: 12px;
+  overflow: hidden;
+  transition: opacity 200ms var(--sal);
+}
+.visor[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+@starting-style {
+  .visor[open] {
+    opacity: 0;
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.visor__b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.redondo {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transition: transform 160ms var(--sal);
+}
+.redondo:active {
+  transform: scale(0.95);
+}
+.visor__f {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.visor__f img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 20px;
+  object-fit: contain;
+  user-select: none;
+}
+.visor__p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.visor__p p {
+  max-width: 32em;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: grid;
+  place-items: center;
+}
+.visor--todas[open] {
+  grid-template-rows: auto 1fr;
+}
+.visor__t {
+  overflow: auto;
+  min-height: 0;
+}
+.todas {
+  columns: 4 240px;
+  column-gap: 14px;
+  padding: 4px 4px 30px;
+}
+.todas .ft {
+  width: 100%;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+.todas .ft img {
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 600px) {
+  .ft img {
+    height: 186px;
+  }
+  .todas {
+    columns: 2;
+    column-gap: 10px;
+  }
+  .todas .ft {
+    margin-bottom: 10px;
+    border-radius: 16px;
+  }
+  .todas {
+    columns: 2;
+    column-gap: 10px;
+  }
+  .todas .ft {
+    margin-bottom: 10px;
+    border-radius: 16px;
+  }
+}

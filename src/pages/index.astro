@@ -1,0 +1,117 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Letras from '../components/Letras.astro';
+import Paso from '../components/Paso.astro';
+import Visor from '../components/Visor.astro';
+import { CARRERAS, EN_CONSTRUCCION } from '../data/carreras.js';
+import { FOTOS } from '../data/fotos.js';
+
+// Informe de gestión 2025 de la Facultad de Minas (corte: diciembre de 2025)
+const CIFRAS = [['6.838', 'estudiantes'], ['12', 'ingenierías'], ['39', 'laboratorios'], ['73', 'grupos de investigación']];
+const HISTORIA = [
+  ['1887', 'Abre la Escuela Nacional de Minas'], ['1940', 'Se une a la Universidad Nacional'], ['1944', 'Se estrena la sede de Robledo'],
+  ['1991', 'Primer doctorado en Ingeniería del país'], ['1994', 'Los bloques M3 y M5 son Patrimonio Nacional'],
+];
+const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
+---
+<Base titulo="Minas Medellín · Las doce ingenierías de la Facultad de Minas" pagina="inicio"
+  descripcion="El hub estudiantil de la Facultad de Minas de la UNAL Medellín: entra a la web de tu carrera, mira las rutas intercampus y encuentra herramientas e información.">
+  <link slot="head" rel="preload" as="image" href="/img/h-arco.webp" fetchpriority="high" />
+  <main>
+    <section class="portada" data-portada>
+      <div class="portada__foto" data-foto><img src="/img/h-arco.webp" alt="Fachada del bloque M5 con el letrero Facultad Nacional de Minas y sus murales" width="1200" height="800" /></div>
+      <div class="ancho portada__in">
+        <h1><img class="portada__logo" data-logo src="/img/marca.svg" alt="Minas Medellín" width="720" height="357" /></h1>
+        <div class="portada__p vidrio" data-panel>
+          <p>La Facultad de Minas de la Universidad Nacional, en Medellín. Ingeniería desde 1887.</p>
+          <dl class="cifras">{CIFRAS.map(([n, t]) => <div><dt>{t}</dt><dd data-n>{n}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="ancho">
+        <div class="sec__cab"><Letras class="titulo" texto="¿Por qué aquí?" /><p>Si estás escogiendo universidad, esto es lo que encuentras en Minas.</p></div>
+        <div class="razones">
+          <article class="rz" data-rv><img data-px src="/img/g-clase.webp" alt="Estudiantes con microscopios en un laboratorio" width="1100" height="734" loading="lazy" /><div class="rz__v vidrio"><h3>Aprendes con las manos</h3><p>39 laboratorios y 73 grupos de investigación, 16 de ellos en A1, la categoría más alta del país.</p></div></article>
+          <article class="rz rz--c rz--ama" data-rv><p class="gran"><span data-n>11</span><small>de 12</small></p><h3>Carreras con acreditación de alta calidad</h3><p>La Universidad Nacional también la tiene como institución.</p></article>
+          <article class="rz rz--c" data-rv><ul class="rank"><li><b data-n>42</b><span>del mundo en Ingeniería de Petróleos</span></li><li><b data-n>53</b><span>del mundo en Minas y Metalurgia</span></li></ul><h3>Entre las mejores del mundo</h3><p>Ranking QS por áreas, 2026.</p></article>
+          <article class="rz" data-rv><img data-px src="/img/g-cupula.webp" alt="Cúpula del Aula Máxima cubierta de murales" width="1300" height="675" loading="lazy" /><div class="rz__v vidrio"><h3>Estudias dentro de una obra de arte</h3><p>Pedro Nel Gómez diseñó los edificios y pintó sus murales. Hoy son Patrimonio Nacional.</p></div></article>
+          <article class="rz" data-rv><img data-px src="/img/h-plaza.webp" alt="Estudiantes en la plazoleta de la Facultad" width="1700" height="957" loading="lazy" /><div class="rz__v vidrio"><h3>Hay vida fuera de clase</h3><p>Gimnasio, fútbol sala, ajedrez, baloncesto, voleibol, tenis, música y las semanas de cada carrera.</p></div></article>
+          <article class="rz rz--c" data-rv><h3 class="rz__t">Es pública, y tu matrícula puede salir gratis</h3><p>La Nacional está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p><a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a></article>
+        </div>
+        <p class="fuente">Datos a diciembre de 2025, del <a href="https://minas.medellin.unal.edu.co/">informe de gestión de la Facultad</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec historia">
+      <div class="ancho historia__in">
+        <div>
+          <Letras class="titulo" texto="Desde 1887" />
+          <p class="grande">Empezó con una sola carrera, Ingeniería de Minas. Sus egresados construyeron el Ferrocarril de Antioquia y diseñaron hidroeléctricas.</p>
+          <ol class="anios">{HISTORIA.map(([a, t]) => <li><b>{a}</b><span>{t}</span></li>)}</ol>
+        </div>
+        <div class="archivo">
+          <figure data-rv><img src="/img/g-1887.webp" alt="Fotografía antigua de la primera sede" width="800" height="322" loading="lazy" /><figcaption>Los orígenes de la Escuela, en su archivo</figcaption></figure>
+          <figure data-rv><img src="/img/g-ferro.webp" alt="Boca de un túnel de ferrocarril con rieles" width="700" height="639" loading="lazy" /><figcaption>Un túnel del ferrocarril, en el archivo de la Facultad</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lema"><div class="ancho"><Letras texto="Trabajo y Rectitud" /><p>El lema de la Facultad.</p></div></section>
+
+    <section class="sec">
+      <div class="ancho">
+        <div class="sec__cab"><Letras class="titulo" texto="Doce carreras" /><p>Cada una con su propia malla.</p></div>
+        <ul class="sellos" data-rvs>
+          {CARRERAS.map((c) => {
+            const Tag = c.url ? 'a' : 'div';
+            return <li><Tag class="sello" href={c.url || undefined} data-carrera={c.url ? c.id : undefined} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}><img src={`/img/logo-${c.id}.webp`} alt="" width="124" height="124" loading="lazy" />{c.nombre}</Tag></li>;
+          })}
+          {EN_CONSTRUCCION.map((c) => <li><div class="sello"><img src="/img/m-gris.svg" alt="" width="124" height="124" loading="lazy" />{c.nombre}</div></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="contacto">
+      <img data-px src="/img/h-aerea.webp" alt="Vista aérea del campus Robledo entre árboles" width="1800" height="1013" loading="lazy" />
+      <div class="ancho">
+        <div class="contacto__p vidrio" data-rv>
+          <Letras texto="Contacto" />
+          <ul class="datos">
+            <li><Icono nombre="map-pin" px={26} /><span><b>Carrera 80 # 65-223</b>Campus Robledo, Medellín</span></li>
+            <li><Icono nombre="phone" px={26} /><span><a href="tel:+576044255000">+57 (604) 425 5000</a></span></li>
+            <li><Icono nombre="instagram" px={26} /><span><a href="https://www.instagram.com/minasmedellinunal">@minasmedellinunal</a></span></li>
+            <li><Icono nombre="globe" px={26} /><span><a href="https://minas.medellin.unal.edu.co/">minas.medellin.unal.edu.co</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec galeria">
+      <div class="ancho galeria__cab"><div class="sec__cab"><Letras class="titulo" texto="Así se vive" /></div><button type="button" class="boton boton--claro" id="ver-todas">Ver todas las fotos</button></div>
+      <div class="cintas" data-galeria="todas">
+        {filas.map((fila, i) => (
+          <div class:list={['pista', { 'pista--r': i }]}>
+            {[...fila, ...fila].map((f, j) => (
+              <button type="button" class="ft" data-foto={f.archivo} aria-label={`Ampliar: ${f.texto}`} tabindex={j < fila.length ? undefined : -1} aria-hidden={j < fila.length ? undefined : 'true'}>
+                <img src={`/img/${f.archivo}.webp`} alt="" width={Math.round((268 * f.ancho) / f.alto)} height="268" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <dialog class="visor visor--todas" id="todas" aria-label="Todas las fotos">
+    <div class="visor__b"><h2 class="h">Todas las fotos</h2><button type="button" class="redondo vidrio" data-cerrar aria-label="Cerrar"><Icono nombre="x" px={24} /></button></div>
+    <div class="visor__t"><div class="todas" data-galeria="todas" data-lista>
+      {FOTOS.map((f) => <button type="button" class="ft" data-foto={f.archivo} aria-label={`Ampliar: ${f.texto}`}><img src={`/img/${f.archivo}.webp`} alt={f.texto} width={f.ancho} height={f.alto} loading="lazy" /></button>)}
+    </div></div>
+  </dialog>
+  <Visor />
+  <Paso />
+</Base>
