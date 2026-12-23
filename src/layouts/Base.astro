@@ -1,0 +1,40 @@
+---
+import '@fontsource/alfa-slab-one/latin-400.css';
+import '@fontsource/graduate/latin-400.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '../styles/global.css';
+import Barra from '../components/Barra.astro';
+import Pie from '../components/Pie.astro';
+
+interface Props { titulo: string; descripcion: string; pagina: string }
+const { titulo, descripcion, pagina } = Astro.props;
+const url = Astro.site && new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#E4E6E9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {url && <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><meta property="og:image" content={new URL('/img/og.jpg', Astro.site)} /></>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <slot name="head" />
+  </head>
+  <body>
+    <Barra pagina={pagina} />
+    <slot />
+    <Pie />
+    <script>import '../scripts/movimiento.js';</script>
+  </body>
+</html>

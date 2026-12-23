@@ -1,0 +1,23 @@
+---
+import Icono from './Icono.astro';
+const { pagina } = Astro.props;
+const PESTANAS = [
+  { id: 'inicio', url: '/', texto: 'Inicio', icono: 'house' },
+  { id: 'carreras', url: '/carreras', texto: 'Carreras', icono: 'door-open' },
+  { id: 'rutas', url: '/rutas', texto: 'Rutas', icono: 'bus' },
+  { id: 'herramientas', url: '/herramientas', texto: 'Herramientas', icono: 'wrench' },
+  { id: 'informacion', url: '/informacion', texto: 'Información', icono: 'info' },
+];
+---
+<header class:list={['barra', { 'barra--inicio': pagina === 'inicio' }]}>
+  <div class="ancho barra__f">
+    <div class="barra__in vidrio"><a class="barra__marca" href="/" aria-label="Minas Medellín, ir al inicio"><img class="pal" src="/img/marca-barra.svg" alt="" width="107" height="50" /></a></div>
+    <nav class="barra__tabs vidrio" aria-label="Secciones">
+      {PESTANAS.map((p) => (
+        <a class="tab" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>
+          {p.id === pagina && <span class="tab__fondo"></span>}<Icono nombre={p.icono} />{p.texto}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

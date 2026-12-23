@@ -1,0 +1,10 @@
+---
+// Selector de pastilla: el fondo se desliza hasta la opción elegida (src/scripts/selector.js)
+import Icono from './Icono.astro';
+interface Props { nombre: string; etiqueta: string; opciones: { valor: string; texto: string; icono?: string }[]; elegida?: string; class?: string }
+const { nombre, etiqueta, opciones, elegida = opciones[0].valor, class: clase } = Astro.props;
+---
+<div class:list={['seg', clase]} style={`--n:${opciones.length}`} role="group" aria-label={etiqueta} data-seg={nombre}>
+  <span class="ind" aria-hidden="true"></span>
+  {opciones.map((o) => <button type="button" data-valor={o.valor} aria-pressed={String(o.valor === elegida)}>{o.icono && <Icono nombre={o.icono} />}{o.texto}</button>)}
+</div>

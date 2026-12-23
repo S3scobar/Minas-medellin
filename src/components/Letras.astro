@@ -1,0 +1,7 @@
+---
+// Título con letras universitarias: relleno amarillo, borde blanco y contorno gris
+interface Props { texto: string; nivel?: 1 | 2; class?: string }
+const { texto, nivel = 2, class: clase } = Astro.props;
+const Tag = `h${nivel}` as 'h1';
+---
+<Tag class:list={['letras', clase]} data-t={texto}>{texto}</Tag>
