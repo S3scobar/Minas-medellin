@@ -6,6 +6,25 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+### Añadido
+
+- Las cuatro herramientas completas dentro del sitio: ¿Coroné? con varias notas, Calculadora PAPA, Unir PDF e Imagen a PDF (y al revés). Los archivos no salen del dispositivo.
+- Menú: la pestaña responde al tocarla y, si la página tarda, se ve su esqueleto.
+- Carreras: preguntas de quien quiere entrar a Minas.
+- Para buscadores: mapa del sitio, robots.txt, datos estructurados, y títulos y descripciones por página.
+
+### Cambiado
+
+- Los nombres de quienes hicieron la web van en grande en todas las páginas.
+- Información: PAPA ahora explica qué decide tu promedio; el cálculo queda solo en Herramientas.
+- Inicio: las tarjetas de «¿Por qué aquí?» ocupan mucho menos.
+
+### Corregido
+
+- Al tocar en el celular ya no aparece un recuadro azul.
+- Solicitudes: solo confirma el estudiante, no el docente.
+- Citas: lo que suma al IPA es la encuesta docente, no los cuestionarios de Bienestar.
+
 ## [0.1.0] - 2026-12-23
 
 Primera versión, en fase alfa.
