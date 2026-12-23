@@ -16,3 +16,8 @@ test('las imágenes escritas en las páginas existen', () => {
   const paginas = readdirSync(new URL('src', raiz), { recursive: true }).map((f) => new URL(`src/${f.replaceAll('\\', '/')}`, raiz)).filter((f) => statSync(f).isFile() && /\.astro$/.test(f.pathname));
   for (const p of paginas) for (const [, ruta] of readFileSync(p, 'utf8').matchAll(/"(\/img\/[\w.-]+)"/g)) assert.ok(existe(ruta), `${p.pathname}: ${ruta}`);
 });
+
+test('los estilos generales van en una capa, para que no pisen los de cada página', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8').replace(/\/\*.*?\*\//gs, '').trim();
+  assert.match(css, /^@layer base \{\n(?: .*\n|\n)*\}$/);
+});
