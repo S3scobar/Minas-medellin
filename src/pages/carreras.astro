@@ -1,0 +1,43 @@
+---
+import '../styles/carreras.css';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Letras from '../components/Letras.astro';
+import Paso from '../components/Paso.astro';
+import { CARRERAS, EN_CONSTRUCCION } from '../data/carreras.js';
+---
+<Base titulo="Carreras · Minas Medellín" pagina="carreras" descripcion="Las doce ingenierías de la Facultad de Minas y la web estudiantil de cada una: malla, avance, rutas, convenios y más.">
+  <main class="pagina">
+    <div class="ancho">
+      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Carreras" /><p>Toca Ir y entras a la web de esa ingeniería, con su malla, tu avance, las rutas y todo lo demás.</p></div>
+      <ul class="tarjetas" data-rvs>
+        {CARRERAS.map((c) => (
+          <li>
+            <article class="tj" style={`--fo:${c.fondo};--ac:${c.acento}`}>
+              <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" /></div>
+              <div class="tj__t">
+                <h2>{c.nombre}</h2><p>{c.texto}</p>
+                {c.url
+                  ? <a class="boton" href={c.url} aria-label={`Ir a la web de ${c.nombre}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Ir <Icono nombre="arrow-right" px={18} /></a>
+                  : <span class="pronto">Pronto</span>}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <h2 class="sub">En construcción</h2>
+      <ul class="tarjetas" data-rvs>
+        {EN_CONSTRUCCION.map((c) => (
+          <li>
+            <article class="tj obra">
+              <div class="tj__l"><img src="/img/m-gris.svg" alt="" width="122" height="122" /></div>
+              <div class="cinta">En construcción</div>
+              <div class="tj__t"><h2>{c.nombre}</h2><p>{c.texto}</p><a href="https://minas.medellin.unal.edu.co/formacion/pregrados">Ver en la Facultad</a></div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+  <Paso />
+</Base>

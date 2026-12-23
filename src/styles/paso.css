@@ -1,0 +1,30 @@
+.cruce {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  color: #fff;
+}
+.cruce > div {
+  position: absolute;
+  inset: 0;
+}
+.cruce__c {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  text-align: center;
+}
+.cruce__c img {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+}
+.cruce__c b {
+  font-family: var(--tit);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  max-width: 12em;
+}
