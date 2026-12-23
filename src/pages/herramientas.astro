@@ -1,0 +1,48 @@
+---
+import '../styles/herramientas.css';
+import '../styles/campo.css';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Letras from '../components/Letras.astro';
+
+const HERRAMIENTAS = [
+  ['calculator', 'Calculadora PAPA', 'Proyecta cómo quedará tu PAPA con las notas de este semestre.'],
+  ['files', 'Unir PDF', 'Junta varios PDF en uno, en el orden que quieras. No se sube nada.'],
+  ['image', 'Imagen a PDF', 'Convierte tus fotos o apuntes en un solo PDF.'],
+];
+---
+<Base titulo="Herramientas · Minas Medellín" pagina="herramientas" descripcion="¿Coroné?, calculadora PAPA, unir PDF e imagen a PDF para estudiantes de la Facultad de Minas.">
+  <main class="pagina">
+    <div class="ancho">
+      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Herramientas" /><p>Sirven para cualquier carrera y todo corre en tu dispositivo.</p></div>
+      <section class="corone" id="corone">
+        <div class="corone__f">
+          <h2 class="h">¿Coroné?</h2>
+          <p>Mira qué nota necesitas en lo que falta para pasar la materia.</p>
+          <div class="campo"><label for="pct">Ya me evaluaron <output for="pct">60 %</output></label><input id="pct" type="range" min="10" max="95" step="5" value="60" /></div>
+          <div class="campo"><label for="nota">Mi nota hasta ahora <output for="nota">2.8</output></label><input id="nota" type="range" min="0" max="5" step="0.1" value="2.8" /></div>
+        </div>
+        <div class="corone__r" aria-live="polite"><p id="corone-antes">Necesitas</p><span class="num" id="corone-n">3.2</span><p id="corone-despues">en el 40 % que falta</p></div>
+      </section>
+      <ul class="filas">
+        {HERRAMIENTAS.map(([icono, nombre, texto]) => (
+          <li><span class="ic"><Icono nombre={icono} px={24} /></span><div><h3>{nombre}</h3><p>{texto}</p></div><a class="boton boton--carbon" href="https://sistemasunal.vercel.app/herramientas.html" aria-label={`Abrir ${nombre}`}>Abrir</a></li>
+        ))}
+      </ul>
+    </div>
+  </main>
+  <script>
+    import { notaQueFalta } from '../scripts/calculos.js';
+    const $ = (id) => document.getElementById(id);
+    function calcular() {
+      const pct = Number($('pct').value), nota = Number($('nota').value), x = notaQueFalta(pct, nota);
+      document.querySelector('output[for=pct]').textContent = `${pct} %`;
+      document.querySelector('output[for=nota]').textContent = nota.toFixed(1);
+      $('corone-antes').textContent = x <= 0 ? '¡Coronaste!' : x > 5 ? 'Ya no alcanza' : 'Necesitas';
+      $('corone-n').textContent = x <= 0 ? '0.0' : x > 5 ? '+5.0' : x.toFixed(1);
+      $('corone-despues').textContent = `en el ${100 - pct} % que falta`;
+    }
+    $('corone').addEventListener('input', calcular);
+    calcular(); // el navegador puede restaurar los valores al volver
+  </script>
+</Base>

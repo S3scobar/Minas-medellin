@@ -1,0 +1,57 @@
+/* Deslizador con rótulo y valor */
+.campo {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+}
+.campo label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.campo output {
+  font-family: var(--tit);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+}
+.campo input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+.campo input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--gri);
+}
+.campo input::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--gri);
+}
+.campo input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -10px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ama);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 2px var(--med);
+}
+.campo input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ama);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 2px var(--med);
+}
