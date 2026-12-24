@@ -3,10 +3,12 @@
 // «de»: se dice «Ingeniería de Control», pero «Ingeniería Civil»
 export const completo = (c) => `Ingeniería ${c.de ? 'de ' : ''}${c.nombre}`;
 
+// El orden de esta lista es el orden en que salen en la web
 export const CARRERAS = [
   { id: 'sistemas', nombre: 'Sistemas e Informática', de: true, fondo: '#0A2C52', acento: '#2580DA', url: 'https://sistemasunal.vercel.app/', texto: 'Software, datos e inteligencia artificial para resolver problemas de personas y organizaciones.' },
-  { id: 'electrica', nombre: 'Eléctrica', fondo: '#1E1918', acento: '#27AFC9', url: 'https://electrica-chi.vercel.app/index.html', texto: 'Genera, transporta y usa mejor la energía, con automatización y fuentes renovables.' },
   { id: 'ambiental', nombre: 'Ambiental', fondo: '#2C563E', acento: '#00BCC8', url: 'https://ambiental-beta.vercel.app/', texto: 'Cuida el agua, el aire y el suelo: previene y resuelve problemas ambientales.' },
+  { id: 'industrial', nombre: 'Industrial', fondo: '#2E1A47', acento: '#A98BFA', url: 'https://industrial-unal.vercel.app/', texto: 'Mejora la producción, la logística y los servicios para hacer más con menos.' },
+  { id: 'electrica', nombre: 'Eléctrica', fondo: '#1E1918', acento: '#27AFC9', url: 'https://electrica-chi.vercel.app/index.html', texto: 'Genera, transporta y usa mejor la energía, con automatización y fuentes renovables.' },
   { id: 'quimica', nombre: 'Química', fondo: '#3B0F20', acento: '#E8743B', url: 'https://quimica-cyan-one.vercel.app/', texto: 'Convierte materias primas en productos útiles, del laboratorio a la planta.' },
   { id: 'mecanica', nombre: 'Mecánica', fondo: '#11284D', acento: '#F8AF3C', url: 'https://mecanicaunmed.vercel.app/', texto: 'Diseña, simula y fabrica las máquinas y los motores que mueven la industria.' },
   { id: 'geologica', nombre: 'Geológica', fondo: '#2B5346', acento: '#C45130', url: 'https://geologica.vercel.app/index.html', texto: 'Lee la Tierra para construir seguro, hallar recursos y anticipar deslizamientos.' },
@@ -18,5 +20,4 @@ export const CARRERAS = [
 export const EN_CONSTRUCCION = [
   { nombre: 'Administrativa', texto: 'Une ingeniería y gestión para dirigir proyectos, finanzas y organizaciones.' },
   { nombre: 'Control', de: true, texto: 'Automatiza procesos y robots para que trabajen solos y con precisión.' },
-  { nombre: 'Industrial', texto: 'Mejora la producción, la logística y los servicios para hacer más con menos.' },
 ];
