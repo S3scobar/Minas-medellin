@@ -7,7 +7,7 @@ import { AUTORES } from '../data/autores.js';
   <div class="ancho">
     <p class="hechos__t">Esta web la diseñaron y programaron</p>
     <ul>
-      {AUTORES.map((a) => <li><Letras texto={a.nombre} /><a href={a.url} rel="author"><Icono nombre={a.icono} px={20} />{a.usuario}</a></li>)}
+      {AUTORES.map((a) => <li><Letras texto={a.nombre} /><div class="hechos__redes">{a.redes.map((r) => <a href={r.url} rel="author" aria-label={`${r.red} de ${a.nombre}`} title={r.url.startsWith('mailto:') ? r.url.slice(7) : r.red}><Icono nombre={r.icono} px={26} /></a>)}</div></li>)}
     </ul>
   </div>
 </section>

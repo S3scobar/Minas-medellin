@@ -374,14 +374,29 @@
   .hechos .letras {
     font-size: clamp(34px, 4.6vw, 58px);
   }
+  .hechos__redes {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
   .hechos a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin-top: 10px;
-    color: var(--car);
-    font-weight: 600;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--car);
+    color: #fff;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .hechos a:active {
+    transform: scale(0.95);
+  }
+  @media (hover: hover) {
+    .hechos a:hover {
+      background: var(--ama);
+      color: var(--car);
+    }
   }
 
   /* Esqueletos: el brillo recorre las piezas mientras llega el contenido */
