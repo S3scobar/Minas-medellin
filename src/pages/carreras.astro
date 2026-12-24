@@ -8,7 +8,7 @@ import { CARRERAS, completo, EN_CONSTRUCCION } from '../data/carreras.js';
 const NOMBRES = [...CARRERAS, ...EN_CONSTRUCCION].map(completo).sort((a, b) => a.localeCompare(b, 'es'));
 const enLista = `${NOMBRES.slice(0, -1).join(', ')} y ${NOMBRES.at(-1)}`;
 const PREGUNTAS = [
-  ['¿Qué carreras tiene la Facultad de Minas?', `Doce ingenierías: ${enLista}. Once de ellas tienen acreditación de alta calidad.`],
+  ['¿Qué carreras tiene la Facultad de Minas?', `Doce ingenierías: ${enLista}. Las doce tienen acreditación de alta calidad.`],
   ['¿Hay más ingenierías en la UNAL Medellín?', 'Sí, en otras facultades de la sede: Ingeniería Biológica e Ingeniería Física en Ciencias, e Ingeniería Agrícola e Ingeniería Agronómica en Ciencias Agrarias.'],
   ['¿Cómo entro a estudiar ingeniería en la UNAL?', 'Te inscribes en la página de Admisiones y presentas la prueba de admisión. Ahí están las fechas, los requisitos y los programas especiales de ingreso.', ['Ir a Admisiones', 'https://admisiones.unal.edu.co/pregrado/']],
   ['¿Cuánto cuesta la matrícula?', 'Es una universidad pública y está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.'],
