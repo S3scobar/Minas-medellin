@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-23
+
+### Añadido
+
+- Pie: cada autor tiene los íconos de sus redes; Santiago suma GitHub y correo.
+
 ## [0.4.0] - 2026-12-23
 
 ### Añadido
