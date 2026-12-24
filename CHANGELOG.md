@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-23
+
+### Añadido
+
+- Carreras: Ingeniería Civil ya tiene su tarjeta con sello y enlace a su web.
+
 ## [0.3.1] - 2026-12-23
 
 ### Corregido

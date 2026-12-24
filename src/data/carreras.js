@@ -12,11 +12,11 @@ export const CARRERAS = [
   { id: 'geologica', nombre: 'Geológica', fondo: '#2B5346', acento: '#C45130', url: 'https://geologica.vercel.app/index.html', texto: 'Lee la Tierra para construir seguro, hallar recursos y anticipar deslizamientos.' },
   { id: 'petroleos', nombre: 'Petróleos', de: true, fondo: '#0B1F3A', acento: '#D4AF37', url: 'https://petroleos.vercel.app/', texto: 'Explora, perfora y produce petróleo y gas con geociencias, física y simulación.' },
   { id: 'minas', nombre: 'Minas y Metalurgia', de: true, fondo: '#0A0A0A', acento: '#FFC107', url: 'https://minas-self.vercel.app/', texto: 'La carrera con la que nació la Facultad: del yacimiento al metal.' },
+  { id: 'civil', nombre: 'Civil', fondo: '#434A54', acento: '#FFB612', url: 'https://civil-unal.vercel.app/', texto: 'Planea y construye vías, puentes, edificios y acueductos.' },
 ];
 
 export const EN_CONSTRUCCION = [
   { nombre: 'Administrativa', texto: 'Une ingeniería y gestión para dirigir proyectos, finanzas y organizaciones.' },
-  { nombre: 'Civil', texto: 'Planea y construye vías, puentes, edificios y acueductos.' },
   { nombre: 'Control', de: true, texto: 'Automatiza procesos y robots para que trabajen solos y con precisión.' },
   { nombre: 'Industrial', texto: 'Mejora la producción, la logística y los servicios para hacer más con menos.' },
 ];
