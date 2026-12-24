@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.6.1] - 2026-12-24
+
+### Cambiado
+
+- Carreras: Ingeniería Eléctrica estrena sello y colores.
+
 ## [0.6.0] - 2026-12-24
 
 ### Añadido
