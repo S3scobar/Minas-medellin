@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.6.3] - 2026-12-24
+
+### Corregido
+
+- Citas de inscripción: los cuatro grupos y el IPA siguen las reglas oficiales vigentes desde 2026-2S.
+
 ## [0.6.2] - 2026-12-24
 
 ### Cambiado

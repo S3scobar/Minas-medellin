@@ -71,8 +71,9 @@ const citas = $('#citas-j'), grupos = $$('[data-grupo]', citas), ipa = $$('#ipa 
 let miGrupo = 3;
 function ubicarme() {
   const li = $$('.fila li', citas)[miGrupo], puntos = $$('i', li), fila = $('.fila', citas).getBoundingClientRect();
-  const suma = ipa.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
-  const p = puntos[miGrupo === 3 ? [8, 5, 3, 0][suma] : 1].getBoundingClientRect();
+  const extra = ipa.reduce((t, b) => t + (b.getAttribute('aria-pressed') === 'true' ? Number(b.dataset.pts) : 0), 0);
+  $('#ipa-total b').textContent = 1 + extra;
+  const p = puntos[miGrupo === 3 ? Math.round(8 * (1 - extra / 5)) : 1].getBoundingClientRect();
   tu.style.transform = `translate(${p.left + p.width / 2 - fila.left}px, ${p.top + p.height / 2 - fila.top}px)`;
 }
 citas.addEventListener('click', (e) => {
@@ -83,7 +84,7 @@ citas.addEventListener('click', (e) => {
     marcar(grupos, miGrupo);
     mostrar($$('.respuesta p', citas), miGrupo);
     $$('.fila li', citas).forEach((li, i) => li.classList.toggle('on', i === miGrupo));
-    $('#ipa').hidden = miGrupo !== 3;
+    $('#ipa').hidden = $('#ipa-total').hidden = miGrupo !== 3;
   } else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   ubicarme();
 });

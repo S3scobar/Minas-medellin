@@ -1,13 +1,14 @@
 ---
 import Tema from './Tema.astro';
 import Icono from '../Icono.astro';
+// Reglas desde 2026-2S (Circular 13 de 2026): https://dninfoa.unal.edu.co/citaciones/
 const GRUPOS = [
-  ['Acciones afirmativas', 'Tengo una discapacidad registrada, cuido a alguien o represento a la U en un deporte', 'Entran primero quienes tienen discapacidad registrada, deportistas de representación, cuidadores y poblaciones con enfoque diferencial.'],
-  ['Permanencia', 'La Universidad me está acompañando porque voy en riesgo', 'Estudiantes en transición o en riesgo académico temprano que la Universidad identificó para acompañarlos.'],
-  ['Por graduarse', 'Ya pasé del 80 % de la carrera', 'Con más del 80 % de avance tienes prioridad para asegurar tus últimas materias.'],
-  ['Todos los demás', 'Ninguna de las anteriores', 'El grupo más grande. Aquí adentro el orden lo da tu IPA: súbelo con estos tres.'],
+  ['Discapacidad', 'Tengo una discapacidad con refrendación vigente', 'Situación de discapacidad (Acuerdo 036 de 2012). Tiene franja preferencial desde el día hábil antes de abrir la inscripción y una hora más en cada cita.'],
+  ['Vulnerabilidad o riesgo', 'Cumplo alguna condición del grupo 2', 'Basta una: traslado (primera matrícula en el nuevo plan), te sostienes tú mismo según el PBM, reingreso aprobado, PEAMA, PAES o PAET entre la 2.ª y la 5.ª matrícula, PAPA de 3.1 o menos, cancelaste el semestre anterior, vas en segunda matrícula, o vuelves de movilidad interinstitucional, de movilidad entre sedes o de reserva de cupo.'],
+  ['Avance del 80 % o más', 'Ya voy en el 80 % o más de la carrera', 'Primero quienes tienen 90 % o más y después quienes van entre 80 % y 90 %.'],
+  ['Todos los demás', 'Ninguna de las anteriores', 'Primero va tu subgrupo, de 10 en 10 % de avance (empieza el de 0 a 10 %). Dentro de él manda tu IPA: súbelo con estos cuatro.'],
 ];
-const IPA = ['Hice el RII', 'Me fue bien este semestre', 'Llené la encuesta docente'];
+const IPA = [['Vas entre la 3.ª y la 5.ª matrícula', 1], ['Estás en el 10 % de mejores promedios', 1], ['Llenaste EDIFICANDO (encuesta docente)', 2], ['Llenaste el RII', 1]];
 ---
 <Tema id="citas" titulo="Citas de inscripción" clave="Ya no manda el PAPPI. Manda *tu grupo*."
   puntos={[
@@ -16,7 +17,7 @@ const IPA = ['Hice el RII', 'Me fue bien este semestre', 'Llené la encuesta doc
     ['moon', '¿Se te pasó? 5:50 p. m.', 'A esa hora abre la cita nocturna para inscribir lo que quedó pendiente.'],
   ]}
   consejo="Usa una ventana de incógnito limpia para que la sesión no se bloquee."
-  enlace={{ texto: 'Ver mi cita', url: 'https://dninfoa.unal.edu.co/citaciones/' }}>
+  enlace={{ texto: 'Ver las reglas oficiales', url: 'https://dninfoa.unal.edu.co/citaciones/' }}>
   <div class="escena citas" id="citas-j">
     <p class="pregunta">¿Cuál eres tú?</p>
     <div class="fichas" role="group" aria-label="¿Cuál eres tú?">{GRUPOS.map(([, yo], i) => <button type="button" data-grupo={i} aria-pressed={String(i === 3)}>{yo}</button>)}</div>
@@ -28,7 +29,8 @@ const IPA = ['Hice el RII', 'Me fue bien este semestre', 'Llené la encuesta doc
       <span class="tu" id="tu">Tú</span>
     </div>
     <div class="respuesta" aria-live="polite">{GRUPOS.map(([n, , d], i) => <p hidden={i !== 3}><b>Grupo {i + 1}. {n}.</b> {d}</p>)}</div>
-    <div class="fichas" id="ipa" role="group" aria-label="Suma a tu IPA">{IPA.map((t) => <button type="button" aria-pressed="false"><Icono nombre="check" px={18} />{t}</button>)}</div>
-    <p class="mini">La fila es un ejemplo. Los puntos exactos los define la DNINFOA y los empates se resuelven al azar.</p>
+    <div class="fichas" id="ipa" role="group" aria-label="Suma a tu IPA">{IPA.map(([t, n]) => <button type="button" data-pts={n} aria-pressed="false"><Icono nombre="check" px={18} />{t} +{n}</button>)}</div>
+    <p class="mini" id="ipa-total" aria-live="polite">Tu puntaje base: <b>1</b> de 6. Todos arrancan con 1.</p>
+    <p class="mini">Si cumples varios grupos, quedas en el de número menor. En primera matrícula decide tu facultad. La fila es un ejemplo y los empates se resuelven al azar.</p>
   </div>
 </Tema>
