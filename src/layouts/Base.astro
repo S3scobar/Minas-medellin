@@ -24,7 +24,7 @@ const datos = {
   '@graph': [
     {
       '@type': 'WebSite', '@id': `${inicio}#web`, url: inicio, name: 'Minas Medellín', alternateName: 'Web estudiantil de la Facultad de Minas', inLanguage: 'es-CO',
-      creator: AUTORES.map((a) => ({ '@type': 'Person', name: a.nombre, sameAs: a.url })),
+      creator: AUTORES.map((a) => ({ '@type': 'Person', name: a.nombre, sameAs: a.redes.map((r) => r.url).filter((u) => u.startsWith('https:')) })),
       about: {
         '@type': 'CollegeOrUniversity', name: 'Facultad de Minas, Universidad Nacional de Colombia, sede Medellín', url: 'https://minas.medellin.unal.edu.co/', foundingDate: '1887',
         address: { '@type': 'PostalAddress', streetAddress: 'Carrera 80 # 65-223', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
