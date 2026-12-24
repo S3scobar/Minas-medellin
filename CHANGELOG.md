@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.6.2] - 2026-12-24
+
+### Cambiado
+
+- Carreras: Ingeniería Química e Ingeniería de Petróleos estrenan sello.
+
 ## [0.6.1] - 2026-12-24
 
 ### Cambiado
