@@ -6,6 +6,16 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-24
+
+### Añadido
+
+- Carreras: Ingeniería Industrial ya tiene su tarjeta con sello y enlace a su web.
+
+### Cambiado
+
+- Carreras: el orden empieza por Sistemas, Ambiental e Industrial.
+
 ## [0.5.1] - 2026-12-24
 
 ### Corregido
