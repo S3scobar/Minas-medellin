@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.5.1] - 2026-12-24
+
+### Corregido
+
+- Inicio y Carreras: las doce carreras tienen acreditación de alta calidad, no once.
+
 ## [0.5.0] - 2026-12-23
 
 ### Añadido
