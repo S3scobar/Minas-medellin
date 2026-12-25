@@ -6,6 +6,16 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.7.0] - 2026-12-24
+
+### Añadido
+
+- Carreras: Ingeniería de Control e Ingeniería Administrativa ya tienen sello, colores y enlace a su web. Las doce quedan activas.
+
+### Eliminado
+
+- La sección «En construcción».
+
 ## [0.6.3] - 2026-12-24
 
 ### Corregido
