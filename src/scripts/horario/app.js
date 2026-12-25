@@ -19,7 +19,7 @@ const barra = html`<header class="sitio">
 const Selector = ({ ultima }) => html`<div class="jv elegir">
   ${barra}
   <main class="elegir__caja">
-    <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></a>
+    <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a>
     <h1>Cuadra tu horario</h1>
     <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
     <p class="elegir__oferta"><b>Oferta ${periodo}.</b> ${avisoOferta(periodo)}</p>

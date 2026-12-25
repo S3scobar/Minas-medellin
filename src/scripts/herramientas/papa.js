@@ -37,7 +37,7 @@ function diagnostico(p) {
 function pintarResultado() {
   const r = calcular(estado);
   el.papa.textContent = r.nuevo.toFixed(2);
-  el.diff.textContent = r.diff > 0 ? `+${r.diff.toFixed(2)} ▲` : r.diff < 0 ? `${r.diff.toFixed(2)} ▼` : '0.00 =';
+  el.diff.textContent = r.diff > 0 ? `+${r.diff.toFixed(2)}` : r.diff < 0 ? `${r.diff.toFixed(2)}` : '0.00';
   el.diff.dataset.tono = r.diff > 0 ? 'sube' : r.diff < 0 ? 'baja' : 'igual';
   el.pappi.textContent = r.pappi.toFixed(2);
   el.cSem.textContent = String(r.credsSem);

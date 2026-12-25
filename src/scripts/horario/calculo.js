@@ -77,7 +77,7 @@ export const cuenta = (m, max = 3) => {
   return une(p);
 };
 
-/* Lo que llega por la red → objetos cómodos de usar */
+/* Lo que llega por la red, en objetos cómodos de usar */
 export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g]) => ({ cod, n, cr, t, pide, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
 
 export const pagina = (lista, n, tam) => {
@@ -95,6 +95,6 @@ export const variantes = (por, g = {}) => {
   return { lista, v: lista[g.v] ? g.v : 0 };
 };
 
-/* El semestre que sigue: 2026-2 → 2027-1 → 2027-2 */
+/* El semestre que sigue: 2026-2, 2027-1, 2027-2 */
 export const siguiente = (periodo) => { const [a, s] = periodo.split('-').map(Number); return s === 1 ? `${a}-2` : `${a + 1}-1`; };
 export const avisoOferta = (periodo) => `La de ${siguiente(periodo)} se cargará cuando esté disponible.`;

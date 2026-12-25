@@ -82,7 +82,7 @@
   background: var(--ama);
 }
 .herr[open] .herr__b svg {
-  rotate: 180deg;
+  rotate: 45deg;
 }
 .herr__b .no,
 .herr[open] .herr__b .si {
@@ -706,6 +706,12 @@
 .unir__mover {
   display: flex;
 }
+.unir__mover :is([data-accion='subir'], [data-accion='bajar']) {
+  width: auto;
+  padding: 0 9px;
+  font-size: 15px;
+  font-weight: 600;
+}
 .unir__mover button:disabled {
   opacity: 0.3;
   cursor: default;
@@ -1042,6 +1048,13 @@
   .herr[open] .herr__b .no,
   .herr__b .si {
     display: none;
+  }
+  .herr .herr__enlace {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .herr__enlace .herr__b {
+    font-size: 13px;
+    letter-spacing: 0.02em;
   }
   .herr__c {
     padding: 0 10px 18px;

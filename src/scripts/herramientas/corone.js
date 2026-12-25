@@ -189,7 +189,7 @@ import { notaQueFalta } from '../calculos.js';
     const caja = $('#corone-chispas');
     caja.innerHTML = '';
     if (reducir || !['fiesta', 'leyenda', 'esfuerzo', 'crack'].includes(estado)) return;
-    const simbolos = { fiesta: ['★', '5.0', '★', '✦'], leyenda: ['▲', '◆', '⚡', '▲'], esfuerzo: ['+1', '↑', '+1', '↑'], crack: ['✓', '★', '✓', '✦'] }[estado];
+    const simbolos = { fiesta: ['★', '5.0', '★', '✦'], leyenda: ['★', '◆', '⚡', '★'], esfuerzo: ['+1', '+', '+1', '+'], crack: ['✓', '★', '✓', '✦'] }[estado];
     for (let i = 0; i < 18; i++) {
       const s = document.createElement('span');
       s.textContent = simbolos[i % simbolos.length];

@@ -1,6 +1,7 @@
 // Próxima salida, mapa y selectores de /rutas. Adaptado de public/js/intercampus.js (web de Sistemas).
 import { aHora, calcularMetro, calcularViaje, relojColombia } from './calculos.js';
 import { elegir } from './selector.js';
+import { tramos } from '../data/mapa.json';
 
 const $ = (s, en = document) => en.querySelector(s), $$ = (s, en = document) => [...en.querySelectorAll(s)];
 const pagina = $('#rutas');
@@ -51,21 +52,23 @@ function pintar() {
 }
 
 /* ---------- Mapa ---------- */
-const RIO_VOL = 'C560 330 500 300 420 292', VOL_ROB = 'C330 284 330 170 250 150C200 138 170 150 132 128', ROB_VOL = 'C170 150 200 138 250 150C330 170 330 284 420 292';
-const ORILLA = { hospital: 'M700 176C770 290 700 390 588 408', suramericana: 'M420 292C400 380 330 450 230 480', caribe: 'M420 292C440 230 620 190 700 70' };
+const unir = (...ids) => ids.map((id, i) => (i ? tramos[id].replace('M', 'L') : tramos[id])).join('');
 const TRAZOS = {
-  'rob-vol': `M132 128${ROB_VOL}`, 'vol-rob': `M420 292${VOL_ROB}`, 'rio-vol': `M588 408${RIO_VOL}`, 'rio-rob': `M588 408${RIO_VOL}${VOL_ROB}`,
-  'hospital-metro': `${ORILLA.hospital}${RIO_VOL}${VOL_ROB}`, 'hospital-vol': 'M420 292C530 350 680 320 700 176',   // directa: no para en Río
-  'suramericana-rio': `M588 408${RIO_VOL}C400 380 330 450 230 480`, 'suramericana-vol': ORILLA.suramericana,
-  'caribe-rio': `M588 408${RIO_VOL}C440 230 620 190 700 70`,
+  'rob-vol': unir('rob-vol'), 'vol-rob': unir('vol-rob'), 'rio-vol': unir('rio-vol'), 'rio-rob': unir('rio-vol', 'vol-rob'),
+  'hospital-metro': unir('hospital-rio', 'rio-vol', 'vol-rob'), 'hospital-vol': unir('vol-hospital'),   // directa: no para en Río
+  'suramericana-rio': unir('rio-vol', 'vol-suramericana'), 'suramericana-vol': unir('vol-suramericana'), 'caribe-rio': unir('rio-vol', 'vol-caribe'),
 };
+const RESTO = { 'rob-vol': 'rio-vol', 'vol-rob': 'rio-vol', 'rio-vol': 'vol-rob' };   // el tramo que no se recorre va punteado
 let viajeDibujado = '';
 function moverBus(viaje) {
   if (viaje === viajeDibujado) return;
   viajeDibujado = viaje;
   const linea = $('#mapa-viaje'), bus = $('#mapa-bus');
   linea.setAttribute('d', TRAZOS[viaje]);
-  $('#mapa-orilla').setAttribute('d', estado.modo === 'metro' ? TRAZOS[viaje] : '');
+  const resto = tramos[RESTO[viaje]] ?? '';
+  $('#mapa').dataset.vista = estado.modo;   // al metro, el mapa se aleja para que quepan las estaciones
+  $('#mapa-resto').setAttribute('d', resto);
+  $('#mapa-orilla').setAttribute('d', TRAZOS[viaje] + resto);
   const largo = linea.getTotalLength();
   bus.querySelector('animateMotion')?.remove();
   if (quieto) {

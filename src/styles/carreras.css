@@ -62,9 +62,6 @@
   position: absolute;
   inset: 0;
 }
-.tj .boton svg {
-  transition: transform 200ms var(--sal);
-}
 .sub + .tarjetas {
   margin-top: 26px;
 }
@@ -77,9 +74,6 @@
   }
   .tj .boton:hover {
     transform: none;
-  }
-  .tj:hover .boton svg {
-    transform: translateX(5px);
   }
 }
 @media (max-width: 980px) {
@@ -151,9 +145,8 @@
 .preg summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 62px;
+  gap: 16px;
+  min-height: 72px;
   padding: 10px 0;
   cursor: pointer;
   list-style: none;
@@ -162,21 +155,334 @@
   display: none;
 }
 .preg h3 {
+  flex: 1;
   font-weight: 600;
   font-size: 20px;
   line-height: 1.3;
 }
-.preg summary svg {
+.preg summary > svg {
   transition: rotate 220ms var(--sal);
 }
-.preg [open] summary svg {
-  rotate: 180deg;
+.preg [open] summary > svg {
+  rotate: 45deg;
 }
-.preg p {
+.preg__i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  transition: background-color 200ms ease;
+}
+.preg [open] .preg__i {
+  background: var(--ama);
+}
+.preg__r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  justify-items: start;
+  padding: 6px 0 32px 60px;
+}
+.preg__r > p {
   max-width: 38em;
-  padding: 0 40px 22px 0;
   text-wrap: pretty;
 }
-.preg p a {
-  white-space: nowrap;
+.preg__r > :is(ul, ol, div) {
+  width: 100%;
+}
+
+/* Las doce, con su logo */
+.doce {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.doce li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 16px;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.doce img {
+  flex: none;
+  border-radius: 50%;
+}
+
+/* La sede y sus facultades */
+.arbol {
+  --hilo: 2px solid var(--med);
+}
+.arbol__raiz {
+  width: max-content;
+  margin: 0 auto;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--car);
+  color: #fff;
+  font-weight: 600;
+}
+.arbol > ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 44px;
+}
+.arbol > ul::before,
+.arbol > ul > li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  height: 22px;
+  border-left: var(--hilo);
+}
+.arbol > ul > li {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff;
+}
+.arbol > ul > li::before {
+  top: -22px;
+}
+.arbol > ul > li::after {
+  content: '';
+  position: absolute;
+  top: -23px;
+  left: -7px;
+  right: -7px;
+  border-top: var(--hilo);
+}
+.arbol > ul > li:first-child::after {
+  left: calc(50% - 1px);
+}
+.arbol > ul > li:last-child::after {
+  right: calc(50% - 1px);
+}
+.arbol > ul > .aqui {
+  background: var(--ama);
+}
+.arbol b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--tit);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+/* Del pago a los resultados */
+.camino {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.camino li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  padding: 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+}
+.camino li + li::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  right: calc(50% + 36px);
+  left: calc(-50% + 36px);
+  border-top: 2px dashed var(--med);
+}
+.camino__i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+}
+.camino li:last-child .camino__i {
+  background: var(--ama);
+}
+.camino b {
+  display: block;
+  font-size: 17.5px;
+}
+
+/* Matrícula: dos salidas */
+.ramas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.ramas li {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #fff;
+  line-height: 1.4;
+}
+.ramas .si {
+  background: var(--ama);
+}
+.ramas span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.ramas b {
+  display: block;
+  margin: 8px 0 6px;
+  font-family: var(--tit);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+}
+
+/* Los campus, como línea de bus */
+.linea {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 26px 12px 22px;
+  border-radius: 20px;
+  background: #fff;
+}
+.linea li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 44px auto auto;
+  justify-items: center;
+  line-height: 1.35;
+  text-align: center;
+}
+.linea li + li::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  right: 50%;
+  width: 100%;
+  height: 6px;
+  background: var(--car);
+}
+.linea i {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--car);
+  border-radius: 50%;
+  background: #fff;
+}
+.linea li:first-child {
+  z-index: 2;
+}
+.linea li:nth-child(2) {
+  z-index: 1;
+}
+.linea .aqui i {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--ama);
+}
+.linea b {
+  margin-top: 8px;
+  font-size: 18px;
+}
+.linea span {
+  font-size: 15.5px;
+  color: var(--piz);
+}
+@media (max-width: 700px) {
+  .preg summary {
+    gap: 12px;
+  }
+  .preg h3 {
+    font-size: 18px;
+  }
+  .preg__r {
+    padding-left: 0;
+  }
+  .doce {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .doce li {
+    gap: 8px;
+    padding: 6px 8px 6px 6px;
+    font-size: 15px;
+  }
+  .doce img {
+    width: 36px;
+    height: 36px;
+  }
+  /* El árbol y el camino bajan en vertical */
+  .arbol__raiz {
+    margin: 0;
+  }
+  .arbol > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0 0 44px;
+  }
+  .arbol > ul::before {
+    display: none;
+  }
+  .arbol > ul > li::before {
+    top: -14px;
+    bottom: 50%;
+    left: -22px;
+    height: auto;
+  }
+  .arbol > ul > li:not(:last-child)::before {
+    bottom: 0;
+  }
+  .arbol > ul > li:nth-child(n)::after {
+    top: 50%;
+    right: 100%;
+    left: -22px;
+  }
+  .camino {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .camino li {
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 14px;
+    padding: 0;
+    text-align: left;
+  }
+  .camino__i {
+    width: 52px;
+    height: 52px;
+  }
+  .camino li + li::before {
+    top: -20px;
+    right: auto;
+    left: 25px;
+    height: 20px;
+    border-top: 0;
+    border-left: 2px dashed var(--med);
+  }
+  .ramas li {
+    padding: 16px;
+    font-size: 16px;
+  }
+  .ramas b {
+    font-size: 28px;
+  }
 }

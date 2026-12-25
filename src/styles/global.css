@@ -2,7 +2,6 @@
 @layer base {
   :root {
     --ama: #ffb612;
-    --oro: #e39a00;
     --car: #434a54;
     --vet: #c3c8cf;
     --cal: #f3f4f6;
@@ -154,12 +153,6 @@
     background: #fff;
     box-shadow:
       inset 0 0 0 4px #fff,
-      inset 0 0 0 6px var(--ama);
-  }
-  .boton--carbon {
-    background: var(--gri);
-    box-shadow:
-      inset 0 0 0 4px var(--gri),
       inset 0 0 0 6px var(--ama);
   }
   .vidrio {

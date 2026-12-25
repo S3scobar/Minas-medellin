@@ -32,7 +32,7 @@ const HISTORIA = [
 ];
 const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
 ---
-<Base titulo="Minas Medellín · Facultad de Minas de la UNAL" pagina="inicio"
+<Base titulo="Minas Medellín" pagina="inicio"
   descripcion="Las doce carreras de ingeniería de la Facultad de Minas, en la UNAL Medellín: cómo entrar, rutas intercampus, calendario, trámites y calculadora de PAPA.">
   <link slot="head" rel="preload" as="image" href="/img/h-arco.webp" fetchpriority="high" />
   <main>
@@ -63,7 +63,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
           <div class="gratis__t">
             <h3 class="resalta">Tu matrícula puede salir <mark>gratis</mark></h3>
             <p>La Nacional es pública. Con la Política de Gratuidad, si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p>
-            <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a>
+            <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar</a>
           </div>
         </div>
         <p class="fuente">Ranking QS por áreas, 2026. Los demás datos son a diciembre de 2025, del <a href="https://minas.medellin.unal.edu.co/">informe de gestión de la Facultad</a>.</p>
@@ -129,7 +129,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
     </section>
 
     <section class="sec galeria">
-      <div class="ancho"><div class="sec__cab"><h2 class="resalta">Minas es <mark>más que clases</mark></h2><p>También hay música, torneos, ferias y maratones de programación.</p></div></div>
+      <div class="ancho galeria__cab"><h2 class="resalta">Recuerdos que <mark>te llevas</mark></h2><p>Clases, música, torneos, ferias y maratones de programación.</p></div>
       <div class="cintas" data-galeria="todas">
         {filas.map((fila, i) => (
           <div class:list={['pista', { 'pista--r': i }]}>
@@ -141,16 +141,9 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
           </div>
         ))}
       </div>
-      <div class="ancho galeria__pie"><button type="button" class="boton boton--claro" id="ver-todas">Ver todas las fotos</button></div>
     </section>
   </main>
 
-  <dialog class="visor visor--todas" id="todas" aria-label="Todas las fotos">
-    <div class="visor__b"><h2 class="h">Todas las fotos</h2><button type="button" class="redondo vidrio" data-cerrar aria-label="Cerrar"><Icono nombre="x" px={24} /></button></div>
-    <div class="visor__t"><div class="todas" data-galeria="todas" data-lista>
-      {FOTOS.map((f) => <button type="button" class="ft" data-foto={f.archivo} aria-label={`Ampliar: ${f.texto}`}><img src={`/img/${f.archivo}.webp`} alt={f.texto} width={f.ancho} height={f.alto} loading="lazy" /></button>)}
-    </div></div>
-  </dialog>
   <Visor />
   <Paso />
 </Base>

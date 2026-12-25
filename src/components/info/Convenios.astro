@@ -14,10 +14,10 @@ const TIPOS = [['convenio', 'De la UNAL', 'Se activan con tu correo instituciona
         <div class="conv">
           {convenios.filter((c) => c.tipo === tipo).map((c) => (
             <details name="convenio">
-              <summary><span class="ic"><Icono nombre={c.icono} px={26} /></span><span><b>{c.nombre}</b>{c.resumen}</span><Icono nombre="chevron-down" px={24} /></summary>
+              <summary><span class="ic"><Icono nombre={c.icono} px={26} /></span><span><b>{c.nombre}</b>{c.resumen}</span><Icono nombre="plus" px={24} /></summary>
               <div class="conv__d">
                 <ol>{c.pasos.map((p) => <li><b>{p.titulo}</b><p>{p.texto}</p></li>)}</ol>
-                <a class="boton" href={c.enlace.url}>Activar <Icono nombre="external-link" px={18} /></a>
+                <a class="boton" href={c.enlace.url}>Activar</a>
               </div>
             </details>
           ))}

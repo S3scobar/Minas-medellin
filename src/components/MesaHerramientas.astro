@@ -1,0 +1,45 @@
+---
+// Dibujo del título de Herramientas: la semana, la nota que falta, el PAPA y los PDF. Es decorativo.
+const DIAS = ['L', 'M', 'M', 'J', 'V'];
+// [día, fila, filas que ocupa, color]
+const CLASES: [number, number, number, string][] = [[0, 0, 2, 'ama'], [1, 1, 2, 'car'], [2, 0, 1, 'med'], [2, 2, 2, 'ama'], [3, 1, 2, 'car'], [4, 2, 1, 'med']];
+const BARRAS = [20, 29, 25, 37, 48];
+const x = (d: number) => 151 + d * 44, y = (f: number) => 58 + f * 37;
+---
+<svg class="mesa" viewBox="0 0 520 260" aria-hidden="true">
+  <g class="mesa__carta">
+    <rect x="136" y="12" width="246" height="204" rx="22" />
+    {DIAS.map((d, i) => <text class="mesa__dia" x={x(i) + 20} y="44">{d}</text>)}
+    {DIAS.map((_, d) => [0, 1, 2, 3].map((f) => <rect class="hueco" x={x(d)} y={y(f)} width="40" height="33" rx="8" />))}
+    {CLASES.map(([d, f, n, c], i) => <rect class={`clase ${c}`} style={`--i:${i}`} x={x(d)} y={y(f)} width="40" height={n * 37 - 4} rx="8" />)}
+  </g>
+  <g transform="rotate(8 468 62)">
+    <g class="mesa__carta">
+      <path d="M444 14h34l24 24v62a12 12 0 0 1-12 12h-46a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" />
+      <circle class="ama" cx="454" cy="50" r="7" />
+      <path class="med" d="M442 92l17-24 11 13 7-8 15 19z" />
+    </g>
+  </g>
+  <g transform="rotate(-6 404 74)">
+    <g class="mesa__carta">
+      <path d="M380 24h34l24 24v64a12 12 0 0 1-12 12h-46a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12z" />
+      <path class="pliegue" d="M414 24v16a8 8 0 0 0 8 8h16z" />
+      <rect class="car" x="378" y="66" width="50" height="26" rx="7" />
+      <text class="mesa__pdf" x="403" y="84.5">PDF</text>
+      <path class="renglon" d="M380 104h44" />
+    </g>
+  </g>
+  <g class="mesa__carta">
+    <rect x="4" y="124" width="164" height="124" rx="22" />
+    <path class="arco" d="M32 204a54 54 0 0 1 108 0" />
+    <path class="arco arco--va" pathLength="100" d="M32 204a54 54 0 0 1 108 0" />
+    <g class="aguja"><path d="M86 204H52" /></g>
+    <circle class="car" cx="86" cy="204" r="7" />
+    <text class="mesa__nota" x="86" y="236">3.0</text>
+  </g>
+  <g class="mesa__carta">
+    <rect x="358" y="140" width="156" height="108" rx="22" />
+    <text class="mesa__papa" x="376" y="166">PAPA</text>
+    {BARRAS.map((h, i) => <rect class={`barra-n ${i === 4 ? 'ama' : 'med'}`} style={`--i:${i}`} x={376 + i * 25} y={232 - h} width="19" height={h} rx="5" />)}
+  </g>
+</svg>

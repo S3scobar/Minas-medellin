@@ -14,9 +14,15 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Cambiado
 
-- Inicio rediseñado: portada centrada, «Tu ingeniería empieza aquí» en lugar de «¿Por qué aquí?», matrícula gratis con foto, contacto en casillas y «Minas es más que clases» en la galería.
+- Inicio rediseñado: portada centrada, «Tu ingeniería empieza aquí» en lugar de «¿Por qué aquí?», matrícula gratis con foto, contacto en casillas y «Recuerdos que te llevas» sobre las fotos en movimiento.
+- Carreras, «Si quieres entrar a Minas»: cada respuesta tiene íconos y un diagrama (las doce con su logo, las facultades, el camino de admisión, la matrícula y los campus).
+- Rutas: el mapa usa calles, río, cerro y campus reales (OpenStreetMap), con un recorrido aproximado por las vías. Se genera con `tools/generar-mapa.mjs`.
+- Carreras, Rutas, Herramientas e Información: cada título va con un dibujo de lo que hay en la página.
+- Toda la web deja de usar flechas: los botones y textos dicen con palabras a dónde llevan.
 - La franja para instalar muestra pantallas reales de la app.
-- Carreras: Ingeniería de Minas y Metalurgia, Ingeniería Geológica, Ingeniería Mecánica e Ingeniería Civil estrenan sello.
+- Ícono de la pestaña del navegador: la M va sin fondo y centrada.
+- Carreras: nuevo orden, para que no queden juntos logos de estilo o color parecido.
+- Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 
 ### Corregido
 

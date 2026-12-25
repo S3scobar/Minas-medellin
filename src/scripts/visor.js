@@ -14,13 +14,11 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.hasAttribute('data-cerrar')) return b.closest('dialog').close();
-  if (b.id === 'ver-todas') return document.getElementById('todas').showModal();
   if (b.dataset.pasar) return mostrar(actual + Number(b.dataset.pasar), true);
   const galeria = b.dataset.foto && b.closest('[data-galeria]');
   if (!galeria) return;
-  // Las filas que se mueven repiten las fotos: la lista completa y en orden es la que tiene data-lista
-  const lista = document.querySelector(`[data-galeria="${galeria.dataset.galeria}"][data-lista]`);
-  fotos = [...lista.querySelectorAll('[data-foto]')].map((n) => ({ foto: n.dataset.foto, texto: n.getAttribute('aria-label').replace('Ampliar: ', '') }));
+  // Las cintas del inicio repiten las fotos: las copias llevan aria-hidden y no cuentan
+  fotos = [...galeria.querySelectorAll('[data-foto]:not([aria-hidden])')].map((n) => ({ foto: n.dataset.foto, texto: n.getAttribute('aria-label').replace('Ampliar: ', '') }));
   mostrar(fotos.findIndex((f) => f.foto === b.dataset.foto));
   visor.showModal();
 });

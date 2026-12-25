@@ -1,24 +1,36 @@
 ---
 import '../styles/carreras.css';
+import '../styles/mesa.css';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Letras from '../components/Letras.astro';
+import MesaCarreras from '../components/MesaCarreras.astro';
 import Paso from '../components/Paso.astro';
-import { CARRERAS, completo } from '../data/carreras.js';
-const NOMBRES = CARRERAS.map(completo).sort((a, b) => a.localeCompare(b, 'es'));
-const enLista = `${NOMBRES.slice(0, -1).join(', ')} y ${NOMBRES.at(-1)}`;
-const PREGUNTAS = [
-  ['¿Qué carreras tiene la Facultad de Minas?', `Doce ingenierías: ${enLista}. Las doce tienen acreditación de alta calidad.`],
-  ['¿Hay más ingenierías en la UNAL Medellín?', 'Sí, en otras facultades de la sede: Ingeniería Biológica e Ingeniería Física en Ciencias, e Ingeniería Agrícola e Ingeniería Agronómica en Ciencias Agrarias.'],
-  ['¿Cómo entro a estudiar ingeniería en la UNAL?', 'Te inscribes en la página de Admisiones y presentas la prueba de admisión. Ahí están las fechas, los requisitos y los programas especiales de ingreso.', ['Ir a Admisiones', 'https://admisiones.unal.edu.co/pregrado/']],
-  ['¿Cuánto cuesta la matrícula?', 'Es una universidad pública y está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.'],
-  ['¿Dónde queda la Facultad de Minas?', 'En el campus Robledo de la UNAL Medellín, Carrera 80 # 65-223. El bus intercampus la une con el campus El Volador.', ['Ver las rutas', '/rutas']],
+import Pregunta from '../components/Pregunta.astro';
+import { CARRERAS } from '../data/carreras.js';
+const ALFABETO = [...CARRERAS].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const FACULTADES = [
+  { nombre: 'Minas', aqui: true, carreras: ['Las doce de esta página'] },
+  { nombre: 'Ciencias', carreras: ['Ingeniería Biológica', 'Ingeniería Física'] },
+  { nombre: 'Ciencias Agrarias', carreras: ['Ingeniería Agrícola', 'Ingeniería Agronómica'] },
+];
+// Orden del calendario de admisión de pregrado, en admisiones.unal.edu.co
+const PASOS = [
+  ['wallet', 'Paga', 'los derechos de inscripción'],
+  ['file-text', 'Inscríbete', 'en la página de Admisiones'],
+  ['calendar-days', 'Consulta', 'tu citación a la prueba'],
+  ['book-open', 'Presenta', 'la prueba de admisión'],
+  ['graduation-cap', 'Mira', 'los resultados de admisión'],
 ];
 ---
 <Base titulo="Carreras de ingeniería en la UNAL Medellín · Minas" pagina="carreras" descripcion="Las doce carreras de ingeniería de la Facultad de Minas de la UNAL Medellín: qué hace cada una, su web con la malla y cómo entrar a la Universidad Nacional.">
   <main class="pagina">
     <div class="ancho">
-      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Carreras" /><p>Las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Toca Ir y entras a la web de esa carrera, con su malla, tu avance y todo lo demás.</p></div>
+      <div class="pagina__cab cab-mesa">
+        <Letras nivel={1} class="titulo" texto="Carreras" />
+        <p>Las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Toca Ir y entras a la web de esa carrera, con su malla, tu avance y todo lo demás.</p>
+        <MesaCarreras />
+      </div>
       <ul class="tarjetas" data-rvs>
         {CARRERAS.map((c) => (
           <li>
@@ -27,7 +39,7 @@ const PREGUNTAS = [
               <div class="tj__t">
                 <h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p>
                 {c.url
-                  ? <a class="boton" href={c.url} aria-label={`Ir a la web de ${c.nombre}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Ir <Icono nombre="arrow-right" px={18} /></a>
+                  ? <a class="boton" href={c.url} aria-label={`Ir a la web de ${c.nombre}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Ir</a>
                   : <span class="pronto">Pronto</span>}
               </div>
             </article>
@@ -36,7 +48,44 @@ const PREGUNTAS = [
       </ul>
       <h2 class="sub" id="preguntas">Si quieres entrar a Minas</h2>
       <div class="preg">
-        {PREGUNTAS.map(([p, r, enlace]) => <details><summary><h3>{p}</h3><Icono nombre="chevron-down" px={22} /></summary><p>{r} {enlace && <a href={enlace[1]}>{enlace[0]}</a>}</p></details>)}
+        <Pregunta icono="graduation-cap" titulo="¿Qué carreras tiene la Facultad de Minas?" abierta>
+          <p>Doce ingenierías, todas con <b>acreditación de alta calidad</b>.</p>
+          <ul class="doce">
+            {ALFABETO.map((c) => <li><img src={`/img/logo-${c.id}.webp`} alt="" width="44" height="44" loading="lazy" /><span><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</span></li>)}
+          </ul>
+        </Pregunta>
+        <Pregunta icono="graduation-cap" titulo="¿Hay más ingenierías en la UNAL Medellín?">
+          <p>Sí, hay cuatro más en otras dos facultades de la sede.</p>
+          <div class="arbol">
+            <p class="arbol__raiz">UNAL Medellín</p>
+            <ul>
+              {FACULTADES.map((f) => <li class:list={{ aqui: f.aqui }}><b><span class="solo-lector">Facultad de </span>{f.nombre}</b><ul>{f.carreras.map((c) => <li>{c}</li>)}</ul></li>)}
+            </ul>
+          </div>
+        </Pregunta>
+        <Pregunta icono="door-open" titulo="¿Cómo entro a estudiar ingeniería en la UNAL?">
+          <p>Con la prueba de admisión. Este es el camino:</p>
+          <ol class="camino">{PASOS.map(([i, t, d]) => <li><span class="camino__i"><Icono nombre={i} px={24} /></span><span><b>{t}</b> {d}</span></li>)}</ol>
+          <p>En Admisiones están las fechas, los requisitos y los programas especiales de ingreso.</p>
+          <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Ir a Admisiones</a>
+        </Pregunta>
+        <Pregunta icono="coins" titulo="¿Cuánto cuesta la matrícula?">
+          <p>La Nacional es pública y está en la <b>Política de Gratuidad</b>. Lo que pagas depende de si cumples los requisitos:</p>
+          <ul class="ramas">
+            <li class="si"><span><Icono nombre="check" px={20} /> Sí los cumplo</span><b>$0</b>El Estado paga tu matrícula de pregrado.</li>
+            <li><span><Icono nombre="x" px={20} /> No los cumplo</span><b>Recibo</b>Pagas el valor que salga en tu recibo de matrícula.</li>
+          </ul>
+          <a class="boton boton--claro" href="https://www.mineducacion.gov.co/portal/419531:Politica-de-Gratuidad-Puedo-Estudiar">Ver la política</a>
+        </Pregunta>
+        <Pregunta icono="map-pin" titulo="¿Dónde queda la Facultad de Minas?">
+          <p>En el <b>campus Robledo</b>: Carrera 80 # 65-223, Medellín. El bus intercampus lo une con el campus El Volador.</p>
+          <ol class="linea" aria-label="Campus que une el bus intercampus">
+            <li><i></i><b>Río</b></li>
+            <li><i></i><b>El Volador</b></li>
+            <li class="aqui"><i><Icono nombre="map-pin" px={22} /></i><b>Robledo</b><span>Aquí está Minas</span></li>
+          </ol>
+          <a class="boton" href="/rutas">Ver las rutas <Icono nombre="bus" px={20} /></a>
+        </Pregunta>
       </div>
     </div>
   </main>
