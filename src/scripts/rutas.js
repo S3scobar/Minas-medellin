@@ -88,22 +88,12 @@ function moverBus(viaje) {
 
 /* ---------- Interacción ---------- */
 // En el cuadro siguiente: así el desplazamiento parte de la página ya actualizada
-const llevar = (selector, block = 'center') => requestAnimationFrame(() => $(selector).scrollIntoView({ block, behavior: quieto ? 'auto' : 'smooth' }));
-function saltar(nodos) {
-  if (quieto) return;
-  nodos.forEach((n, i) => n.animate([{ scale: 1 }, { scale: 1.16 }, { scale: 1 }], { duration: 420, delay: 420 + i * 160, easing: 'cubic-bezier(.23, 1, .32, 1)' }));
-}
-// «Cómo funciona»: cada paso hace en la página lo que explica
-const PRUEBAS = {
-  campus: () => { llevar('#mapa', 'start'); saltar($$('button.campus')); },
-  hora: () => { llevar('#salidas', 'start'); saltar($$('[data-ruta]:not([hidden]) li:has([data-e="sigue"]) button')); },
-  cambio: () => { Object.assign(estado, { de: 'rio', a: 'rob', hora: null }); llevar('#mapa', 'start'); },
-};
+const llevar = (selector) => requestAnimationFrame(() => $(selector).scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }));
 
 pagina.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { m, prueba } = b.dataset, elegido = b.closest('[data-seg]')?.dataset.seg, valor = b.dataset.valor;
+  const { m } = b.dataset, elegido = b.closest('[data-seg]')?.dataset.seg, valor = b.dataset.valor;
   const modo = elegido === 'modo' && valor, a = elegido === 'a' && valor, metro = elegido === 'metro' && valor, de = b.dataset.de || (elegido === 'de' && valor);
   if (modo) estado.modo = modo;
   else if (de) {
@@ -114,7 +104,6 @@ pagina.addEventListener('click', (e) => {
     if (estado.de === a) estado.de = a === 'rob' ? 'vol' : 'rob';
   } else if (metro) estado.metro = metro;
   else if (m) { estado.hora = Number(m); llevar('#salida'); }
-  else if (prueba) { estado.modo = 'campus'; pintar(); PRUEBAS[prueba](); }
   else if (b.id === 'salida-ahora') estado.hora = null;
   pintar();
 });
