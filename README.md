@@ -29,6 +29,7 @@ Antes de cambiar algo, lee [CONTRIBUTING.md](CONTRIBUTING.md): ramas, commits, q
 | Editar convenios o trámites | `src/data/convenios.json`, `src/data/tramites.json` |
 | Editar un tema de Información | `src/components/info/` |
 | Cambiar la galería | `src/data/fotos.js` y `public/img/` |
+| Actualizar cupos y grupos de «Cuadra tu horario» | `node tools/importar-horarios.mjs <carpeta con los archivos del SIA>` |
 | Colores y letras | variables al inicio de `src/styles/global.css` |
 
 Cada página tiene su CSS en `src/styles` y su lógica en `src/scripts`. Los cálculos puros viven en `src/scripts/calculos.js`, que es lo que prueban los tests.
