@@ -53,7 +53,7 @@ const renglones = (ctx, texto, ancho, max) => {
   return corta.map((l) => { if (ctx.measureText(l).width <= ancho) return l; while (l && ctx.measureText(l + '…').width > ancho) l = l.slice(0, -1); return l + '…'; });
 };
 
-function dibuja({ carrera, periodo, creditos, materias }) {
+function dibuja({ carrera, periodo, creditos, materias, variante }) {
   const { dias, desde, hasta } = marco(materias);
   const arriba = 190, rejilla = (hasta - desde) * ALTO_HORA, lista = arriba + rejilla + 36;
   const lienzo = document.createElement('canvas');
@@ -64,7 +64,7 @@ function dibuja({ carrera, periodo, creditos, materias }) {
   const caja = (x, y, w, h, color, radio = 10) => { ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, w, h, radio); ctx.fill(); };
 
   caja(0, 0, ANCHO, lienzo.height, '#fff', 0);
-  texto('Mi horario', MARGEN, 88, `52px ${TIT}`);
+  texto(variante ? `Mi horario ${variante}` : 'Mi horario', MARGEN, 88, `52px ${TIT}`);
   texto(`${carrera} · Oferta ${periodo} · ${creditos} créditos`, MARGEN, 126, `500 24px ${TEX}`, SUAVE);
   firma(ctx, ANCHO - MARGEN, 88);
 
@@ -122,7 +122,7 @@ export async function descargar(formato, horario) {
   }
   const enlace = document.createElement('a');
   enlace.href = URL.createObjectURL(archivo);
-  enlace.download = `mi-horario-${horario.periodo}.${formato}`;
+  enlace.download = `mi-horario-${horario.periodo}${horario.variante ? `-${horario.variante}` : ''}.${formato}`;
   document.body.append(enlace);
   enlace.click();
   enlace.remove();
