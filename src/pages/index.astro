@@ -10,9 +10,25 @@ import { FOTOS } from '../data/fotos.js';
 
 // Informe de gestión 2025 de la Facultad de Minas (corte: diciembre de 2025)
 const CIFRAS = [['6.838', 'estudiantes'], ['12', 'ingenierías'], ['39', 'laboratorios'], ['73', 'grupos de investigación']];
+const LOGROS = [
+  { n: '12', de: 'de 12', texto: 'carreras con acreditación de alta calidad' },
+  { n: '42', texto: 'puesto mundial en Ingeniería de Petróleos' },
+  { n: '53', texto: 'puesto mundial en Minas y Metalurgia' },
+];
+const ESCENAS = [
+  { archivo: 'g-clase', ancho: 1100, alto: 734, foco: '62% 50%', alt: 'Estudiantes con microscopios en un laboratorio', titulo: 'Aprendes con las manos', texto: '39 laboratorios y 73 grupos de investigación, 16 de ellos en A1, la categoría más alta del país.' },
+  { archivo: 'g-cupula', ancho: 1300, alto: 675, foco: '50% 50%', alt: 'Cúpula del Aula Máxima cubierta de murales', titulo: 'Estudias entre murales', texto: 'Pedro Nel Gómez diseñó los edificios y pintó sus murales. Hoy son Patrimonio Nacional.' },
+  { archivo: 'h-plaza', ancho: 1700, alto: 957, foco: '52% 50%', alt: 'Estudiantes en la plazoleta de la Facultad', titulo: 'Hay vida fuera de clase', texto: 'Gimnasio, fútbol sala, ajedrez, baloncesto, voleibol, tenis, música y las semanas de cada carrera.' },
+];
+// Las «a-» vienen de Wikimedia Commons: las tres primeras son de dominio público y el mural es CC BY-SA 3.0, que obliga a dar el crédito
 const HISTORIA = [
-  ['1887', 'Abre la Escuela Nacional de Minas'], ['1940', 'Se une a la Universidad Nacional'], ['1944', 'Se estrena la sede de Robledo'],
-  ['1991', 'Primer doctorado en Ingeniería del país'], ['1994', 'Los bloques M3 y M5 son Patrimonio Nacional'],
+  { anio: '1887', texto: 'Abre la Escuela Nacional de Minas', archivo: 'g-1887', ancho: 800, alto: 322, foco: '50% 50%', alt: 'Fotografía antigua de la primera sede', pie: 'Los orígenes de la Escuela. Archivo de la Facultad' },
+  { anio: '1920', texto: 'Sus egresados hacen crecer el Ferrocarril de Antioquia', archivo: 'a-estacion', ancho: 1280, alto: 765, foco: '70% 50%', alt: 'Estación Medellín del Ferrocarril de Antioquia, con una carreta al frente', pie: 'Estación Medellín, 1920. Foto: Gonzalo Escovar' },
+  { anio: '1922', texto: 'Pedro Nel Ospina, que fue su rector, llega a la Presidencia', archivo: 'a-ospina', ancho: 960, alto: 1220, foco: '50% 30%', alt: 'Retrato de Pedro Nel Ospina sentado, de traje y bigote blanco', pie: 'Foto: Biblioteca del Congreso, EE. UU.' },
+  { anio: '1940', texto: 'Se une a la Universidad Nacional', archivo: 'h-arco', ancho: 1200, alto: 800, foco: '42% 30%', alt: 'Letrero Facultad Nacional de Minas en la fachada del bloque M5', pie: 'El letrero del bloque M5, hoy' },
+  { anio: '1944', texto: 'Se estrena la sede de Robledo', archivo: 'a-m3', ancho: 1200, alto: 900, foco: '50% 50%', alt: 'Escalinata y entrada del bloque M3', pie: 'Bloque M3, 2007. Foto: SajoR' },
+  { anio: '1991', texto: 'Primer doctorado en Ingeniería del país', archivo: 'g-lab', ancho: 800, alto: 534, foco: '60% 50%', alt: 'Investigadoras en un laboratorio', pie: 'Laboratorio de investigación, hoy' },
+  { anio: '1994', texto: 'Los bloques M3 y M5 son Patrimonio Nacional', archivo: 'a-mural', ancho: 1200, alto: 900, foco: '55% 50%', alt: 'Mural de Pedro Nel Gómez en el bloque M3', pie: 'Mural del M3. Foto: Kamilokardona, CC BY-SA 3.0' },
 ];
 const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
 ---
@@ -31,36 +47,47 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec aqui">
       <div class="ancho">
-        <div class="sec__cab"><Letras class="titulo" texto="¿Por qué aquí?" /><p>Si estás escogiendo universidad, esto es lo que encuentras en Minas.</p></div>
-        <div class="razones">
-          <article class="rz" data-rv><img data-px src="/img/g-clase.webp" alt="Estudiantes con microscopios en un laboratorio" width="1100" height="734" loading="lazy" /><div class="rz__v vidrio"><h3>Aprendes con las manos</h3><p>39 laboratorios y 73 grupos de investigación, 16 de ellos en A1, la categoría más alta del país.</p></div></article>
-          <article class="rz rz--c rz--ama" data-rv><p class="gran"><span data-n>12</span><small>de 12</small></p><h3>Carreras con acreditación de alta calidad</h3><p>La Universidad Nacional también la tiene como institución.</p></article>
-          <article class="rz rz--c" data-rv><ul class="rank"><li><b data-n>42</b><span>del mundo en Ingeniería de Petróleos</span></li><li><b data-n>53</b><span>del mundo en Minas y Metalurgia</span></li></ul><h3>Entre las mejores del mundo</h3><p>Ranking QS por áreas, 2026.</p></article>
-          <article class="rz" data-rv><img data-px src="/img/g-cupula.webp" alt="Cúpula del Aula Máxima cubierta de murales" width="1300" height="675" loading="lazy" /><div class="rz__v vidrio"><h3>Estudias dentro de una obra de arte</h3><p>Pedro Nel Gómez diseñó los edificios y pintó sus murales. Hoy son Patrimonio Nacional.</p></div></article>
-          <article class="rz" data-rv><img data-px src="/img/h-plaza.webp" alt="Estudiantes en la plazoleta de la Facultad" width="1700" height="957" loading="lazy" /><div class="rz__v vidrio"><h3>Hay vida fuera de clase</h3><p>Gimnasio, fútbol sala, ajedrez, baloncesto, voleibol, tenis, música y las semanas de cada carrera.</p></div></article>
-          <article class="rz rz--c" data-rv><h3>Es pública, y tu matrícula puede salir gratis</h3><p>La Nacional está en la Política de Gratuidad: si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p><a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a></article>
+        <div class="aqui__cab"><h2 class="resalta">Tu ingeniería <mark>empieza aquí</mark></h2><p>Si estás escogiendo universidad, esto es lo que encuentras en Minas.</p></div>
+        <ul class="logros" data-rv>
+          {LOGROS.map((l) => <li><b><span data-n>{l.n}</span>{l.de && <small>{l.de}</small>}</b><span>{l.texto}</span></li>)}
+        </ul>
+        <div class="escenas" data-rvs>
+          {ESCENAS.map((e) => (
+            <article><div class="escenas__f"><img src={`/img/${e.archivo}.webp`} alt={e.alt} width={e.ancho} height={e.alto} loading="lazy" style={`object-position:${e.foco}`} /></div><h3>{e.titulo}</h3><p>{e.texto}</p></article>
+          ))}
         </div>
-        <p class="fuente">Datos a diciembre de 2025, del <a href="https://minas.medellin.unal.edu.co/">informe de gestión de la Facultad</a>.</p>
+        <div class="gratis" data-rv>
+          <img src="/img/s-grupo.webp" alt="Estudiantes en las escaleras de la entrada, bajo los banderines" width="1080" height="810" loading="lazy" />
+          <div class="gratis__t">
+            <h3 class="resalta">Tu matrícula puede salir <mark>gratis</mark></h3>
+            <p>La Nacional es pública. Con la Política de Gratuidad, si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p>
+            <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar <Icono nombre="external-link" px={18} /></a>
+          </div>
+        </div>
+        <p class="fuente">Ranking QS por áreas, 2026. Los demás datos son a diciembre de 2025, del <a href="https://minas.medellin.unal.edu.co/">informe de gestión de la Facultad</a>.</p>
       </div>
     </section>
 
     <section class="sec historia">
-      <div class="ancho historia__in">
-        <div>
-          <Letras class="titulo" texto="Desde 1887" />
-          <p class="grande">Empezó con una sola carrera, Ingeniería de Minas. Sus egresados construyeron el Ferrocarril de Antioquia y diseñaron hidroeléctricas.</p>
-          <ol class="anios">{HISTORIA.map(([a, t]) => <li><b>{a}</b><span>{t}</span></li>)}</ol>
+      <div class="ancho">
+        <div class="historia__in" data-historia>
+          <div class="marco" data-marco>
+            {HISTORIA.map((h, i) => <figure class:list={{ on: i === 0 }}><img src={`/img/${h.archivo}.webp`} alt={h.alt} width={h.ancho} height={h.alto} loading="lazy" style={`object-position:${h.foco}`} /><figcaption>{h.pie}</figcaption></figure>)}
+          </div>
+          <div class="historia__t">
+            <Letras class="titulo" texto="Desde 1887" />
+            <p class="grande">Empezó con una sola carrera, Ingeniería de Minas. Sus egresados construyeron el Ferrocarril de Antioquia y diseñaron hidroeléctricas.</p>
+            <ol class="anios" data-anios>
+              {HISTORIA.map((h, i) => <li class:list={{ on: i === 0 }}><b>{h.anio}</b><span>{h.texto}</span></li>)}
+            </ol>
+          </div>
+          <div class="tramos" data-tramos aria-hidden="true">{HISTORIA.map(() => <i></i>)}</div>
         </div>
-        <div class="archivo">
-          <figure data-rv><img src="/img/g-1887.webp" alt="Fotografía antigua de la primera sede" width="800" height="322" loading="lazy" /><figcaption>Los orígenes de la Escuela, en su archivo</figcaption></figure>
-          <figure data-rv><img src="/img/g-ferro.webp" alt="Boca de un túnel de ferrocarril con rieles" width="700" height="639" loading="lazy" /><figcaption>Un túnel del ferrocarril, en el archivo de la Facultad</figcaption></figure>
-        </div>
+        <div class="lema" data-rv><p>El lema de la Facultad</p><Letras texto="Trabajo y Rectitud" /></div>
       </div>
     </section>
-
-    <section class="lema"><div class="ancho"><Letras texto="Trabajo y Rectitud" /><p>El lema de la Facultad.</p></div></section>
 
     <section class="sec">
       <div class="ancho">
@@ -77,11 +104,11 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
     <section class="lleva" data-instalar>
       <div class="ancho lleva__in">
         <div class="lleva__t">
-          <h2>Lleva a Minas en tu celular</h2>
+          <h2 class="resalta">Lleva a Minas <mark>en tu celular</mark></h2>
           <p>Rutas, herramientas y fechas a un toque, y lo último que viste funciona sin internet.</p>
           <button type="button" class="boton boton--claro"><Icono nombre="download" px={20} />Instalar la app</button>
         </div>
-        <div class="tel" aria-hidden="true"><i></i><i></i><i></i><i></i><span><img src="/img/app/icono-192.png" alt="" width="64" height="64" loading="lazy" data-rv />Minas</span><i></i><i></i><i></i><i></i></div>
+        <div class="tels" aria-hidden="true">{['rutas', 'herramientas', 'inicio'].map((p) => <img class={`tel tel--${p}`} src={`/img/app/pantalla-${p}.webp`} alt="" width="585" height="1266" loading="lazy" />)}</div>
       </div>
     </section>
 
@@ -90,18 +117,19 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
       <div class="ancho">
         <div class="contacto__p vidrio" data-rv>
           <Letras texto="Contacto" />
+          <p class="contacto__n">¿Tienes dudas? Estos son los canales oficiales de la Facultad.</p>
           <ul class="datos">
             <li><Icono nombre="map-pin" px={26} /><span><b>Carrera 80 # 65-223</b>Campus Robledo, Medellín</span></li>
-            <li><Icono nombre="phone" px={26} /><span><a href="tel:+576044255000">+57 (604) 425 5000</a></span></li>
-            <li><Icono nombre="instagram" px={26} /><span><a href="https://www.instagram.com/minasmedellinunal">@minasmedellinunal</a></span></li>
-            <li><Icono nombre="globe" px={26} /><span><a href="https://minas.medellin.unal.edu.co/">minas.medellin.unal.edu.co</a></span></li>
+            <li><Icono nombre="phone" px={26} /><span><b>Teléfono</b><a href="tel:+576044255000">+57 (604) 425 5000</a></span></li>
+            <li><Icono nombre="instagram" px={26} /><span><b>Instagram</b><a href="https://www.instagram.com/minasmedellinunal">@minasmedellinunal</a></span></li>
+            <li><Icono nombre="globe" px={26} /><span><b>Página web</b><a href="https://minas.medellin.unal.edu.co/">minas.medellin.unal.edu.co</a></span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="sec galeria">
-      <div class="ancho galeria__cab"><div class="sec__cab"><Letras class="titulo" texto="Así se vive" /></div><button type="button" class="boton boton--claro" id="ver-todas">Ver todas las fotos</button></div>
+      <div class="ancho"><div class="sec__cab"><h2 class="resalta">Minas es <mark>más que clases</mark></h2><p>También hay música, torneos, ferias y maratones de programación.</p></div></div>
       <div class="cintas" data-galeria="todas">
         {filas.map((fila, i) => (
           <div class:list={['pista', { 'pista--r': i }]}>
@@ -113,6 +141,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
           </div>
         ))}
       </div>
+      <div class="ancho galeria__pie"><button type="button" class="boton boton--claro" id="ver-todas">Ver todas las fotos</button></div>
     </section>
   </main>
 
@@ -125,3 +154,7 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
   <Visor />
   <Paso />
 </Base>
+
+<script>
+  import '../scripts/historia.js';
+</script>
