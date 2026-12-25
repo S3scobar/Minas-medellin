@@ -25,6 +25,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - Carreras: nuevo orden de las doce.
 - Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 
+### Eliminado
+
+- Rutas: la sección «Cómo funciona», con las láminas de horarios. Ahora se explica en un texto corto al inicio de la página, y las mismas salidas siguen ahí.
+
 ### Corregido
 
 - La animación de entrada de la portada ya no mueve las fotos de la galería.
