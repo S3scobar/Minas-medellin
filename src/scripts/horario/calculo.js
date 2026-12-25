@@ -88,6 +88,13 @@ export const pagina = (lista, n, tam) => {
 /* Lo guardado puede ser viejo: solo queda lo que todavía existe en el catálogo */
 export const vigentes = (por, puestas) => (Array.isArray(puestas) ? puestas : []).filter((p, i, l) => Array.isArray(p) && por[p[0]]?.g.some((g) => g.id === p[1]) && l.findIndex((o) => o?.[0] === p[0]) === i);
 
+/* Hasta tres semanas distintas por carrera. Lo guardado antes de las variantes solo trae «puestas»: esa es la A */
+export const MAX_VARIANTES = 3;
+export const variantes = (por, g = {}) => {
+  const lista = (Array.isArray(g.variantes) && g.variantes.length ? g.variantes : [g.puestas]).slice(0, MAX_VARIANTES).map((p) => vigentes(por, p));
+  return { lista, v: lista[g.v] ? g.v : 0 };
+};
+
 /* El semestre que sigue: 2026-2 → 2027-1 → 2027-2 */
 export const siguiente = (periodo) => { const [a, s] = periodo.split('-').map(Number); return s === 1 ? `${a}-2` : `${a + 1}-1`; };
 export const avisoOferta = (periodo) => `La de ${siguiente(periodo)} se cargará cuando esté disponible.`;

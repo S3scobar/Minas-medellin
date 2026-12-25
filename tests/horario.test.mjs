@@ -45,6 +45,14 @@ test('las páginas no se salen de la lista', () => {
   assert.equal(C.pagina([], 0, 12).total, 1);
 });
 
+test('hay hasta tres variantes y lo guardado sin variantes queda como la A', () => {
+  const por = { x: { g: [{ id: '1' }, { id: '2' }] } }, a = [['x', '1']], b = [['x', '2']];
+  assert.deepEqual(C.variantes(por, { puestas: a }), { lista: [a], v: 0 });
+  assert.deepEqual(C.variantes(por, { variantes: [a, b, [['no', '1']], a], v: 1 }), { lista: [a, b, []], v: 1 });
+  assert.equal(C.variantes(por, { variantes: [a], v: 7 }).v, 0);
+  assert.deepEqual(C.variantes(por), { lista: [[]], v: 0 });
+});
+
 test('lo guardado que ya no existe se descarta al volver', () => {
   const por = Object.fromEntries(C.abrir(paquete(materias, planes.sistemas)).map((m) => [m.cod, m]));
   const buena = Object.values(por).find((m) => m.g.length);

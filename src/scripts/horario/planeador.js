@@ -16,6 +16,7 @@ const TIPO = {
 const ORDEN = 'BOCTLPE';
 const COMP = [['todo', 'Todo'], ['fund', 'Fundamentación'], ['disc', 'Disciplinar'], ['libre', 'Libre elección'], ['niv', 'Nivelación'], ['grado', 'Grado']];
 const POR_PAGINA = 12, GRUPOS_POR_PAGINA = 12;
+const LETRAS = 'ABC';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 const ICONO = {
@@ -24,6 +25,7 @@ const ICONO = {
   lineas: 'M4 7h16M4 12h16M4 17h16', sol: 'M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M3 13h2M19 13h2M7 17a5 5 0 0 1 10 0M3 20h18', dia: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
   bus: 'M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
   cambia: 'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4', baja: 'M12 3v12M7 11l5 5 5-5M4 20h16',
+  basura: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
   foto: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01', hoja: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
 };
 const svg = (cual) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${ICONO[cual]} /></svg>`;
@@ -34,11 +36,11 @@ export class Planeador extends Component {
     this.M = C.abrir(props.datos);
     this.POR = Object.fromEntries(this.M.map((m) => [m.cod, m]));
     const g = props.guardado ?? {};
-    const puestas = C.vigentes(this.POR, g.puestas);
+    const { lista: variantes, v } = C.variantes(this.POR, g), puestas = variantes[v];
     const abierta = this.POR[g.abierta] ? g.abierta : null;
     this.state = {
       ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'todo', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
-      puestas, mira: null, aviso: null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
+      puestas, variantes, v, mira: null, aviso: null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
     };
     if (abierta) this.state.pag = this.paginaDe(abierta, this.state);
     this.quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +55,7 @@ export class Planeador extends Component {
   componentWillUnmount() { this.ro?.disconnect(); clearTimeout(this.reloj); clearTimeout(this.dz); }
   componentDidUpdate(_, antes) {
     const s = this.state;
-    if (['puestas', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ puestas: s.puestas, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
+    if (['puestas', 'variantes', 'v', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ variantes: this.todas(), v: s.v, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
     this.cortar();
     if (this.hoja) this.animarHoja();
     if (this.antes) { const a = this.antes, d = this.desde; this.antes = this.desde = null; this.animar(a, d); }
@@ -165,6 +167,20 @@ export class Planeador extends Component {
   avisa(aviso) { clearTimeout(this.reloj); this.reloj = setTimeout(() => this.setState({ aviso: null }), 7000); return aviso; }
   cambia(puestas, extra) { this.antes = this.rects(); this.setState({ puestas, mira: null, filtro: null, combos: null, menu: null, sel: null, ...extra }); }
   deshacer(previas) { return { accion: 'Deshacer', haz: () => this.cambia(previas, { aviso: null }) }; }
+
+  /* ---- Variantes: «puestas» es la que se ve; las demás esperan en «variantes» ---- */
+  todas(s = this.state) { return s.variantes.map((p, i) => (i === s.v ? s.puestas : p)); }
+  /* Al cambiar se reemplaza el aviso: un «Deshacer» de otra variante no puede caer en esta */
+  muestra(variantes, v, aviso) { this.ordenDe = null; this.cambia(variantes[v], { variantes, v, aviso }); }
+  irA(i) { if (i !== this.state.v) this.muestra(this.todas(), i, null); }
+  nueva() {
+    const l = this.todas().concat([this.state.puestas]), v = l.length - 1;
+    this.muestra(l, v, this.avisa({ txt: 'Variante ' + LETRAS[v] + ': copia de la ' + LETRAS[this.state.v] + '. Cámbiale lo que quieras.' }));
+  }
+  borra() {
+    const previas = this.todas(), v = this.state.v;
+    this.muestra(previas.filter((_, i) => i !== v), Math.max(0, v - 1), this.avisa({ txt: 'Borré la variante ' + LETRAS[v] + '.', accion: 'Deshacer', haz: () => this.muestra(previas, v, null) }));
+  }
   pon(cod, id, nodo) {
     const previas = this.state.puestas, ya = previas.find((p) => p[0] === cod);
     if (ya && ya[1] === id) return this.quita(cod);
@@ -206,7 +222,7 @@ export class Planeador extends Component {
     const materias = s.puestas.map(([cod, id]) => { const m = this.POR[cod], g = m.g.find((x) => x.id === id); return { cod, nombre: m.n, cr: m.cr, color: est(m.t), grupo: id, h: g.h, profes: g.p.join(', ') }; });
     this.setState({ menu: null });
     try {
-      await descargar(formato, { carrera: this.props.carrera.nombre, periodo: this.props.periodo, creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
+      await descargar(formato, { variante: s.variantes.length > 1 ? LETRAS[s.v] : null, carrera: this.props.carrera.nombre, periodo: this.props.periodo, creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
     } catch { this.setState({ aviso: this.avisa({ txt: 'No pude crear el archivo. Inténtalo otra vez.' }) }); }
   }
   copia() {
@@ -462,9 +478,17 @@ export class Planeador extends Component {
           onPointerDown=${(e) => { this.tira = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerMove=${(e) => this.tirando(e)} onPointerUp=${() => this.soltar()} onPointerCancel=${() => this.soltar()}><i aria-hidden="true"></i></button>
         <div class="tab-cab">
+          <div class="tab-izq">
           <div class="cred">
             <strong>${cr}</strong><span>${cel || !s.puestas.length ? 'créditos' : 'créditos en ' + (s.puestas.length === 1 ? '1 materia' : s.puestas.length + ' materias')}</span>
             <div class="barra-c" title="La marca es la carga mínima: 10 créditos" aria-hidden="true">${porTipo.map(([t, n]) => html`<i key=${t} class=${'k-' + t} style=${'width: ' + n / Math.max(20, cr) * 100 + '%'}></i>`)}</div>
+          </div>
+          <div class="variantes" role="group" aria-label="Variantes del horario">
+            <span class="variantes__t">Variante</span>
+            ${s.variantes.map((_, i) => html`<button key=${i} class="variantes__v" type="button" aria-label=${'Variante ' + LETRAS[i]} aria-pressed=${s.v === i} onClick=${() => this.irA(i)}>${LETRAS[i]}</button>`)}
+            ${s.variantes.length < C.MAX_VARIANTES && html`<button class="variantes__mas" type="button" disabled=${!s.puestas.length} aria-label="Nueva variante a partir de esta" title="Nueva variante a partir de esta" onClick=${() => this.nueva()}>${svg('mas')}${s.variantes.length === 1 && html`<span>Otra</span>`}</button>`}
+            ${s.variantes.length > 1 && html`<button class="variantes__x" type="button" aria-label=${'Borrar la variante ' + LETRAS[s.v]} title=${'Borrar la variante ' + LETRAS[s.v]} onClick=${() => this.borra()}>${svg('basura')}</button>`}
+          </div>
           </div>
           <div class="isla" role="status" aria-live="polite">
             <b>jarvis</b><p>${isla.txt}</p>
@@ -489,7 +513,7 @@ export class Planeador extends Component {
                 <button key=${id} type="button" onClick=${() => this.baja(id)}>${svg(icono)}<span><b>${t}</b><small>${d}</small></span></button>`)}
             </div>`}
             ${s.menu === 's' && html`<div class="globo globo--s" role="group" aria-label="Lista para el SIA">
-              <div class="globo__cab"><div><h2>Lista para el SIA</h2><p>Tenla a mano en tu cita: aquí no se inscribe.</p></div><button class="accion accion--p" type="button" onClick=${() => this.copia()}>${s.copiado ? 'Copiada' : 'Copiar'}</button></div>
+              <div class="globo__cab"><div><h2>Lista para el SIA${s.variantes.length > 1 ? ', variante ' + LETRAS[s.v] : ''}</h2><p>Tenla a mano en tu cita: aquí no se inscribe.</p></div><button class="accion accion--p" type="button" onClick=${() => this.copia()}>${s.copiado ? 'Copiada' : 'Copiar'}</button></div>
               <ul>${s.puestas.map(([c, g]) => html`<li key=${c}><span class=${'fi k-' + POR[c].t} aria-hidden="true">${POR[c].cr}</span><b>${POR[c].n}</b><code>${c}</code><span>Grupo ${g}</span></li>`)}</ul>
             </div>`}
           </div>
