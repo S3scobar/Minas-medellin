@@ -3,7 +3,7 @@ import Icono from './Icono.astro';
 interface Props { icono: string; titulo: string; abierta?: boolean }
 const { icono, titulo, abierta = false } = Astro.props;
 ---
-<details open={abierta}>
+<details name="pregunta" open={abierta}>
   <summary><span class="preg__i"><Icono nombre={icono} px={22} /></span><h3>{titulo}</h3><Icono nombre="plus" px={22} /></summary>
   <div class="preg__r"><slot /></div>
 </details>
