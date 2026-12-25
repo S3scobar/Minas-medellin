@@ -4,6 +4,7 @@ import { Component, html } from 'htm/preact';
 import * as C from './calculo.js';
 import { corto as CORTO_DE, mini as MINI_DE, suave } from './nombres.js';
 import { Paginas } from './paginas.js';
+import { descargar } from './descargar.js';
 
 const { DIAS, DM, HI, hora, rango, une, cuantas, mayus } = C;
 const SAL = 'cubic-bezier(.23,1,.32,1)', MOV = 'cubic-bezier(.77,0,.175,1)';
@@ -22,7 +23,8 @@ const ICONO = {
   mezcla: 'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5', lista: 'M9 4h6v3H9zM15 5.500h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1h3M9 12h6M9 16h4',
   lineas: 'M4 7h16M4 12h16M4 17h16', sol: 'M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M3 13h2M19 13h2M7 17a5 5 0 0 1 10 0M3 20h18', dia: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
   bus: 'M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-  cambia: 'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4',
+  cambia: 'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4', baja: 'M12 3v12M7 11l5 5 5-5M4 20h16',
+  foto: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01', hoja: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
 };
 const svg = (cual) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${ICONO[cual]} /></svg>`;
 
@@ -66,7 +68,7 @@ export class Planeador extends Component {
   lista(s) {
     const q = C.norm(s.q.trim());
     const L = q ? this.M.filter((m) => C.coincide(m, q)) : this.M.filter((m) => m.g.length && (s.comp === 'todo' || TIPO[m.t].c === s.comp) && (!s.tipo || m.t === s.tipo));
-    return L.sort((a, b) => !a.g.length - !b.g.length || ORDEN.indexOf(a.t) - ORDEN.indexOf(b.t) || (a.sem || 99) - (b.sem || 99) || a.n.localeCompare(b.n, 'es'));
+    return L.sort((a, b) => !a.g.length - !b.g.length || ORDEN.indexOf(a.t) - ORDEN.indexOf(b.t) || a.n.localeCompare(b.n, 'es'));
   }
   paginaDe(cod, s) {
     const i = this.lista(s).findIndex((m) => m.cod === cod);
@@ -199,14 +201,13 @@ export class Planeador extends Component {
     clearTimeout(this.reloj); this.ordenDe = null; if (this.refCarrusel) this.refCarrusel.scrollLeft = 0;
     this.cambia(orden.map((c) => [c, lista[k].va.find((v) => v[0] === c)[1].id]), { aviso: null, combos: { criterio, lista, i: k } });
   }
-  semestre(n) {
-    const { cods, faltan } = this.props.datos.semestres[n], hay = cods.filter((c) => this.POR[c]?.g.length);
-    if (!hay.length) return this.setState({ comp: 'disc', tipo: 'T', pag: 0, aviso: this.avisa({ txt: 'El semestre ' + n + ' es de optativas y libre elección. Elige arriba.' }) });
-    const mejor = C.combinar(this.POR, hay, 'hueco')[0];
-    if (!mejor) return this.setState({ aviso: this.avisa({ txt: 'Con los grupos de hoy, el semestre ' + n + ' no cabe sin choques.' }) });
-    this.buscaFila = true;
-    const filtros = { comp: 'todo', tipo: null, q: '' };
-    this.cambia(hay.map((c) => [c, mejor.va.find((v) => v[0] === c)[1].id]), { ...filtros, abierta: hay[0], pag: this.paginaDe(hay[0], { ...this.state, ...filtros }), pagG: 0, aviso: this.avisa({ txt: 'Semestre ' + n + ' armado' + (faltan ? '. Faltan ' + faltan + ' créditos.' : ': ' + C.cuenta(mejor.m) + '.'), accion: 'Vaciar', haz: () => this.cambia([], { aviso: null, abierta: null }) }) });
+  async baja(formato) {
+    const s = this.state, est = (t) => { const i = document.createElement('i'); i.className = 'k-' + t; this.raiz.append(i); const c = getComputedStyle(i).getPropertyValue('--k').trim(); i.remove(); return c; };
+    const materias = s.puestas.map(([cod, id]) => { const m = this.POR[cod], g = m.g.find((x) => x.id === id); return { cod, nombre: m.n, cr: m.cr, color: est(m.t), grupo: id, h: g.h, profes: g.p.join(', ') }; });
+    this.setState({ menu: null });
+    try {
+      await descargar(formato, { carrera: this.props.carrera.nombre, periodo: this.props.periodo, creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
+    } catch { this.setState({ aviso: this.avisa({ txt: 'No pude crear el archivo. Inténtalo otra vez.' }) }); }
   }
   copia() {
     const t = this.state.puestas.map(([c, g]) => c + '\tGrupo ' + g + '\t' + this.POR[c].n).join('\n');
@@ -476,11 +477,16 @@ export class Planeador extends Component {
           <div class="acciones">
             <button class="accion" type="button" disabled=${!s.puestas.length} aria-expanded=${s.menu === 'a'} onClick=${() => this.setState({ menu: s.menu === 'a' ? null : 'a' })}>${svg('mezcla')}Acomodar</button>
             <button class="accion accion--p" type="button" disabled=${!s.puestas.length} aria-expanded=${s.menu === 's'} onClick=${() => this.setState({ menu: s.menu === 's' ? null : 's' })}>${svg('lista')}<span class="lar">Lista para el SIA</span><span class="breve">Lista</span></button>
+            <button class="accion accion--d" type="button" disabled=${!s.puestas.length} aria-label="Descargar el horario" title="Descargar como imagen o PDF" aria-expanded=${s.menu === 'd'} onClick=${() => this.setState({ menu: s.menu === 'd' ? null : 'd' })}>${svg('baja')}<span class="lar">Descargar</span></button>
             ${cel && s.menu && html`<button class="velo" type="button" aria-label="Cerrar" onClick=${() => this.setState({ menu: null })}></button>`}
             ${s.menu === 'a' && html`<div class="globo globo--a" role="group" aria-label="Acomodar el horario">
               ${[['hueco', 'lineas', 'Sin huecos', 'Clases pegadas y a la casa'], ['pronto', 'sol', 'Sin madrugar', 'Nada antes de las 8, si se puede'], ['dia', 'dia', 'Más días libres', 'Todo junto en pocos días'], ['campus', 'bus', 'Sin correr entre campus', 'Tiempo para el intercampus']].map(([id, icono, t, d]) => html`
                 <button key=${id} type="button" onClick=${() => this.acomoda(id)}>${svg(icono)}<span><b>${t}</b><small>${d}</small></span></button>`)}
               <button class="vaciar" type="button" onClick=${() => { const previas2 = s.puestas; this.cambia([], { abierta: null, aviso: this.avisa({ txt: 'Tablero limpio.', ...this.deshacer(previas2) }) }); }}>Vaciar el tablero</button>
+            </div>`}
+            ${s.menu === 'd' && html`<div class="globo globo--a" role="group" aria-label="Descargar el horario">
+              ${[['png', 'foto', 'Imagen', 'PNG, para el celular o el chat'], ['pdf', 'hoja', 'PDF', 'Una hoja lista para imprimir']].map(([id, icono, t, d]) => html`
+                <button key=${id} type="button" onClick=${() => this.baja(id)}>${svg(icono)}<span><b>${t}</b><small>${d}</small></span></button>`)}
             </div>`}
             ${s.menu === 's' && html`<div class="globo globo--s" role="group" aria-label="Lista para el SIA">
               <div class="globo__cab"><div><h2>Lista para el SIA</h2><p>Tenla a mano en tu cita: aquí no se inscribe.</p></div><button class="accion accion--p" type="button" onClick=${() => this.copia()}>${s.copiado ? 'Copiada' : 'Copiar'}</button></div>
@@ -497,12 +503,9 @@ export class Planeador extends Component {
           ${fichas}
           ${r.saltos.map((x, n) => html`<span key=${'s' + n} class="salto" title=${'De ' + x.de + ' a ' + x.a + ' sin tiempo entre clases'} style=${'left:' + (X[x.d] + W[x.d]).toFixed(2) + '%;top:' + y(x.h).toFixed(2) + '%'}>${svg('bus')}</span>`)}
           ${previas}
-          ${vacio && html`<div class="arranque">${datos.semestres ? html`
-            <h2>¿Qué semestre vas a ver?</h2>
-            <p>Toca uno y te armo la semana con las obligatorias de tu malla. También puedes elegir materia por materia arriba.</p>
-            <ol class="semestres">${Object.keys(datos.semestres).map((n) => html`<li key=${n}><button type="button" aria-label=${'Semestre ' + n} onClick=${() => this.semestre(n)}>${n}</button></li>`)}</ol>` : html`
+          ${vacio && html`<div class="arranque">
             <h2>Arma tu semana</h2>
-            <p>Elige una materia arriba y toca un grupo: aquí se va dibujando tu horario.</p>`}</div>`}
+            <p>Elige una materia arriba y toca un grupo: aquí se va dibujando tu horario.</p></div>`}
         </div>
         ${pares.some(([, g]) => !g.h.length) && html`<ul class="sueltas"><li>Sin hora fija</li>${pares.filter(([, g]) => !g.h.length).map(([c, g]) => html`<li key=${c}><button class=${'k-' + POR[c].t} type="button" onClick=${() => this.abre(c)}><i aria-hidden="true"></i>${(cel ? this.corto(c) : POR[c].n) + ', grupo ' + g.id}</button></li>`)}</ul>`}
       </section>

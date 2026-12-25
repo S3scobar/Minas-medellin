@@ -78,7 +78,7 @@ export const cuenta = (m, max = 3) => {
 };
 
 /* Lo que llega por la red → objetos cómodos de usar */
-export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g, sem]) => ({ cod, n, cr, t, pide, sem, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
+export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g]) => ({ cod, n, cr, t, pide, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
 
 export const pagina = (lista, n, tam) => {
   const total = Math.max(1, Math.ceil(lista.length / tam)), k = Math.min(Math.max(0, n), total - 1);

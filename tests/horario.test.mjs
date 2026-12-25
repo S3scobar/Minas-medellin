@@ -5,6 +5,7 @@ import { CARRERAS } from '../src/data/carreras.js';
 import { paquete } from '../src/data/horarios/paquete.js';
 import { nombre, prerrequisitos, unir } from '../tools/importar-horarios.mjs';
 import * as C from '../src/scripts/horario/calculo.js';
+import { marco } from '../src/scripts/horario/descargar.js';
 
 const lee = (f) => JSON.parse(readFileSync(new URL(`../src/data/horarios/${f}`, import.meta.url), 'utf8'));
 const materias = lee('materias.json'), planes = lee('planes.json');
@@ -18,10 +19,6 @@ test('una materia compartida es la misma en dos carreras', () => {
   const calculo = (id) => paquete(materias, planes[id]).materias.find((m) => m[1] === 'Cálculo integral');
   assert.deepEqual(calculo('sistemas')[5], calculo('civil')[5]);
   assert.ok(calculo('sistemas')[5].length > 0);
-});
-
-test('los semestres de la malla solo nombran materias de la carrera', () => {
-  for (const [id, plan] of Object.entries(planes)) for (const s of Object.values(plan.semestres ?? {})) for (const cod of s.cods) assert.ok(plan.materias[cod], `${id}: ${cod}`);
 });
 
 test('el importador limpia nombres y prerrequisitos', () => {
@@ -58,4 +55,9 @@ test('lo guardado que ya no existe se descarta al volver', () => {
 test('el aviso nombra el semestre que sigue', () => {
   assert.equal(C.siguiente('2026-2'), '2027-1');
   assert.equal(C.siguiente('2027-1'), '2027-2');
+});
+
+test('la descarga muestra fin de semana y horas tarde solo si hay clase', () => {
+  assert.deepEqual(marco([{ h: [[0, 8, 10]] }]), { dias: [0, 1, 2, 3, 4], desde: 8, hasta: 18 });
+  assert.deepEqual(marco([{ h: [[6, 22, 23]] }, { h: [[5, 6.5, 9]] }]), { dias: [0, 1, 2, 3, 4, 5, 6], desde: 6, hasta: 23 });
 });

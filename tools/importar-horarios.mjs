@@ -75,7 +75,7 @@ export function unir(previo, extracciones) {
       suyas[a.codigo] = a.tipologia_letra;
       crudas.set(a.codigo, { a, fecha: e.extraido_en.slice(0, 10) });
     }
-    planes[carrera] = { ...planes[carrera], plan: e.plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
+    planes[carrera] = { plan: e.plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
   }
   const nombres = {};
   for (const [cod, m] of Object.entries(materias)) nombres[cod] = m.nombre;
