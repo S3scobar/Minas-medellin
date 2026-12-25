@@ -5,7 +5,7 @@ import Icono from '../components/Icono.astro';
 import Letras from '../components/Letras.astro';
 import Paso from '../components/Paso.astro';
 import Visor from '../components/Visor.astro';
-import { CARRERAS, EN_CONSTRUCCION } from '../data/carreras.js';
+import { CARRERAS } from '../data/carreras.js';
 import { FOTOS } from '../data/fotos.js';
 
 // Informe de gestión 2025 de la Facultad de Minas (corte: diciembre de 2025)
@@ -70,7 +70,6 @@ const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
             const Tag = c.url ? 'a' : 'div';
             return <li><Tag class="sello" href={c.url || undefined} data-carrera={c.url ? c.id : undefined} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}><img src={`/img/logo-${c.id}.webp`} alt="" width="124" height="124" loading="lazy" />{c.nombre}</Tag></li>;
           })}
-          {EN_CONSTRUCCION.map((c) => <li><div class="sello"><img src="/img/m-gris.svg" alt="" width="124" height="124" loading="lazy" />{c.nombre}</div></li>)}
         </ul>
       </div>
     </section>
