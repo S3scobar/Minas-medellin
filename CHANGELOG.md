@@ -21,6 +21,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - Toda la web deja de usar flechas: los botones y textos dicen con palabras a dónde llevan.
 - La franja para instalar muestra pantallas reales de la app.
 - Ícono de la pestaña del navegador: la M va sin fondo y centrada.
+- Carreras: nuevo orden, para que no queden juntos logos de estilo o color parecido.
 - Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 
 ### Corregido
