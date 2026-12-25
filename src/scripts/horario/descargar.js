@@ -4,8 +4,32 @@ import { DIAS, rango } from './calculo.js';
 
 export const MARCA = 'by: Santiago Escobar';
 const TINTA = '#0b2444', SUAVE = '#5b6b82', LINEA = '#dbe4ee', CELDA = '#eef4fa';
-const TIT = "'Alfa Slab One', serif", TEX = "Barlow, sans-serif";
+const TIT = "'Alfa Slab One', serif", TEX = "Barlow, sans-serif", MONO = "700 34px 'JetBrains Mono', monospace";
+const AZUL = '#2fa8ff'; // el azul de la web de Sistemas
 const ANCHO = 1600, MARGEN = 56, HORAS = 70, ALTO_HORA = 58, ALTO_FILA = 44;
+
+/* La firma, con falla: dos copias corridas, unas tiras descuadradas y píxeles sueltos. Termina en x, sobre la línea y. */
+function firma(ctx, x, y) {
+  ctx.save();
+  ctx.font = MONO;
+  ctx.textAlign = 'left';
+  const ancho = ctx.measureText(MARCA).width, izq = x - ancho - 16;
+  const pinta = (color, dx, dy = 0) => { ctx.fillStyle = color; ctx.fillText(MARCA, izq + dx, y + dy); };
+  pinta('#8fe8ff', -3, -1);
+  pinta('#1450c8', 3, 1);
+  pinta(AZUL, 0);
+  // Tiras: se borra la franja y se vuelve a pintar corrida
+  for (const [arriba, alto, dx] of [[-19, 3, 8], [-7, 2, -7]]) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(izq - 24, y + arriba, ancho + 48, alto); ctx.clip();
+    ctx.fillStyle = '#fff'; ctx.fillRect(izq - 24, y + arriba, ancho + 48, alto);
+    pinta(AZUL, dx);
+    ctx.restore();
+  }
+  ctx.fillStyle = AZUL;
+  for (const [dx, dy, w, h] of [[-30, -22, 14, 4], [-18, -8, 6, 6], [-42, 4, 22, 3], [ancho + 6, -28, 10, 4], [ancho - 70, 14, 34, 3]]) ctx.fillRect(izq + dx, y + dy, w, h);
+  ctx.restore();
+}
 
 /* Qué días y horas se dibujan: lunes a viernes siempre; fin de semana y horas solo si hay clase */
 export const marco = (materias) => {
@@ -42,7 +66,7 @@ function dibuja({ carrera, periodo, creditos, materias }) {
   caja(0, 0, ANCHO, lienzo.height, '#fff', 0);
   texto('Mi horario', MARGEN, 88, `52px ${TIT}`);
   texto(`${carrera} · Oferta ${periodo} · ${creditos} créditos`, MARGEN, 126, `500 24px ${TEX}`, SUAVE);
-  texto(MARCA, ANCHO - MARGEN, 88, `700 28px ${TEX}`, TINTA, 'right');
+  firma(ctx, ANCHO - MARGEN, 88);
 
   const x0 = MARGEN + HORAS, w = (ANCHO - MARGEN - x0) / dias.length, y = (h) => arriba + (h - desde) * ALTO_HORA;
   dias.forEach((d, i) => {
@@ -74,16 +98,6 @@ function dibuja({ carrera, periodo, creditos, materias }) {
     celda(m.h.length ? `${m.cr} créditos` : 'Sin hora fija', 1400, 144, `500 18px ${TEX}`, SUAVE);
   });
   texto('No es una inscripción: confirma grupos y cupos en el SIA.', MARGEN, lienzo.height - 36, `500 18px ${TEX}`, SUAVE);
-  texto(MARCA, ANCHO - MARGEN, lienzo.height - 36, `700 20px ${TEX}`, TINTA, 'right');
-
-  // Marca de agua sobre la semana
-  ctx.save();
-  ctx.translate(x0 + (ANCHO - MARGEN - x0) / 2, arriba + rejilla / 2);
-  ctx.rotate(-Math.atan2(rejilla, ANCHO) * 0.8);
-  ctx.globalAlpha = 0.13;
-  ctx.textBaseline = 'middle';
-  texto(MARCA, 0, 0, `120px ${TIT}`, TINTA, 'center');
-  ctx.restore();
   return lienzo;
 }
 
@@ -91,7 +105,7 @@ const aBlob = (lienzo) => new Promise((listo, falla) => lienzo.toBlob((b) => (b 
 
 export async function descargar(formato, horario) {
   // El canvas no espera a las letras: hay que pedirlas antes
-  await Promise.all([`52px ${TIT}`, ...[500, 600, 700].map((p) => `${p} 20px ${TEX}`)].map((f) => document.fonts.load(f)));
+  await Promise.all([`52px ${TIT}`, MONO, ...[500, 600, 700].map((p) => `${p} 20px ${TEX}`)].map((f) => document.fonts.load(f)));
   let archivo = await aBlob(dibuja(horario));
   if (formato === 'pdf') {
     const { PDFDocument } = await import('pdf-lib');
