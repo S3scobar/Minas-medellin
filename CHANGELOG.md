@@ -22,7 +22,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - La franja para instalar muestra pantallas reales de la app.
 - Ícono de la pestaña del navegador: la M va sin fondo y centrada.
 - Carreras, «Si quieres entrar a Minas»: al abrir una pregunta se cierra la anterior.
-- Carreras: nuevo orden, para que no queden juntos logos de estilo o color parecido.
+- Carreras: nuevo orden de las doce.
 - Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 
 ### Corregido
