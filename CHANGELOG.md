@@ -16,7 +16,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 - Inicio rediseñado: portada centrada, «Tu ingeniería empieza aquí» en lugar de «¿Por qué aquí?», matrícula gratis con foto, contacto en casillas y «Minas es más que clases» en la galería.
 - La franja para instalar muestra pantallas reales de la app.
-- Carreras: Ingeniería de Minas y Metalurgia e Ingeniería Geológica estrenan sello.
+- Carreras: Ingeniería de Minas y Metalurgia, Ingeniería Geológica e Ingeniería Mecánica estrenan sello.
 
 ### Corregido
 
