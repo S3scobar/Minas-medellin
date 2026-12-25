@@ -87,3 +87,7 @@ export const pagina = (lista, n, tam) => {
 
 /* Lo guardado puede ser viejo: solo queda lo que todavía existe en el catálogo */
 export const vigentes = (por, puestas) => (Array.isArray(puestas) ? puestas : []).filter((p, i, l) => Array.isArray(p) && por[p[0]]?.g.some((g) => g.id === p[1]) && l.findIndex((o) => o?.[0] === p[0]) === i);
+
+/* El semestre que sigue: 2026-2 → 2027-1 → 2027-2 */
+export const siguiente = (periodo) => { const [a, s] = periodo.split('-').map(Number); return s === 1 ? `${a}-2` : `${a + 1}-1`; };
+export const avisoOferta = (periodo) => `La de ${siguiente(periodo)} se cargará cuando esté disponible.`;

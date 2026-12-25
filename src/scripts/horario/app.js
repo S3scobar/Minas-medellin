@@ -2,6 +2,8 @@
 import { Component, html, render } from 'htm/preact';
 import { CARRERAS } from '../../data/carreras.js';
 import { Planeador } from './planeador.js';
+import { avisoOferta } from './calculo.js';
+import { periodo } from '../../data/horarios/oferta.json';
 
 const CLAVE = 'minas.horario';
 const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) ?? {}; } catch { return {}; } };
@@ -20,6 +22,7 @@ const Selector = ({ ultima }) => html`<div class="jv elegir">
     <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></a>
     <h1>Cuadra tu horario</h1>
     <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
+    <p class="elegir__oferta"><b>Oferta ${periodo}.</b> ${avisoOferta(periodo)}</p>
     <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
       <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
   </main>
@@ -29,6 +32,8 @@ class App extends Component {
   constructor() {
     super();
     this.guardado = leer();
+    // Los números de grupo cambian de un semestre a otro: lo armado con otra oferta no se arrastra
+    if (this.guardado.periodo !== periodo) { delete this.guardado.por; this.guardado.periodo = periodo; }
     const ruta = location.hash.slice(1);
     // Quien ya eligió carrera entra directo a la suya
     if (!ruta && existe(this.guardado.carrera)) history.replaceState(null, '', '#' + this.guardado.carrera);
@@ -58,7 +63,7 @@ class App extends Component {
       <img src=${'/img/logo-' + ruta + '.webp'} alt="" width="72" height="72" />
       ${fallo === ruta ? html`<p>No pude traer las materias. Revisa tu conexión.</p><button class="accion accion--p" type="button" onClick=${() => { this.setState({ fallo: null }); this.traer(); }}>Reintentar</button><a href="#elegir">Cambiar de carrera</a>` : html`<p>Trayendo las materias de ${carrera.nombre}…</p>`}
     </div></div>`;
-    return html`<${Planeador} key=${ruta} carrera=${carrera} datos=${datos[ruta]} barra=${barra} guardado=${this.guardado.por?.[ruta]}
+    return html`<${Planeador} key=${ruta} carrera=${carrera} periodo=${periodo} datos=${datos[ruta]} barra=${barra} guardado=${this.guardado.por?.[ruta]}
       guardar=${(estado) => { this.guardado.por = { ...this.guardado.por, [ruta]: estado }; escribir(this.guardado); }} />`;
   }
 }

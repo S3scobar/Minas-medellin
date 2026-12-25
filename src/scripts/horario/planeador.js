@@ -265,7 +265,7 @@ export class Planeador extends Component {
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     if (s.aviso) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: 'Listo cuando quieras.' };
+    if (!n) return { txt: `Oferta ${this.props.periodo} · ${C.siguiente(this.props.periodo)} cuando esté disponible.` };
     if (m && !s.puestas.some((p) => p[0] === m.cod)) {
       const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
       if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
@@ -347,7 +347,7 @@ export class Planeador extends Component {
     if (cel && this.ordenDe !== s.abierta) { this.ordenDe = s.abierta; this.orden = van.concat(no).map((x) => x.g.id).sort((a, b) => (b === puesto[s.abierta]) - (a === puesto[s.abierta])); }
     const detalle = ab && (ab.g.length ? (ab.pide.length ? 'Pide ' + une(ab.pide.slice(0, 2)) + (ab.pide.length > 2 ? ' y ' + (ab.pide.length - 2) + ' más' : '') : 'Sin prerrequisitos en el SIA') : 'No se dicta este semestre');
     const dia = new Date(datos.fecha + 'T12:00:00');
-    const fecha = `Cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}. Cambian todos los días.`;
+    const fecha = `Oferta ${this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}. ${C.avisoOferta(this.props.periodo)}`;
 
     /* Fichas, opciones y vista previa sobre el tablero */
     const miraG = s.mira && this.grupo(s.mira.cod, s.mira.g), miraT = miraG ? this.topa(s.mira.cod, miraG) : [];
@@ -390,7 +390,7 @@ export class Planeador extends Component {
         <div class="filtros">
           ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">${svg('atras')}</a>`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
-          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a></div>
+          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta" title=${C.avisoOferta(this.props.periodo)}>Oferta ${this.props.periodo}</span></div>
           <div class="seg-caja">
             <div class="seg" role="group" aria-label="Componente" ref=${this._refSeg}>
               <span class="seg__f" style=${'clip-path: ' + s.corte} aria-hidden="true"></span>

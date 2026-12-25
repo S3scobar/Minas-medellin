@@ -54,3 +54,8 @@ test('lo guardado que ya no existe se descarta al volver', () => {
   const puesta = [buena.cod, buena.g[0].id];
   assert.deepEqual(C.vigentes(por, [puesta, ['0000000', 1], puesta, null]), [puesta]);
 });
+
+test('el aviso nombra el semestre que sigue', () => {
+  assert.equal(C.siguiente('2026-2'), '2027-1');
+  assert.equal(C.siguiente('2027-1'), '2027-2');
+});

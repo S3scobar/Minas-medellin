@@ -1,9 +1,9 @@
 // Convierte las extracciones del SIA (un archivo por carrera) en el catálogo que usa «Cuadra tu horario».
 //
-//   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json>
+//   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json> <semestre, como 2027-1>
 //
 // Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera.
-// Se puede correr con una sola carrera: actualiza sus materias (y con ellas, las de todas las que las comparten).
+// Dentro del mismo semestre se puede correr con una sola carrera: actualiza sus materias (y las de todas las que las comparten).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -96,15 +96,20 @@ export function unir(previo, extracciones) {
 const porLinea = (objeto) => `{\n${Object.entries(objeto).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`;
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const carpeta = process.argv[2];
-  if (!carpeta) { console.error('Uso: node tools/importar-horarios.mjs <carpeta>'); process.exit(1); }
+  const [carpeta, periodo] = process.argv.slice(2);
+  if (!carpeta || !/^\d{4}-[12]$/.test(periodo ?? '')) { console.error('Uso: node tools/importar-horarios.mjs <carpeta> <semestre, como 2027-1>'); process.exit(1); }
   const destino = new URL('../src/data/horarios/', import.meta.url);
   const leer = (f) => (existsSync(new URL(f, destino)) ? JSON.parse(readFileSync(new URL(f, destino), 'utf8')) : {});
   const extracciones = readdirSync(carpeta).filter((f) => /asignaturas.*\.(txt|json)$/i.test(f)).map((f) => JSON.parse(readFileSync(join(carpeta, f), 'utf8')));
   if (!extracciones.length) { console.error('No hay archivos asignaturas_* en esa carpeta.'); process.exit(1); }
-  const salida = unir({ materias: leer('materias.json'), planes: leer('planes.json') }, extracciones);
+  const previo = { materias: leer('materias.json'), planes: leer('planes.json') };
+  // Cambiar de semestre con pocas carreras dejaría grupos viejos bajo el nombre nuevo
+  const faltan = Object.keys(previo.planes ?? {}).filter((c) => !extracciones.some((e) => CARRERA_DE_PLAN[e.plan] === c));
+  if (periodo !== leer('oferta.json').periodo && faltan.length) { console.error(`Para cambiar de semestre van todas las carreras. Faltan: ${faltan.join(', ')}`); process.exit(1); }
+  const salida = unir(previo, extracciones);
   mkdirSync(destino, { recursive: true });
   writeFileSync(new URL('materias.json', destino), porLinea(salida.materias));
   writeFileSync(new URL('planes.json', destino), porLinea(salida.planes));
+  writeFileSync(new URL('oferta.json', destino), JSON.stringify({ periodo }) + '\n');
   console.log(`${extracciones.length} carreras leídas · ${Object.keys(salida.materias).length} materias en el catálogo`);
 }
