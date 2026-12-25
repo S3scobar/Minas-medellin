@@ -11,5 +11,5 @@ const partes = clave.split('*');
   <slot />
   {puntos.length > 0 && <ul class="puntos">{puntos.map(([icono, t, d]) => <li><span class="ic"><Icono nombre={icono} px={24} /></span><div><b>{t}</b><p>{d}</p></div></li>)}</ul>}
   {consejo && <p class="consejo"><b>Consejo.</b> {consejo}</p>}
-  {enlace && <a class="boton boton--claro" href={enlace.url}>{enlace.texto} <Icono nombre="external-link" px={18} /></a>}
+  {enlace && <a class="boton boton--claro" href={enlace.url}>{enlace.texto}</a>}
 </section>

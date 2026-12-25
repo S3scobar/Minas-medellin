@@ -8,7 +8,7 @@ const { id, nombre, texto, icono, aviso } = Astro.props;
   <summary>
     <span class="ic"><Icono nombre={icono} px={26} /></span>
     <div class="herr__t"><h2>{nombre}</h2><p>{texto}</p></div>
-    <span class="herr__b" aria-hidden="true"><span class="si">Abrir</span><span class="no">Cerrar</span><Icono nombre="chevron-down" px={20} /></span>
+    <span class="herr__b" aria-hidden="true"><span class="si">Abrir</span><span class="no">Cerrar</span><Icono nombre="plus" px={20} /></span>
   </summary>
   <div class="herr__c">
     <p class="falla" role="alert" hidden>No se pudo cargar. Revisa tu conexión, cierra la tarjeta y vuelve a abrirla.</p>

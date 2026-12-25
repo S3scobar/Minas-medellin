@@ -138,7 +138,7 @@ function pintarLista() {
       b.disabled = apagado;
       return b;
     };
-    btns.append(crear('subir', '↑', 'Subir', i === 0), crear('bajar', '↓', 'Bajar', i === archivos.length - 1), crear('quitar', '×', 'Quitar', false));
+    btns.append(crear('subir', 'Subir', 'Subir', i === 0), crear('bajar', 'Bajar', 'Bajar', i === archivos.length - 1), crear('quitar', '×', 'Quitar', false));
     li.append(num, info, btns);
     return li;
   }));

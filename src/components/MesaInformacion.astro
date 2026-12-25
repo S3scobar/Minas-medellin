@@ -1,0 +1,37 @@
+---
+// Dibujo del título de Información: el calendario, la cita, la solicitud y los créditos. Es decorativo.
+const DIAS = Array.from({ length: 28 }, (_, i) => i);
+const CODIGO = [4, 2, 6, 3, 2, 5, 3];
+const PILAS = [2, 3, 5];
+---
+<svg class="mesa" viewBox="0 0 520 260" aria-hidden="true">
+  <g class="mesa__carta">
+    <rect x="128" y="18" width="250" height="198" rx="22" />
+    <path class="ama" d="M129.5 62V40a20.5 20.5 0 0 1 20.5-20.5h206A20.5 20.5 0 0 1 376.5 40v22z" />
+    {[190, 316].map((x) => <rect class="car" x={x - 5} y="6" width="10" height="30" rx="5" />)}
+    {DIAS.map((i) => <rect class={i === 10 ? 'car clase' : [4, 15, 16, 17].includes(i) ? 'ama clase' : 'hueco'} style={`--i:${i % 7}`} x={147 + (i % 7) * 31} y={76 + Math.floor(i / 7) * 33} width="26" height="26" rx="8" />)}
+    <path class="mesa__chulo" d="M246 122l5 5 9-10" />
+  </g>
+  <g transform="rotate(-5 84 190)">
+    <g class="mesa__carta">
+      <path d="M22 144h124a16 16 0 0 1 16 16v16a14 14 0 0 0 0 28v16a16 16 0 0 1-16 16H22a16 16 0 0 1-16-16v-16a14 14 0 0 0 0-28v-16a16 16 0 0 1 16-16z" />
+      <text class="mesa__cita" x="34" y="183">Cita</text>
+      <rect class="ama" x="34" y="197" width="46" height="9" rx="4.5" />
+      <path class="mesa__corte" d="M98 156v68" />
+      {CODIGO.map((w, i) => <rect class="car" x={110 + CODIGO.slice(0, i).reduce((a, b) => a + b + 2.5, 0)} y="164" width={w} height="52" />)}
+    </g>
+  </g>
+  <g transform="rotate(7 440 76)">
+    <g class="mesa__carta">
+      <path d="M408 14h46l28 28v88a12 12 0 0 1-12 12h-62a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" />
+      <path class="pliegue" d="M454 14v20a8 8 0 0 0 8 8h20z" />
+      <path class="renglon" d="M412 40h24M412 58h52M412 74h40" />
+      <circle class="ama clase" style="--i:6" cx="456" cy="98" r="15" />
+      <path class="mesa__chulo mesa__chulo--car" d="M449 98l5 6 9-11" />
+    </g>
+  </g>
+  <g class="mesa__carta">
+    <rect x="362" y="146" width="152" height="102" rx="22" />
+    {PILAS.map((n, p) => Array.from({ length: n }, (_, i) => <rect class={`moneda clase ${i === n - 1 ? 'ama' : 'med'}`} style={`--i:${p + i}`} x={379 + p * 41} y={220 - i * 13} width="36" height="11" rx="5.5" />))}
+  </g>
+</svg>

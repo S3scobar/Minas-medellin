@@ -1,15 +1,15 @@
 /* =============================================================
-   IMAGEN ⇄ PDF · todo ocurre en este navegador: no hay fetch a servidores, no hay subida.
+   IMAGEN A PDF Y AL REVÉS · todo ocurre en este navegador: no hay fetch a servidores, no hay subida.
    Los archivos viven solo en memoria mientras la pestaña está abierta.
    localStorage guarda únicamente las preferencias (modo, tamaño de página, formato…),
    nunca los archivos: no caben (≈5 MB) y quedarían guardados en el equipo.
 
-   Imagen → PDF (pdf-lib):
+   Imagen a PDF (pdf-lib):
      · Acepta JPG, PNG y WebP reales: se revisa la firma del archivo, no el nombre ni el tipo.
      · Hasta 30 imágenes, 30 MB cada una, 150 MB en total y 50 megapíxeles por imagen.
      · Cada imagen se vuelve a dibujar en un canvas antes de meterla al PDF: respeta la rotación
        de la cámara y quita los metadatos EXIF (ubicación GPS, modelo del teléfono…).
-   PDF → Imagen (pdf.js, se descarga solo la primera vez que se usa este modo):
+   PDF a imagen (pdf.js, se descarga solo la primera vez que se usa este modo):
      · Un PDF real de hasta 30 MB y 50 páginas, sin contraseña.
      · Cada página sale como PNG o JPG; si son varias, se ofrecen sueltas y en un .zip.
    ============================================================= */
@@ -279,8 +279,8 @@ function fila(id, numero, titulo, detalle, miniatura, botones) {
 function pintarLista() {
   if (pref.modo === 'a-pdf') {
     lista.replaceChildren(...imagenes.map((a, i) => fila(a.id, String(i + 1).padStart(2, '0'), a.nombre, `${a.ancho}×${a.alto} · ${peso(a.archivo.size)}`, a.miniatura, [
-      boton1('subir', '↑', `Subir: ${a.nombre}`, i === 0),
-      boton1('bajar', '↓', `Bajar: ${a.nombre}`, i === imagenes.length - 1),
+      boton1('subir', 'Subir', `Subir: ${a.nombre}`, i === 0),
+      boton1('bajar', 'Bajar', `Bajar: ${a.nombre}`, i === imagenes.length - 1),
       boton1('quitar', '×', `Quitar: ${a.nombre}`, false),
     ])));
     vacio.textContent = 'Aún no hay imágenes. Cada imagen será una página, en el orden de la lista.';
@@ -352,7 +352,7 @@ raiz.querySelectorAll('input[name="conv-modo"]').forEach((r) => r.addEventListen
   guardarPref();
   limpiarSalida();
   aplicarModo();
-  linea(`Modo: ${pref.modo === 'a-pdf' ? 'imagen → PDF' : 'PDF → imagen'}`, 'dim');
+  linea(`Modo: ${pref.modo === 'a-pdf' ? 'imagen a PDF' : 'PDF a imagen'}`, 'dim');
 }));
 for (const [clave, campo] of Object.entries(campos)) {
   campo.value = pref[clave];
@@ -407,7 +407,7 @@ function ofrecer(blob, archivo) {
   descargar.hidden = false;
 }
 
-/* ---------- Imagen → PDF ---------- */
+/* ---------- Imagen a PDF ---------- */
 async function imagenesAPdf(titulo) {
   const salida = await PDFDocument.create();
   const margen = MARGENES[pref.margen];
@@ -431,11 +431,11 @@ async function imagenesAPdf(titulo) {
 
     let pw, ph, ancho, alto;
     if (pref.hoja === 'imagen') {
-      ancho = w * 0.75; alto = h * 0.75;          // 96 px por pulgada → puntos de PDF
+      ancho = w * 0.75; alto = h * 0.75;          // 96 px por pulgada, a puntos de PDF
       pw = ancho + margen * 2; ph = alto + margen * 2;
     } else {
       [pw, ph] = HOJAS[pref.hoja];
-      if (w > h) [pw, ph] = [ph, pw];              // foto horizontal → hoja horizontal
+      if (w > h) [pw, ph] = [ph, pw];              // foto horizontal: hoja horizontal
       const s = Math.min((pw - margen * 2) / w, (ph - margen * 2) / h);
       ancho = w * s; alto = h * s;
     }
@@ -455,7 +455,7 @@ async function imagenesAPdf(titulo) {
   return { blob: new Blob([bytes], { type: 'application/pdf' }), resumen: `${imagenes.length} pág. · ${peso(bytes.length)}` };
 }
 
-/* ---------- PDF → Imagen ---------- */
+/* ---------- PDF a imagen ---------- */
 async function pdfAImagenes(titulo) {
   const { AnnotationMode } = pdfjs;
   const jpg = pref.formato === 'jpg';

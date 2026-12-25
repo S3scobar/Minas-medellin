@@ -20,11 +20,11 @@ const LETRAS = 'ABC';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 const ICONO = {
-  atras: 'm15 5-7 7 7 7', sigue: 'm9 5 7 7-7 7', cruz: 'M6 6l12 12M18 6 6 18', chulo: 'M5 12.5 10 17 19 7', mas: 'M12 5v14M5 12h14',
-  mezcla: 'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5', lista: 'M9 4h6v3H9zM15 5.500h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1h3M9 12h6M9 16h4',
+  cruz: 'M6 6l12 12M18 6 6 18', chulo: 'M5 12.5 10 17 19 7', mas: 'M12 5v14M5 12h14',
+  mezcla: 'M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z', lista: 'M9 4h6v3H9zM15 5.500h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1h3M9 12h6M9 16h4',
   lineas: 'M4 7h16M4 12h16M4 17h16', sol: 'M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M3 13h2M19 13h2M7 17a5 5 0 0 1 10 0M3 20h18', dia: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
   bus: 'M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-  cambia: 'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4', baja: 'M12 3v12M7 11l5 5 5-5M4 20h16',
+  cambia: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', baja: 'M12 3v12M7 11l5 5 5-5M4 20h16',
   basura: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
   foto: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01', hoja: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
 };
@@ -405,7 +405,7 @@ export class Planeador extends Component {
       ${!cel && this.props.barra}
       <section class="panel" aria-label="Materias y grupos">
         <div class="filtros">
-          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">${svg('atras')}</a>`}
+          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a>`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
           <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta" title=${C.avisoOferta(this.props.periodo)}>Oferta ${this.props.periodo}</span></div>
           <div class="seg-caja">
@@ -493,8 +493,8 @@ export class Planeador extends Component {
           <div class="isla" role="status" aria-live="polite">
             <b>jarvis</b><p>${isla.txt}</p>
             ${isla.pasos && html`
-              <button class="isla__p" type="button" aria-label="Opción anterior" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i - 1)}>${svg('atras')}</button>
-              <button class="isla__p" type="button" aria-label="Opción siguiente" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i + 1)}>${svg('sigue')}</button>`}
+              <button class="isla__p" type="button" aria-label="Anterior opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i - 1)}>Anterior</button>
+              <button class="isla__p" type="button" aria-label="Siguiente opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i + 1)}>Siguiente</button>`}
             ${isla.accion && html`<button type="button" onClick=${isla.haz}>${isla.accion}</button>`}
             ${isla.otra && html`<button type="button" onClick=${isla.hazOtra}>${isla.otra}</button>`}
           </div>

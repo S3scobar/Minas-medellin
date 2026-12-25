@@ -21,7 +21,7 @@ const IPA = [['Vas entre la 3.ª y la 5.ª matrícula', 1], ['Estás en el 10 % 
   <div class="escena citas" id="citas-j">
     <p class="pregunta">¿Cuál eres tú?</p>
     <div class="fichas" role="group" aria-label="¿Cuál eres tú?">{GRUPOS.map(([, yo], i) => <button type="button" data-grupo={i} aria-pressed={String(i === 3)}>{yo}</button>)}</div>
-    <p class="mini fila__s" aria-hidden="true"><Icono nombre="arrow-left" px={18} /> Primero en inscribir</p>
+    <p class="mini fila__s" aria-hidden="true">Primero en inscribir</p>
     <div class="fila" aria-hidden="true">
       <ol>
       {GRUPOS.map(([n], i) => <li class:list={{ on: i === 3 }}><span class="fila__p">{Array.from({ length: i === 3 ? 9 : 4 }, () => <i></i>)}</span><b>{i + 1}</b><span>{n}</span></li>)}

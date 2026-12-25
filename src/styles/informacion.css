@@ -349,7 +349,7 @@
   transition: rotate 260ms var(--sal);
 }
 .conv [open] summary > svg {
-  rotate: 180deg;
+  rotate: 45deg;
 }
 .conv__d {
   padding: 2px 22px 24px 88px;
@@ -534,8 +534,7 @@
   opacity: 0.25;
   transition: opacity 160ms ease;
 }
-#ipa [aria-pressed='true'] svg,
-#confirman [aria-pressed='true'] svg {
+#ipa [aria-pressed='true'] svg {
   opacity: 1;
 }
 
@@ -614,9 +613,6 @@
 }
 .soli .fichas {
   margin-bottom: 18px;
-}
-#confirman svg {
-  opacity: 0.25;
 }
 .boton:disabled {
   opacity: 0.55;
@@ -931,9 +927,6 @@
   .fila b {
     margin: 0;
     font-size: 19px;
-  }
-  .fila__s svg {
-    rotate: -90deg;
   }
   .tu {
     width: 36px;

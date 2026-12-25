@@ -13,7 +13,7 @@ const INICIO = 3;
 ---
 <Tema id="papa" titulo="PAPA y notas" clave="Por debajo de *3.0* pierdes el cupo."
   puntos={[
-    ['repeat', 'Repetir no borra', 'La nota vieja se queda. Al aprobar la materia, las dos siguen contando.'],
+    ['files', 'Repetir no borra', 'La nota vieja se queda. Al aprobar la materia, las dos siguen contando.'],
     ['file-text', 'PAPA y PA no son lo mismo', 'El PAPA suma todas tus notas, también las perdidas. El PA solo mira la última de cada materia.'],
     ['star', 'Estímulo por promedio', 'Los 15 mejores promedios de cada programa quedan exentos del pago de la matrícula siguiente, con mínimo 10 créditos inscritos.'],
   ]}
@@ -30,6 +30,6 @@ const INICIO = 3;
       <output for="tramo">3.6</output>
       <div class="respuesta" aria-live="polite">{TRAMOS.map((t, i) => <p hidden={i !== INICIO} data-hasta={t.hasta}><b>{t.titulo}</b>{t.texto}</p>)}</div>
     </div>
-    <a class="boton" href="/herramientas#papa">Calcular el mío <Icono nombre="arrow-right" px={18} /></a>
+    <a class="boton" href="/herramientas#papa">Calcular el mío</a>
   </div>
 </Tema>

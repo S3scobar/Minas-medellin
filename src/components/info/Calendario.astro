@@ -20,7 +20,7 @@ const grupos = cal.grupos.map((g) => ({ ...g, conFecha: g.filas.filter((f) => f.
         <div class="cal__meses" aria-hidden="true">{meses.map((m) => <span style={`left:${m.x}%`}>{m.n}</span>)}</div>
         <ul>
           {g.conFecha.map((f, j) => (
-            <li><button type="button" data-inicio={f.inicio} data-fin={f.fin} data-cuando={f.inicio ? `${corta(f.inicio)} → ${corta(f.fin)}` : corta(f.fin)} data-nota={[f.aplica !== cal.periodo && f.aplica && `Para ${f.aplica}.`, f.nota && `${f.nota}.`].filter(Boolean).join(' ')}>
+            <li><button type="button" data-inicio={f.inicio} data-fin={f.fin} data-cuando={f.inicio ? `${corta(f.inicio)} a ${corta(f.fin)}` : corta(f.fin)} data-nota={[f.aplica !== cal.periodo && f.aplica && `Para ${f.aplica}.`, f.nota && `${f.nota}.`].filter(Boolean).join(' ')}>
               <span class="cal__n">{f.actividad}{f.aplica && f.aplica !== cal.periodo && ` (${f.aplica})`}</span>
               <span class="cal__v"><i class={f.inicio ? 'barrita' : 'punto'} style={`${f.inicio ? `left:${pos(f.inicio)}%;right:${100 - pos(f.fin)}%` : `left:${pos(f.fin)}%`};--j:${j}`}></i></span>
             </button></li>

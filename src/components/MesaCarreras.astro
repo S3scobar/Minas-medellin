@@ -1,0 +1,39 @@
+---
+// Dibujo del título de Carreras: el terreno y la mina, el código, el engranaje, el matraz y la energía. Es decorativo.
+const punto = (r: number, g: number) => `${(r * Math.cos((g * Math.PI) / 180)).toFixed(1)} ${(r * Math.sin((g * Math.PI) / 180)).toFixed(1)}`;
+const engranaje = `M${Array.from({ length: 8 }, (_, i) => i * 45).map((g) => [punto(36, g - 14), punto(48, g - 9), punto(48, g + 9), punto(36, g + 14)].join('L')).join('L')}Z`;
+// [x, y, ancho, color] de cada renglón de código
+const CODIGO: [number, number, number, string][] = [[24, 172, 34, 'ama'], [66, 172, 48, 'med'], [38, 190, 58, 'car'], [38, 208, 28, 'med'], [74, 208, 44, 'ama'], [24, 226, 40, 'car']];
+---
+<svg class="mesa" viewBox="0 0 520 260" aria-hidden="true">
+  <clipPath id="mesa-terreno"><rect x="121.5" y="13.5" width="267" height="201" rx="20.5" /></clipPath>
+  <g class="mesa__carta">
+    <rect x="120" y="12" width="270" height="204" rx="22" />
+    <g clip-path="url(#mesa-terreno)">
+      <circle class="ama clase" style="--i:1" cx="338" cy="54" r="17" />
+      <path class="med" d="M108 152l78-92 42 50 30-32 70 74z" />
+      <path class="gri" d="M120 148q68-10 135 0t135 0v70H120z" />
+      <path class="ama" d="M120 170q68-14 135 0t135-2v50H120z" />
+      <path class="car" d="M120 192q68 10 135-2t135 4v30H120z" />
+      <path class="car" d="M172 146v-16a14 14 0 0 1 28 0v16z" />
+      <path class="mesa__linea" d="M302 148l18-62 18 62M307 131h26M312 113h16M307 131l21-18M333 131l-21-18" />
+    </g>
+  </g>
+  <g class="mesa__carta">
+    <rect x="4" y="136" width="150" height="112" rx="22" />
+    <circle class="ama" cx="26" cy="154" r="4" /><circle class="med" cx="39" cy="154" r="4" /><circle class="med" cx="52" cy="154" r="4" />
+    {CODIGO.map(([x, y, w, c], i) => <rect class={`renglon-c ${c}`} style={`--i:${i}`} x={x} y={y - 5} width={w} height="9" rx="4.5" />)}
+  </g>
+  <g transform="translate(446 70)">
+    <g class="mesa__carta mesa__gira">
+      <path stroke-linejoin="round" d={engranaje} />
+      <circle class="ama" r="25" /><circle class="car" r="10" />
+    </g>
+  </g>
+  <g class="mesa__carta">
+    <rect x="366" y="144" width="148" height="104" rx="22" />
+    <path class="ama" d="M396 204h38l12 22a5 5 0 0 1-4 7h-54a5 5 0 0 1-4-7z" />
+    <path class="mesa__linea" d="M402 160h26M407 160v28l-23 38a5 5 0 0 0 4 7h54a5 5 0 0 0 4-7l-23-38v-28" />
+    <path class="car clase" style="--i:5" d="M484 160l-24 40h15l-5 32 25-42h-16z" />
+  </g>
+</svg>

@@ -1,23 +1,29 @@
 ---
 import '../styles/herramientas.css';
+import '../styles/mesa.css';
 import Base from '../layouts/Base.astro';
 import Herramienta from '../components/Herramienta.astro';
 import Icono from '../components/Icono.astro';
 import Letras from '../components/Letras.astro';
+import MesaHerramientas from '../components/MesaHerramientas.astro';
 // Las mismas herramientas de la web de Sistemas, con los colores de Minas
 ---
 <Base titulo="Calculadora PAPA UNAL, ¿Coroné? y PDF · Minas Medellín" pagina="herramientas"
   descripcion="Calcula tu PAPA de la UNAL y la nota que necesitas para ganar la materia. También une PDF y pasa imágenes a PDF, gratis y sin subir tus archivos.">
   <main class="pagina">
     <div class="ancho">
-      <div class="pagina__cab"><Letras nivel={1} class="titulo" texto="Herramientas" /><p>Todo corre en tu dispositivo. Las calculadoras y los PDF sirven para cualquier carrera de la UNAL.</p></div>
+      <div class="pagina__cab cab-mesa">
+        <Letras nivel={1} class="titulo" texto="Herramientas" />
+        <p>Todo corre en tu dispositivo. Las calculadoras y los PDF sirven para cualquier carrera de la UNAL.</p>
+        <MesaHerramientas />
+      </div>
       <div class="herrs">
         {/* El planeador es una página aparte: trae sus propios datos y estilos */}
         <div class="herr">
           <a class="herr__enlace" href="/horario">
             <span class="ic"><Icono nombre="calendar-days" px={26} /></span>
             <div class="herr__t"><h2>Cuadra tu horario</h2><p>Arma tu semana sin choques con los grupos y cupos del SIA. Para las carreras de la Facultad de Minas.</p></div>
-            <span class="herr__b" aria-hidden="true"><span class="si">Abrir</span><Icono nombre="arrow-right" px={20} /></span>
+            <span class="herr__b" aria-hidden="true"><span>Abrir</span></span>
           </a>
         </div>
         <Herramienta id="corone" nombre="¿Coroné?" texto="Calcula qué nota necesitas en lo que falta para ganar la materia." icono="gauge"
@@ -153,8 +159,8 @@ import Letras from '../components/Letras.astro';
           aviso="Los PDF con contraseña no se pueden convertir: quítasela primero. Las imágenes muy grandes se reducen a 4096 px por lado. Al cerrar o recargar la página los archivos se borran; solo se recuerdan tus opciones.">
           <fieldset class="conv__modos">
             <legend class="solo-lector">Tipo de conversión</legend>
-            <label><input type="radio" name="conv-modo" value="a-pdf" checked><span>Imagen <b aria-hidden="true">→</b> PDF</span></label>
-            <label><input type="radio" name="conv-modo" value="a-img"><span>PDF <b aria-hidden="true">→</b> Imagen</span></label>
+            <label><input type="radio" name="conv-modo" value="a-pdf" checked><span>Imagen a PDF</span></label>
+            <label><input type="radio" name="conv-modo" value="a-img"><span>PDF a imagen</span></label>
           </fieldset>
 
           <div class="dos">

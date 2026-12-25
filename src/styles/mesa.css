@@ -1,0 +1,215 @@
+/* Título de página con un dibujo al lado: src/components/Mesa*.astro */
+.cab-mesa {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  column-gap: 32px;
+}
+.cab-mesa .titulo {
+  align-self: end;
+}
+.cab-mesa p {
+  max-width: 30em;
+}
+.mesa {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Mismo borde de las letras: blanco con contorno gris */
+.mesa__carta > :first-child {
+  fill: #fff;
+  stroke: var(--med);
+  stroke-width: 3;
+}
+.mesa .ama {
+  fill: var(--ama);
+}
+.mesa .car {
+  fill: var(--car);
+}
+.mesa .med {
+  fill: var(--vet);
+}
+.mesa .hueco {
+  fill: var(--cal);
+}
+.mesa .pliegue {
+  fill: var(--gri);
+  stroke: var(--med);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.mesa .renglon {
+  stroke: var(--vet);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mesa text {
+  font-family: var(--uni);
+  font-size: 15px;
+  fill: var(--car);
+}
+.mesa .mesa__dia,
+.mesa .mesa__pdf,
+.mesa .mesa__nota {
+  text-anchor: middle;
+}
+.mesa .mesa__pdf {
+  fill: #fff;
+}
+.mesa .mesa__nota {
+  font-family: var(--tit);
+  font-size: 22px;
+}
+.mesa .arco {
+  fill: none;
+  stroke: var(--gri);
+  stroke-width: 15;
+}
+/* 3.0 de 5.0 es el 60 % del arco */
+.mesa .arco--va {
+  stroke: var(--ama);
+  stroke-dasharray: 60 100;
+}
+.mesa .aguja {
+  fill: none;
+  stroke: var(--car);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 86px 204px;
+  transform: rotate(108deg);
+}
+.mesa .gri {
+  fill: var(--gri);
+}
+.mesa .mesa__linea,
+.mesa .mesa__chulo {
+  fill: none;
+  stroke: var(--car);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mesa .mesa__chulo {
+  stroke: #fff;
+}
+.mesa .mesa__chulo--car {
+  stroke: var(--car);
+}
+.mesa .mesa__corte {
+  stroke: var(--vet);
+  stroke-width: 3;
+  stroke-dasharray: 5 6;
+}
+.mesa .mesa__cita {
+  font-family: var(--tit);
+  font-size: 24px;
+}
+.mesa .mesa__via {
+  fill: none;
+  stroke: var(--vet);
+  stroke-width: 6;
+}
+.mesa .parada,
+.mesa .rueda {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.mesa .rueda {
+  fill: var(--car);
+}
+.mesa .clase,
+.mesa .barra-n {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mesa .clase {
+    animation: mesa-clase 420ms calc(120ms + var(--i) * 60ms) var(--sal) backwards;
+  }
+  .mesa .barra-n {
+    animation: mesa-barra 520ms calc(300ms + var(--i) * 60ms) var(--sal) backwards;
+  }
+  .mesa .renglon-c {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: mesa-renglon 420ms calc(250ms + var(--i) * 80ms) var(--sal) backwards;
+  }
+  .mesa .mesa__gira {
+    animation: mesa-gira 1100ms 150ms var(--sal) backwards;
+  }
+  .mesa .mesa__bus {
+    animation: mesa-bus 900ms 150ms var(--sal) backwards;
+  }
+  .mesa .arco--va {
+    animation: mesa-arco 800ms 250ms var(--mov) backwards;
+  }
+  .mesa .aguja {
+    animation: mesa-aguja 800ms 250ms var(--mov) backwards;
+  }
+}
+@keyframes mesa-clase {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes mesa-barra {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mesa-renglon {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mesa-gira {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+@keyframes mesa-bus {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+@keyframes mesa-arco {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes mesa-aguja {
+  from {
+    transform: rotate(0deg);
+  }
+}
+@media (max-width: 1100px) {
+  .cab-mesa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+  }
+}
+/* «Rutas intercampus» es más largo: deja menos espacio al dibujo */
+.rutas .cab-mesa {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23%);
+  column-gap: 16px;
+}
+@media (max-width: 760px) {
+  .cab-mesa,
+  .rutas .cab-mesa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mesa {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 340px;
+    margin-top: 6px;
+  }
+  .rutas .mesa {
+    max-width: 240px;
+  }
+}

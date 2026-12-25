@@ -24,7 +24,7 @@ const PASOS = [
     </div>
     <div class="respuesta" aria-live="polite">{PASOS.map(([, t, d], i) => <p hidden={i !== 0}><b>{i + 1}. {t}</b>{d}</p>)}</div>
     <div class="fichas"><button type="button" id="confirma" aria-pressed="false" hidden><Icono nombre="check" px={18} />Confirmar mi solicitud</button></div>
-    <button type="button" class="boton" id="soli-sigue"><span>Siguiente paso</span> <Icono nombre="arrow-right" px={18} /></button>
+    <button type="button" class="boton" id="soli-sigue"><span>Siguiente paso</span></button>
   </div>
   <div class="busca">
     <label for="busca">Busca tu solicitud</label>

@@ -65,10 +65,12 @@
   font-weight: 600;
   line-height: 1.25;
 }
-.aqui__cab {
+.aqui__cab,
+.galeria__cab {
   text-align: center;
 }
-.aqui__cab p {
+.aqui__cab p,
+.galeria__cab p {
   margin-top: 22px;
   font-size: 20px;
   color: var(--piz);
@@ -381,12 +383,6 @@ a.sello:active img {
 }
 .galeria {
   overflow: hidden;
-  padding-bottom: 120px;
-}
-.galeria__pie {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
 }
 .cintas {
   display: grid;
@@ -408,6 +404,21 @@ a.sello:active img {
 .cintas:focus-within .pista {
   animation-play-state: paused;
 }
+.ft {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.ft img {
+  display: block;
+  height: 268px;
+  width: auto;
+  transition: transform 420ms var(--sal);
+}
+.ft:active img {
+  transform: scale(0.98);
+}
 @keyframes pasa {
   to {
     transform: translateX(calc(-50% - 9px));
@@ -417,6 +428,9 @@ body:has(dialog[open]) .pista {
   animation-play-state: paused;
 }
 @media (hover: hover) and (pointer: fine) {
+  .ft:hover img {
+    transform: scale(1.04);
+  }
   a.sello:hover img {
     transform: scale(1.05);
   }
@@ -594,7 +608,8 @@ body:has(dialog[open]) .pista {
     font-size: clamp(12px, 3.6vw, 14px);
     line-height: 1.2;
   }
-  .aqui__cab p {
+  .aqui__cab p,
+  .galeria__cab p {
     font-size: 18px;
   }
   .logros {
@@ -653,6 +668,9 @@ body:has(dialog[open]) .pista {
   }
   .datos li {
     padding: 10px 14px;
+  }
+  .ft img {
+    height: 186px;
   }
   .cintas,
   .pista {

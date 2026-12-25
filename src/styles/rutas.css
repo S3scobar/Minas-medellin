@@ -25,6 +25,22 @@
 .franjas button:active {
   transform: scale(0.97);
 }
+/* Encuadre del mapa: acercamiento y desplazamiento, en unidades del dibujo (760 × 560) */
+@property --k {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.94;
+}
+@property --dx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 25;
+}
+@property --dy {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: -10;
+}
 .mapa {
   position: relative;
   isolation: isolate;
@@ -33,11 +49,24 @@
   border-radius: 32px;
   overflow: hidden;
   background: #e3e8e6;
+  --k: 0.94;
+  --dx: 25;
+  --dy: -10;
+  transition:
+    --k 600ms var(--sal),
+    --dx 600ms var(--sal),
+    --dy 600ms var(--sal);
+}
+.mapa[data-vista='metro'] {
+  --k: 0.55;
+  --dx: 10;
+  --dy: 80;
 }
 .mapa__d {
   position: absolute;
   left: 0;
   top: 0;
+  bottom: 0;
   width: 66%;
 }
 .mapa__l {
@@ -49,22 +78,22 @@
   height: 100%;
   overflow: visible;
 }
-.mapa__rio {
-  fill: none;
-  stroke: #c7d6de;
-  stroke-width: 46;
+.mapa__vista {
+  transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) scale(var(--k));
 }
-.mapa__calles {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 5;
-  opacity: 0.8;
+.mapa__bus {
+  scale: calc(var(--bus, 0.8) / var(--k));
 }
-.mapa__cerro {
-  fill: #cfd9d2;
-}
-.mapa__cerro--alto {
-  fill: #bfcdc3;
+.mapa__fuente {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--car);
+  font-size: 12px;
+  font-weight: 500;
 }
 .mapa__bus circle {
   fill: var(--car);
@@ -81,20 +110,23 @@
 .tramo {
   fill: none;
   stroke: #fff;
-  stroke-width: 16;
+  stroke-width: calc(14px / var(--k));
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .tramo--guion {
   stroke: var(--med);
-  stroke-width: 7;
-  stroke-dasharray: 2 15;
+  stroke-width: 6;
+  stroke-dasharray: 2 13;
 }
 .tramo--vivo {
   stroke: var(--ama);
-  stroke-width: 9;
+  stroke-width: calc(8px / var(--k));
 }
 .campus {
   position: absolute;
+  left: calc((var(--x) * var(--k) + var(--dx)) / 760 * 100%);
+  top: calc((var(--y) * var(--k) + var(--dy)) / 560 * 100%);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -526,6 +558,7 @@
   margin-top: 26px;
 }
 .laminas summary {
+  list-style: none;
   width: fit-content;
   padding: 10px 0;
   font-weight: 700;
@@ -533,6 +566,9 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
+}
+.laminas summary::-webkit-details-marker {
+  display: none;
 }
 .laminas ul {
   display: grid;
@@ -567,7 +603,16 @@
     background: var(--cal);
   }
 }
+@media (min-width: 981px) and (max-width: 1120px) {
+  .mapa[data-vista='metro'] .campus {
+    min-height: 38px;
+    font-size: 15px;
+  }
+}
 @media (max-width: 980px) {
+  .mapa__fuente {
+    bottom: 70px;
+  }
   .mapa {
     min-height: 0;
     overflow: visible;
@@ -616,8 +661,15 @@
   .mapa__l {
     margin-bottom: 0;
   }
+  .mapa__fuente {
+    bottom: 54px;
+  }
   .mapa__bus {
-    scale: 1.45;
+    --bus: 1.3;
+  }
+  .mapa[data-vista='metro'] .campus {
+    min-height: 30px;
+    font-size: 13px;
   }
   .campus {
     min-height: 44px;
