@@ -51,23 +51,23 @@ html[data-instalada] [data-instalar] {
 }
 .lleva__in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px 80px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
 }
 .lleva__t {
   padding: 64px 0;
 }
 .lleva h2 {
-  font-family: var(--tit);
-  font-weight: 400;
-  font-size: clamp(34px, 5vw, 58px);
-  line-height: 1.06;
-  text-wrap: balance;
+  font-size: clamp(38px, 5vw, 62px);
+}
+.lleva mark {
+  margin-left: -0.1em;
+  background: #fff;
 }
 .lleva p {
   max-width: 30em;
-  margin: 16px 0 26px;
+  margin: 22px 0 26px;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.45;
@@ -76,38 +76,35 @@ html[data-instalada] [data-instalar] {
 .lleva .boton svg {
   transition: transform 200ms var(--sal);
 }
-.tel {
+/* Tres celulares con pantallas reales de la app; se cortan contra el borde de abajo */
+.tels {
+  position: relative;
   align-self: end;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  align-content: start;
-  align-items: start;
-  height: 300px;
-  padding: 62px 26px 0;
-  border: 10px solid var(--car);
-  border-bottom: 0;
-  border-radius: 46px 46px 0 0;
-  background: #fff;
+  height: 440px;
 }
-.tel i {
-  aspect-ratio: 1;
-  border-radius: 17px;
-  background: var(--gri);
-}
-.tel span {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1;
-}
-.tel img {
-  width: 100%;
+.tel {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  width: 216px;
   height: auto;
-  border-radius: 17px;
-  box-shadow: 0 10px 22px -10px rgba(67, 74, 84, 0.7);
+  margin-left: -108px;
+  border: 8px solid var(--car);
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: 0 24px 44px -18px rgba(67, 74, 84, 0.75);
+}
+.tel--inicio {
+  top: 40px;
+  width: 244px;
+  margin-left: -122px;
+  border-radius: 40px;
+}
+.tel--rutas {
+  transform: translateX(-74%) rotate(-7deg);
+}
+.tel--herramientas {
+  transform: translateX(74%) rotate(7deg);
 }
 
 /* Ventana */
@@ -334,6 +331,30 @@ html[data-instalada] [data-instalar] {
     gap: 9px;
   }
 }
+@media (max-width: 1000px) {
+  .tels {
+    height: 300px;
+  }
+  .tel {
+    top: 48px;
+    width: 156px;
+    margin-left: -78px;
+    border-width: 6px;
+    border-radius: 28px;
+  }
+  .tel--inicio {
+    top: 12px;
+    width: 180px;
+    margin-left: -90px;
+    border-radius: 32px;
+  }
+  .tel--rutas {
+    transform: translateX(-60%) rotate(-7deg);
+  }
+  .tel--herramientas {
+    transform: translateX(60%) rotate(7deg);
+  }
+}
 @media (max-width: 600px) {
   /* En el celular sube desde abajo, cerca del dedo */
   .inst {
@@ -366,13 +387,6 @@ html[data-instalada] [data-instalar] {
   }
   .lleva .boton {
     width: 100%;
-  }
-  .tel {
-    justify-self: center;
-    width: 250px;
-    height: 190px;
-    padding: 34px 24px 0;
-    border-radius: 40px 40px 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

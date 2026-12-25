@@ -10,6 +10,16 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 - «Cuadra tu horario» (`/horario`, con acceso desde Herramientas): eliges tu carrera y armas la semana con los grupos y cupos del SIA, sin choques. Muestra la oferta 2026-2; la de 2027-1 se cargará cuando esté disponible. Lo que armas queda guardado en tu dispositivo y se puede descargar como imagen o PDF. Admite hasta tres variantes por carrera para comparar.
 - Catálogo único de materias para las doce carreras y `tools/importar-horarios.mjs` para actualizar cupos y grupos.
+- Inicio, «Desde 1887»: línea de tiempo con una foto por año, entre ellas dos históricas de dominio público. En el celular pasa un año a la vez.
+
+### Cambiado
+
+- Inicio rediseñado: portada centrada, «Tu ingeniería empieza aquí» en lugar de «¿Por qué aquí?», matrícula gratis con foto, contacto en casillas y «Minas es más que clases» en la galería.
+- La franja para instalar muestra pantallas reales de la app.
+
+### Corregido
+
+- La animación de entrada de la portada ya no mueve las fotos de la galería.
 
 ## [0.7.0] - 2026-12-24
 

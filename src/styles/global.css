@@ -111,6 +111,22 @@
   .titulo {
     font-size: clamp(46px, 7vw, 84px);
   }
+  /* Título en carbón con una parte marcada, como con resaltador */
+  .resalta {
+    font-family: var(--tit);
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 84px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .resalta mark {
+    display: inline-block;
+    padding: 0 0.22em 0.06em;
+    border-radius: 0.2em;
+    background: var(--ama);
+    color: inherit;
+    transform: rotate(-1.5deg);
+  }
   .boton {
     display: inline-flex;
     align-items: center;

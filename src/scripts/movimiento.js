@@ -21,11 +21,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
 
   if ($('[data-portada]')) {
-    gsap.from('[data-foto] img', { scale: 1.1, duration: 1.6, ease: 'power3.out' });
-    gsap.from('[data-logo]', { y: 40, scale: 0.95, transformOrigin: '30% 100%', duration: 1, delay: 0.1 });
+    gsap.from('.portada__foto img', { scale: 1.1, duration: 1.6, ease: 'power3.out' });
+    gsap.from('[data-logo]', { y: 40, scale: 0.95, transformOrigin: '50% 100%', duration: 1, delay: 0.1 });
     gsap.from('[data-panel]', { y: 46, duration: 1, delay: 0.24 });
     $$('[data-panel] [data-n]').forEach((n) => contar(n));
-    gsap.to('[data-foto]', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '[data-portada]', start: 'top top', end: 'bottom top', scrub: 1 } });
+    gsap.to('.portada__foto', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '[data-portada]', start: 'top top', end: 'bottom top', scrub: 1 } });
   }
   $$('[data-px]').forEach((n) => gsap.fromTo(n, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: n.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
 
