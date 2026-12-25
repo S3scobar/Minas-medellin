@@ -1,0 +1,43 @@
+---
+// «Cuadra tu horario»: una app a pantalla completa, con su propio estilo. Por eso no usa Base.astro ni global.css.
+import '@fontsource/alfa-slab-one/latin-400.css';
+import '@fontsource/graduate/latin-400.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/horario.css';
+
+const titulo = 'Cuadra tu horario · Facultad de Minas UNAL';
+const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Todo se guarda en tu dispositivo.';
+const url = new URL('/horario', Astro.site).href;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#f1f6fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/img/og.jpg', Astro.site).href} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="horario"><noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript></div>
+    <script>
+      import '../scripts/horario/app.js';
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    </script>
+  </body>
+</html>
