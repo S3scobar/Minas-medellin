@@ -20,7 +20,8 @@
 .herr[open]::details-content {
   height: auto;
 }
-.herr summary {
+.herr summary,
+.herr__enlace {
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr) auto;
   gap: 20px;
@@ -29,12 +30,15 @@
   border-radius: inherit;
   cursor: pointer;
   list-style: none;
+  color: inherit;
+  text-decoration: none;
   transition: scale 160ms var(--sal);
 }
 .herr summary::-webkit-details-marker {
   display: none;
 }
-.herr summary:active {
+.herr summary:active,
+.herr__enlace:active {
   scale: 0.99;
 }
 .herr .ic {
@@ -987,7 +991,8 @@
   background: var(--gri);
 }
 @media (hover: hover) and (pointer: fine) {
-  .herr summary:hover .herr__b {
+  .herr summary:hover .herr__b,
+  .herr__enlace:hover .herr__b {
     background: var(--ama);
   }
   .mas:not(:disabled):hover,
@@ -1016,7 +1021,8 @@
   .herr {
     border-radius: 22px;
   }
-  .herr summary {
+  .herr summary,
+  .herr__enlace {
     grid-template-columns: 48px minmax(0, 1fr) 24px;
     gap: 14px;
     padding: 16px;
