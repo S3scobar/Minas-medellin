@@ -48,13 +48,13 @@ const PASOS = [
       </ul>
       <h2 class="sub" id="preguntas">Si quieres entrar a Minas</h2>
       <div class="preg">
-        <Pregunta icono="graduation-cap" titulo="¿Qué carreras tiene la Facultad de Minas?" abierta>
+        <Pregunta icono="hard-hat" titulo="¿Qué carreras tiene la Facultad de Minas?" abierta>
           <p>Doce ingenierías, todas con <b>acreditación de alta calidad</b>.</p>
           <ul class="doce">
             {ALFABETO.map((c) => <li><img src={`/img/logo-${c.id}.webp`} alt="" width="44" height="44" loading="lazy" /><span><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</span></li>)}
           </ul>
         </Pregunta>
-        <Pregunta icono="graduation-cap" titulo="¿Hay más ingenierías en la UNAL Medellín?">
+        <Pregunta icono="landmark" titulo="¿Hay más ingenierías en la UNAL Medellín?">
           <p>Sí, hay cuatro más en otras dos facultades de la sede.</p>
           <div class="arbol">
             <p class="arbol__raiz">UNAL Medellín</p>
