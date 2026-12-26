@@ -15,7 +15,7 @@ const PESTANAS = [
     <button type="button" class="boton instalar" data-instalar><Icono nombre="download" px={20} /><span>Instalar</span></button>
     <nav class="barra__tabs vidrio" aria-label="Secciones">
       {PESTANAS.map((p) => (
-        <a class="tab" data-astro-prefetch="load" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>
+        <a class="tab" href={p.url} aria-current={p.id === pagina ? 'page' : undefined}>
           {p.id === pagina && <span class="tab__fondo"></span>}<Icono nombre={p.icono} />{p.texto}
         </a>
       ))}

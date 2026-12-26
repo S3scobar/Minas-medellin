@@ -15,6 +15,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Cambiado
 
+- La web gasta mucho menos CDN: lo visitado sale de la copia guardada en el dispositivo hasta que haya un despliegue nuevo. Lo avisa `/version.json` (se genera en el build a partir del contenido), que se consulta máximo cada 10 minutos, al recargar o al entrar a una página sin copia. Las imágenes duran 7 días, o hasta que un despliegue cambie alguna.
+- `vercel.json`: cada tipo de archivo tiene su `Cache-Control`. Antes el navegador volvía a preguntar por cada imagen en cada visita.
+- Logos, capturas de la app, mapa e íconos más livianos, y `sw.js` minificado en el build.
+- El menú ya no pide las otras secciones en cada carga: las adelanta al pasar el mouse o al tocar, como los demás enlaces.
 - Inicio rediseñado: portada centrada, «Tu ingeniería empieza aquí» en lugar de «¿Por qué aquí?», matrícula gratis con foto, contacto en casillas y «Recuerdos que te llevas» sobre las fotos en movimiento.
 - Carreras, «Si quieres entrar a Minas»: cada respuesta tiene íconos y un diagrama (las doce con su logo, las facultades, el camino de admisión, la matrícula y los campus).
 - Rutas: el mapa usa calles, río, cerro y campus reales (OpenStreetMap), con un recorrido aproximado por las vías. Se genera con `tools/generar-mapa.mjs`.
