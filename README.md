@@ -24,7 +24,7 @@ Antes de cambiar algo, lee [CONTRIBUTING.md](CONTRIBUTING.md): ramas, commits, q
 | Quiero… | Archivo |
 | --- | --- |
 | Activar o agregar una carrera | `src/data/carreras.js` (sin `url` muestra «Pronto») |
-| Actualizar horarios de buses y metro | `src/data/intercampus.json` (y `finPeriodo`) |
+| Actualizar horarios de buses y metro | `src/data/intercampus.json` (y `finPeriodo`). A las webs de las carreras les llega solo, en más o menos una hora |
 | Cambiar el calendario académico | `src/data/calendario.json` y las dos fechas de `src/components/info/Calendario.astro` |
 | Editar convenios o trámites | `src/data/convenios.json`, `src/data/tramites.json` |
 | Editar un tema de Información | `src/components/info/` |

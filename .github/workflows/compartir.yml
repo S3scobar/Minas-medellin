@@ -1,0 +1,46 @@
+# Deja en la rama «compartido» la copia de las rutas que guardan las webs de las carreras. Cada una la revisa por su cuenta cada hora.
+name: Compartir rutas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compartir
+  cancel-in-progress: false
+
+jobs:
+  compartir:
+    name: Actualizar la copia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/compartir.mjs "$RUNNER_TEMP/nueva"
+      - name: Guardar si cambió
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          mkdir "$RUNNER_TEMP/rama" && cd "$RUNNER_TEMP/rama"
+          git init -q -b compartido
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          git config http.https://github.com/.extraheader "$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)"
+          if git ls-remote --exit-code origin refs/heads/compartido >/dev/null; then
+            git fetch -q --depth 1 origin compartido && git reset -q --hard FETCH_HEAD
+          fi
+          cp "$RUNNER_TEMP"/nueva/* .
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore(rutas): actualizar la copia compartida" -m "Sale de $COMMIT"
+          git push -q origin compartido

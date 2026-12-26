@@ -37,3 +37,9 @@ test('los horarios se pueden leer desde las otras webs', () => {
 test('la página de Rutas y la vista compartida salen del mismo componente', () => {
   for (const f of ['src/pages/rutas.astro', 'src/pages/compartido/rutas.astro']) assert.match(leer(f), /<Rutas\s*\/>/, f);
 });
+
+test('la copia para las carreras acepta los colores después del # y solo registra el service worker en Minas', () => {
+  const vista = leer('src/pages/compartido/rutas.astro');
+  assert.match(vista, /location\.search \|\| location\.hash\.slice\(1\)/);
+  assert.match(vista, /startsWith\('\/compartido\/'\)\) navigator\.serviceWorker/);
+});
