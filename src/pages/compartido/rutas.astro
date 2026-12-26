@@ -1,6 +1,6 @@
 ---
 // Solo las rutas, sin menú ni pie, para mostrarlas dentro de las webs de las carreras (vercel.json dice cuáles).
-// Cada web pone sus colores en la dirección: ?acento=rrggbb&oscuro=rrggbb
+// Cada web guarda su propia copia (tools/compartir.mjs) y pone sus colores en la dirección: #acento=rrggbb&oscuro=rrggbb
 import '@fontsource/alfa-slab-one/latin-400.css';
 import '@fontsource/graduate/latin-400.css';
 import '@fontsource/barlow/latin-400.css';
@@ -22,7 +22,7 @@ import Rutas from '../../components/Rutas.astro';
     <script is:inline>
       // Antes de pintar, para que no se vea primero el amarillo
       (() => {
-        const q = new URLSearchParams(location.search), s = document.documentElement.style;
+        const q = new URLSearchParams(location.search || location.hash.slice(1)), s = document.documentElement.style;
         const color = (n) => (/^[0-9a-f]{6}$/i.test(q.get(n) ?? '') ? `#${q.get(n)}` : null);
         const acento = color('acento'), oscuro = color('oscuro');
         if (acento) s.setProperty('--ama', acento);
@@ -43,8 +43,8 @@ import Rutas from '../../components/Rutas.astro';
       const avisar = () => parent.postMessage({ rutasAlto: Math.ceil(rutas.getBoundingClientRect().height) }, '*');
       new ResizeObserver(avisar).observe(rutas);
       addEventListener('load', avisar);
-      // Guarda una copia para verlas sin internet
-      navigator.serviceWorker?.register('/sw.js').catch(() => {});
+      // Guarda una copia para verlas sin internet (las webs de las carreras ya lo hacen por su lado)
+      if (location.pathname.startsWith('/compartido/')) navigator.serviceWorker?.register('/sw.js').catch(() => {});
     </script>
   </body>
 </html>
