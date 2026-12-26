@@ -3,6 +3,7 @@
 // Escribe public/img/mapa-rutas.svg (calles, río, cerro y campus) y src/data/mapa.json (puntos y recorridos por las vías).
 // Las vías salen de Overpass y los recorridos de OSRM: son el camino más corto en carro, no el trazado oficial del bus.
 import { writeFileSync } from 'node:fs';
+import { optimize } from 'svgo';
 
 const PUNTOS = {
   rob: [6.2740646, -75.5925541],           // portería de la Avenida 80
@@ -63,7 +64,7 @@ const calles = (re, tol) => unir(vias.filter((v) => re.test(t(v).highway) && t(v
 const areas = (f, tol) => vias.filter(f).map((v) => `${trazo(linea(v), tol)}Z`).join('');
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x0, y0, x1 - x0, y1 - y0].map(num).join(' ')}" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<!-- © colaboradores de OpenStreetMap (ODbL). Generado con tools/generar-mapa.mjs -->
+<!--! © colaboradores de OpenStreetMap (ODbL). Generado con tools/generar-mapa.mjs -->
 <path fill="#d6dfd8" d="${areas((v) => t(v).leisure === 'park' && v.id !== CERRO)}"/>
 <path fill="#bfcdc3" d="${areas((v) => v.id === CERRO, 0.4)}"/>
 <path fill="#c7d6de" d="${areas((v) => [365335199, 365494467].includes(v.id), 0.4)}"/>
@@ -85,6 +86,7 @@ for (const id of TRAMOS) {
 }
 const puntos = Object.fromEntries(Object.entries(PUNTOS).map(([id, p]) => [id, xy(p).map((n) => Number(n.toFixed(1)))]));
 const fondo = Object.fromEntries(Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).map(([k, n]) => [k, Number(n.toFixed(1))]));
-writeFileSync(new URL('../public/img/mapa-rutas.svg', import.meta.url), svg);
+const liviano = optimize(svg, { multipass: true }).data; // conserva la atribución por el «!»
+writeFileSync(new URL('../public/img/mapa-rutas.svg', import.meta.url), liviano);
 writeFileSync(new URL('../src/data/mapa.json', import.meta.url), `${JSON.stringify({ fondo, puntos, tramos }, null, 2)}\n`);
-console.log(`mapa-rutas.svg: ${(svg.length / 1024).toFixed(0)} KB`);
+console.log(`mapa-rutas.svg: ${(liviano.length / 1024).toFixed(0)} KB`);
