@@ -5,12 +5,53 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'none'" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!compartido/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/compartido/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://sistemasunal.vercel.app https://ambiental-beta.vercel.app https://industrial-unal.vercel.app https://geologica.vercel.app https://quimica-cyan-one.vercel.app https://petroleos.vercel.app https://mecanicaunmed.vercel.app https://administrativa-unal.vercel.app https://civil-unal.vercel.app https://electrica-chi.vercel.app https://minas-self.vercel.app https://control-unal.vercel.app https://ingenieria-de-minas-y-metalurgia.github.io https://ingenieria-geologica.github.io https://ingenieria-mecanica.github.io https://ingenieria-ambiental-unal.github.io https://civil-unal.github.io https://industrial-unal.github.io https://ingenieria-de-petroleos.github.io https://ingenieria-electrica.github.io https://ing-quimica.github.io; object-src 'none'; base-uri 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/datos/intercampus.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     }
   ]

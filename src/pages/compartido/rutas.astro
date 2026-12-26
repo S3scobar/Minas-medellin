@@ -1,0 +1,50 @@
+---
+// Solo las rutas, sin menú ni pie, para mostrarlas dentro de las webs de las carreras (vercel.json dice cuáles).
+// Cada web pone sus colores en la dirección: ?acento=rrggbb&oscuro=rrggbb
+import '@fontsource/alfa-slab-one/latin-400.css';
+import '@fontsource/graduate/latin-400.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '../../styles/global.css';
+import Rutas from '../../components/Rutas.astro';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Rutas intercampus</title>
+    <base target="_blank" />
+    <script is:inline>
+      // Antes de pintar, para que no se vea primero el amarillo
+      (() => {
+        const q = new URLSearchParams(location.search), s = document.documentElement.style;
+        const color = (n) => (/^[0-9a-f]{6}$/i.test(q.get(n) ?? '') ? `#${q.get(n)}` : null);
+        const acento = color('acento'), oscuro = color('oscuro');
+        if (acento) s.setProperty('--ama', acento);
+        if (oscuro) s.setProperty('--car', oscuro);
+        if (acento && oscuro) s.setProperty('--ocr', `color-mix(in srgb, ${acento} 35%, ${oscuro})`);
+      })();
+    </script>
+    <style is:global>
+      html, body { background: transparent; overflow: hidden; }
+      .pagina.rutas { padding: 8px 0 24px; }
+    </style>
+  </head>
+  <body>
+    <Rutas />
+    <script>
+      // La web que la muestra ajusta el alto del marco a lo que mide el contenido
+      const rutas = document.getElementById('rutas');
+      const avisar = () => parent.postMessage({ rutasAlto: Math.ceil(rutas.getBoundingClientRect().height) }, '*');
+      new ResizeObserver(avisar).observe(rutas);
+      addEventListener('load', avisar);
+      // Guarda una copia para verlas sin internet
+      navigator.serviceWorker?.register('/sw.js').catch(() => {});
+    </script>
+  </body>
+</html>
