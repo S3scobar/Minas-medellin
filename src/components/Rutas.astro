@@ -44,7 +44,7 @@ const enMapa = (id) => `--x:${mapa.puntos[id][0]};--y:${mapa.puntos[id][1]}`;
   <div class="ancho">
     <div class="pagina__cab cab-mesa">
       <Letras nivel={1} class="titulo" texto="Rutas intercampus" />
-      <p class="aviso">Toca el campus de donde sales y mira cuándo pasa el bus, de lunes a viernes. Toca otra hora y verás más o menos cuándo llegas. De Río a Robledo cambias de bus en El Volador. <b id="rutas-aviso" hidden={!yaTermino}>El semestre {datos.semestre} terminó el {fin}: los horarios quedan como referencia.</b></p>
+      <p class="aviso" id="rutas-aviso" hidden={!yaTermino}>El semestre {datos.semestre} terminó el {fin}: los horarios quedan como referencia.</p>
       <MesaRutas />
     </div>
     <Selector class="seg--modo" nombre="modo" etiqueta="Tipo de viaje" opciones={[{ valor: 'campus', texto: 'Entre campus', icono: 'bus' }, { valor: 'metro', texto: 'Al metro', icono: 'train-front' }]} />
