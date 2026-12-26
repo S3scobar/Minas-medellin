@@ -44,7 +44,7 @@ import Rutas from '../../components/Rutas.astro';
       new ResizeObserver(avisar).observe(rutas);
       addEventListener('load', avisar);
       // Guarda una copia para verlas sin internet (las webs de las carreras ya lo hacen por su lado)
-      if (location.pathname.startsWith('/compartido/')) navigator.serviceWorker?.register('/sw.js').catch(() => {});
+      if (location.pathname.startsWith('/compartido/')) navigator.serviceWorker?.register('/sw.js', { updateViaCache: 'all' }).catch(() => {});
     </script>
   </body>
 </html>

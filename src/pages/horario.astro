@@ -38,7 +38,7 @@ const url = new URL('/horario', Astro.site).href;
     <div id="horario"><noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript></div>
     <script>
       import '../scripts/horario/app.js';
-      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'all' }).catch(() => {});
     </script>
   </body>
 </html>

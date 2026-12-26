@@ -36,4 +36,4 @@ document.getElementById('instalar-copiar').addEventListener('click', async (e) =
   try { await navigator.clipboard.writeText(location.origin); texto.textContent = 'Enlace copiado'; } catch { texto.textContent = location.host; }
 });
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { updateViaCache: 'all' }).catch(() => {}));
