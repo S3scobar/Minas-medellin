@@ -1,0 +1,134 @@
+---
+// Todo el contenido de Rutas. Lo usan /rutas y /compartido/rutas (la vista que muestran las webs de las carreras).
+import '../styles/rutas.css';
+import '../styles/mesa.css';
+import Icono from './Icono.astro';
+import Letras from './Letras.astro';
+import MesaRutas from './MesaRutas.astro';
+import Selector from './Selector.astro';
+import datos from '../data/intercampus.json';
+import mapa from '../data/mapa.json';
+import { aMinutos, enLista } from '../scripts/calculos.js';
+// Mismo diseño y lógica de la página Intercampus de la web de Sistemas. Todo sale en el HTML; src/scripts/rutas.js
+// solo mueve la próxima salida, el mapa y los selectores.
+
+const NOMBRES = { rob: 'Robledo', vol: 'El Volador', rio: 'Río' };
+const CLAVE = { 'robledo-volador': 'rob-vol', 'volador-robledo': 'vol-rob', 'rio-volador': 'rio-vol' };
+const rutas = datos.rutas.map((r) => ({ ...r, clave: CLAVE[r.id], de: r.origen.replace('Campus ', ''), a: r.destino.replace('Campus ', '') }));
+const fin = new Date(`${datos.finPeriodo}T12:00:00Z`).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const yaTermino = new Date().toISOString().slice(0, 10) > datos.finPeriodo;
+
+// Metro: los recorridos con varias paradas se dibujan como línea; las salidas sueltas se agrupan por campus
+const ID = { Robledo: 'rob', 'El Volador': 'vol', Río: 'rio' };
+const estaciones = datos.metro.estaciones.map((e) => {
+  const corto = e.nombre.replace('Estación Metro ', ''), estacion = `Estación ${corto}`;
+  const alCampus = [], alMetro = [], sueltas = {};
+  e.rutas.forEach((r) => {
+    const pasa = e.paradas.filter((p) => r.horarios[p] && r.horarios[p] !== '—').map((p) => ({ nombre: p === corto ? estacion : p, hora: r.horarios[p] }));
+    const [sale, ...resto] = pasa;
+    const paradas = enLista(resto.map((p) => `${p.nombre} (${p.hora})`));
+    const viaje = { m: aMinutos(sale.hora), desde: ID[sale.nombre] || 'metro', paradas: pasa };
+    if (sale.nombre === estacion) alCampus.push({ ...viaje, texto: `Sale de la ${estacion} y pasa por ${paradas}.` });
+    else {
+      viaje.texto = `Sale de ${sale.nombre}${paradas ? `, pasa por ${paradas}` : ''} y llega a la ${estacion}.`;
+      if (resto.length) alMetro.push({ ...viaje, paradas: [...pasa, { nombre: estacion }] });
+      else (sueltas[sale.nombre] ??= []).push({ ...viaje, hora: sale.hora });
+    }
+  });
+  return { id: e.id, corto, estacion, linea: e.linea.split(' · ')[0], alCampus, alMetro, sueltas: Object.entries(sueltas) };
+});
+// Puntos y recorridos reales: los genera tools/generar-mapa.mjs
+const enMapa = (id) => `--x:${mapa.puntos[id][0]};--y:${mapa.puntos[id][1]}`;
+---
+<main class="pagina rutas" id="rutas" data-fin={datos.finPeriodo}>
+  <div class="ancho">
+    <div class="pagina__cab cab-mesa">
+      <Letras nivel={1} class="titulo" texto="Rutas intercampus" />
+      <p class="aviso">Toca el campus de donde sales y mira cuándo pasa el bus, de lunes a viernes. Toca otra hora y verás más o menos cuándo llegas. De Río a Robledo cambias de bus en El Volador. <b id="rutas-aviso" hidden={!yaTermino}>El semestre {datos.semestre} terminó el {fin}: los horarios quedan como referencia.</b></p>
+      <MesaRutas />
+    </div>
+    <Selector class="seg--modo" nombre="modo" etiqueta="Tipo de viaje" opciones={[{ valor: 'campus', texto: 'Entre campus', icono: 'bus' }, { valor: 'metro', texto: 'Al metro', icono: 'train-front' }]} />
+
+    <div class="mapa" id="mapa">
+      <div class="mapa__d"><div class="mapa__l">
+        <svg viewBox="0 0 760 560" aria-hidden="true">
+          <g class="mapa__vista">
+            <image href="/img/mapa-rutas.svg" {...mapa.fondo} />
+            <path class="tramo" id="mapa-orilla" d={mapa.tramos['rob-vol']} />
+            <path class="tramo tramo--guion" id="mapa-resto" d={mapa.tramos['rio-vol']} />
+            <path class="tramo tramo--vivo" id="mapa-viaje" d={mapa.tramos['rob-vol']} />
+            <g id="mapa-bus"><g class="mapa__bus"><circle r="25" /><g transform="translate(-14 -14) scale(1.17)"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0" /></g></g></g>
+          </g>
+        </svg>
+        {['rob', 'vol', 'rio'].map((c) => (
+          <button type="button" class:list={['campus', { 'campus--reves': c === 'vol' }]} data-de={c} data-rol={c === 'rob' ? 'origen' : c === 'vol' ? 'destino' : ''} style={enMapa(c)} aria-label={`Salgo de ${NOMBRES[c]}`}>{NOMBRES[c]}</button>
+        ))}
+        {estaciones.map((e) => <span class="campus campus--metro" data-en-mapa={e.id} style={enMapa(e.id)} hidden>{e.corto}</span>)}
+      </div><a class="mapa__fuente" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+
+      <section class="salida vidrio" id="salida" aria-label="Próxima salida">
+        <div class="opciones" data-ver="campus">
+          <span class="eti">Salgo de</span>
+          <Selector nombre="de" etiqueta="Salgo de" opciones={['rob', 'vol', 'rio'].map((c) => ({ valor: c, texto: NOMBRES[c] }))} />
+          <span class="eti">Voy a</span>
+          <Selector nombre="a" etiqueta="Voy a" elegida="vol" opciones={['rob', 'vol'].map((c) => ({ valor: c, texto: NOMBRES[c] }))} />
+        </div>
+        <div class="opciones" data-ver="metro" hidden>
+          <span class="eti">Estación</span>
+          <Selector class="seg--est" nombre="metro" etiqueta="Estación" opciones={estaciones.map((e) => ({ valor: e.id, texto: e.corto }))} />
+        </div>
+        <div class="reloj">
+          <span class="eti" id="salida-rotulo">Próxima salida</span>
+          <p class="cuando"><b id="salida-hora">--:--</b> <span id="salida-falta">Calculando…</span></p>
+        </div>
+        <p class="detalle" id="salida-detalle" role="status"></p>
+        <button type="button" class="ahora" id="salida-ahora" hidden>Volver a la hora actual</button>
+      </section>
+    </div>
+
+    <section class="bloque" data-ver="campus">
+      <h2 class="sub">Todas las salidas</h2>
+      {rutas.map((r, i) => (
+        <div data-ruta={r.clave} hidden={i !== 0}>
+          <p class="guia">De {r.de} a {r.a}. Toca una hora para ver a qué hora llegas.</p>
+          <ol class="franjas" tabindex="0" aria-label={`Franjas de ${r.de} a ${r.a}`}>
+            {r.franjas.map((f) => (
+              <li>
+                <p class="franjas__c"><b>Franja {f.franja}</b><span>{f.horarios[0]}{f.horarios.length > 1 && ` a ${f.horarios.at(-1)}`}</span></p>
+                <div class="chips">{f.horarios.map((h) => <button type="button" data-m={aMinutos(h)}>{h}</button>)}</div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </section>
+
+    <section class="bloque" data-ver="metro" hidden>
+      {estaciones.map((e, i) => (
+        <div data-estacion={e.id} hidden={i !== 0}>
+          <h2 class="sub">{e.estacion}</h2>
+          <p class="guia">{e.linea} del metro</p>
+          <div class="metro">
+            {[['Del metro al campus', e.alCampus, []], ['Del campus al metro', e.alMetro, e.sueltas]].map(([titulo, viajes, sueltas]) => viajes.length + sueltas.length > 0 && (
+              <div class="sentido">
+                <h3>{titulo}</h3>
+                {viajes.map((v) => (
+                  <ol class="reco" style={`--n:${v.paradas.length}`} data-m={v.m} data-desde={v.desde} data-texto={v.texto}>
+                    {v.paradas.map((p) => <li>{p.hora ? <b>{p.hora}</b> : <b class="fin">Llegada</b>}{p.nombre}</li>)}
+                  </ol>
+                ))}
+                {sueltas.map(([campus, vs]) => (
+                  <div class="suelta">
+                    <p>Directo desde <b>{campus}</b></p>
+                    <ul>{vs.map((v) => <li data-m={v.m} data-desde={v.desde} data-texto={v.texto}>{v.hora}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  </div>
+</main>
+<script>import '../scripts/rutas.js';</script>
