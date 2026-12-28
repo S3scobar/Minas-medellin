@@ -432,6 +432,11 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .carreras a:active{transform:scale(.97)}
 .carreras a[aria-current]{box-shadow:inset 0 0 0 2.5px var(--acento)}
 .carreras img{width:56px; height:56px; object-fit:contain}
+.gracias{margin-top:30px}
+.gracias h2{font-size:18px; font-weight:600}
+.gracias ul{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
+.gracias li{display:flex; align-items:center; gap:8px; min-height:44px; padding:5px 14px 5px 6px; border-radius:999px; background:var(--carta); font-weight:600; font-size:15px; box-shadow:inset 0 0 0 1px var(--linea)}
+.gracias img{width:32px; height:32px; object-fit:contain}
 .elegir .volver{display:none}
 .cargando{align-items:center}
 .aviso-carga{display:grid; justify-items:center; gap:12px; margin:auto; text-align:center; font-weight:600}

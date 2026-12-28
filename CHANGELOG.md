@@ -8,6 +8,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Añadido
 
+- «Cuadra tu horario»: agradecimientos a quienes pasaron los horarios, debajo de las carreras. La lista está en `src/data/gracias.js`.
 - Rutas: las webs de las carreras muestran esta misma página con sus colores, y leen de aquí los horarios. Cada una guarda su propia copia, que se actualiza sola los lunes, así que sus visitas no le piden nada a Minas.
 - «Cuadra tu horario» (`/horario`, con acceso desde Herramientas): eliges tu carrera y armas la semana con los grupos y cupos del SIA, sin choques. Muestra la oferta 2026-2; la de 2027-1 se cargará cuando esté disponible. Lo que armas queda guardado en tu dispositivo y se puede descargar como imagen o PDF. Admite hasta tres variantes por carrera para comparar.
 - Catálogo único de materias para las doce carreras y `tools/importar-horarios.mjs` para actualizar cupos y grupos.
