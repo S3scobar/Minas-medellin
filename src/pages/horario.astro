@@ -16,7 +16,7 @@ import { Selector } from '../scripts/horario/selector.js';
 import { versiones } from '../data/horarios/archivos.js';
 
 const titulo = 'Cuadra tu horario · Facultad de Minas UNAL';
-const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Todo se guarda en tu dispositivo.';
+const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Lo que armas se guarda en tu dispositivo.';
 const url = new URL('/horario', Astro.site).href;
 ---
 <!doctype html>
@@ -47,6 +47,8 @@ const url = new URL('/horario', Astro.site).href;
     <noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript>
     <script>
       import '../scripts/horario/app.js';
+      import { contar } from '../scripts/contador.js';
+      contar();
       if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'all' }).catch(() => {});
     </script>
   </body>

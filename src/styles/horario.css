@@ -411,6 +411,8 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .globo--s .viejo{display:block; line-height:1.2}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
+.elegir__caja > p.elegir__van{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px; min-height:22px; margin-top:-12px; font-size:14.5px; font-variant-numeric:tabular-nums}
+.elegir__van b{color:var(--tinta)}
 .elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
 .directo #horario > .elegir{visibility:hidden}
 .carrera-b{display:flex; align-items:center; gap:6px; max-width:210px; min-height:24px; padding:0 9px; margin-left:-9px; border-radius:999px; font-weight:600; font-size:13.5px; text-decoration:none; white-space:nowrap; transition:transform 160ms var(--sal), background-color 160ms ease}
