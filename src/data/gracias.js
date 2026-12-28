@@ -8,4 +8,5 @@ export const GRACIAS = [
   { nombre: 'Laura Borja', carrera: 'minas' },
   { nombre: 'Alejandro Sucerquia Armesto', carrera: 'ambiental' },
   { nombre: 'Oscar Andres Mendoza Espitia', carrera: 'geologica' },
+  { nombre: 'Karen Daniela Graciano Canas', carrera: 'civil' },
 ];
