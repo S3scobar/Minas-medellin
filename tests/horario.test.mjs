@@ -112,3 +112,16 @@ test('cada carrera conserva sus prerrequisitos aunque comparta la materia', () =
   assert.deepEqual(pide('civil'), ['Siete', 'Ocho o Nueve']);
   assert.deepEqual(pide('sistemas'), ['Siete']);
 });
+
+test('un grupo que el SIA no le muestra a una carrera no se borra para las demás', () => {
+  const g = (id) => ({ ...parcial.asignaturas[0].grupos[0], grupo: id }), con = (plan, hora, ...ids) => ({ ...parcial, plan, extraido_en: `2026-12-28T${hora}:00:00Z`, asignaturas: [{ ...parcial.asignaturas[0], grupos: ids.map(g) }] });
+  const vacio = (plan) => ({ plan, materias: { 1: 'T' } }), opciones = { parcial: true, sem: '2027-1' };
+  const ids = (r, carrera) => paquete(r.materias, r.planes[carrera]).materias[0][5].map((x) => x[0]);
+  const previo = { planes: { sistemas: vacio('3534'), electrica: vacio('3535') }, materias: { 1: { nombre: 'Uno', creditos: 3, pide: [], al: '2026-12-25', grupos: [] } } };
+  const uno = unir(previo, [con('X 3534', '10', '1', '2')], opciones);
+  const dos = unir(uno, [con('X 3535', '11', '2')], opciones); // en otra tanda
+  const juntas = unir(previo, [con('X 3534', '10', '1', '2'), con('X 3535', '11', '2')], opciones);
+  for (const r of [dos, juntas]) { assert.deepEqual(ids(r, 'sistemas'), ['1', '2']); assert.deepEqual(ids(r, 'electrica'), ['2']); }
+  const cerrado = unir(dos, [con('X 3534', '12', '2')], opciones); // a nadie se le muestra ya: se va
+  assert.deepEqual(cerrado.materias['1'].grupos.map((x) => x[0]), ['2']);
+});
