@@ -3,33 +3,32 @@ import { Component, html } from 'htm/preact';
 import { CARRERAS } from '../../data/carreras.js';
 import { GRACIAS } from '../../data/gracias.js';
 import { avisoOferta } from './calculo.js';
-import { cuentas, textoArmados, textoConectados } from '../contador.js';
+import { cuentas, renglones } from '../contador.js';
 import { periodo, adelanto } from '../../data/horarios/oferta.json';
 
 const PESTANAS = [['/', 'Inicio'], ['/carreras', 'Carreras'], ['/rutas', 'Rutas'], ['/herramientas', 'Herramientas'], ['/informacion', 'Información']];
-export const barra = html`<header class="sitio">
-  <a class="marca vidrio" href="/" aria-label="Minas Medellín: ir al inicio"><img src="/img/marca-barra.svg" alt="" width="107" height="50" /></a>
-  <nav class="tabs vidrio" aria-label="Secciones">${PESTANAS.map(([url, n]) => html`<a key=${url} href=${url} aria-current=${url === '/herramientas' ? 'page' : undefined}>${n}</a>`)}</nav>
-</header>`;
-
-// El renglón existe desde el build, vacío, para que la página no salte cuando llegan los números
-class Cuentas extends Component {
+// Conectados y horarios armados, al lado del logo. Sale cuando llegan los números.
+class Van extends Component {
   componentDidMount() { this.oir = () => this.setState({}); addEventListener('minas:pulso', this.oir); this.oir(); }
   componentWillUnmount() { removeEventListener('minas:pulso', this.oir); }
   render() {
     const c = this.oir && cuentas();
-    return html`<p class="elegir__van">${c && html`${c.armados > 0 && html`<b>${textoArmados(c.armados)}</b>`}<span>${textoConectados(c.conectados)}</span>`}</p>`;
+    return c && html`<p class="van vidrio">${renglones(c).map(([n, t, resto]) => html`<span key=${t}><b>${n}</b> ${t}${resto && html`<i> ${resto}</i>`}</span>`)}</p>`;
   }
 }
+export const barra = html`<header class="sitio">
+  <a class="marca vidrio" href="/" aria-label="Minas Medellín: ir al inicio"><img src="/img/marca-barra.svg" alt="" width="107" height="50" /></a>
+  <${Van} />
+  <nav class="tabs vidrio" aria-label="Secciones">${PESTANAS.map(([url, n]) => html`<a key=${url} href=${url} aria-current=${url === '/herramientas' ? 'page' : undefined}>${n}</a>`)}</nav>
+</header>`;
 
 export const Selector = ({ ultima }) => html`<div class="jv elegir">
   ${barra}
   <main class="elegir__caja">
-    <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a>
+    <div class="elegir__cab"><a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a><${Van} /></div>
     <h1>Cuadra tu horario</h1>
     <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
     <p class="elegir__oferta"><b>Horarios ${adelanto ?? periodo}.</b> ${adelanto ? html`Los que siguen en <em class="viejo">${periodo}</em> salen en rojo.` : avisoOferta(periodo)}</p>
-    <${Cuentas} />
     <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
       <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
     <section class="gracias" aria-labelledby="gracias">

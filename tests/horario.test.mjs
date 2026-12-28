@@ -1,4 +1,4 @@
-import { armados, textoArmados, textoConectados } from '../src/scripts/contador.js';
+import { armados, renglones } from '../src/scripts/contador.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -185,6 +185,6 @@ test('un horario cuenta como armado desde tres materias, en cualquiera de sus va
   const m = (n) => Array.from({ length: n }, (_, i) => ['300' + i, '1']);
   assert.deepEqual(armados({ por: { sistemas: { variantes: [m(1), m(3)] }, civil: { variantes: [m(2)] }, control: {} } }), ['sistemas']);
   assert.deepEqual(armados(null), []);
-  assert.equal(textoArmados(1), '1 horario armado');
-  assert.equal(textoConectados(12345), '12.345 personas conectadas ahora');
+  assert.deepEqual(renglones({ conectados: 1, armados: 0 }), [['1', 'conectado']]);
+  assert.deepEqual(renglones({ conectados: 12345, armados: 1 }), [['12.345', 'conectados'], ['1', 'horario', 'armado']]);
 });

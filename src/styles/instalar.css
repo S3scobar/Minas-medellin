@@ -310,7 +310,7 @@ html[data-instalada] [data-instalar] {
     transform: translateY(3px);
   }
 }
-@media (min-width: 861px) and (max-width: 1080px) {
+@media (min-width: 861px) and (max-width: 1180px) {
   /* Aquí el menú deja poco espacio: queda el ícono y el nombre lo dice el lector de pantalla */
   .instalar {
     padding: 0 19px;

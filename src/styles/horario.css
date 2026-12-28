@@ -411,8 +411,6 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .globo--s .viejo{display:block; line-height:1.2}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
-.elegir__caja > p.elegir__van{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px; min-height:22px; margin-top:-12px; font-size:14.5px; font-variant-numeric:tabular-nums}
-.elegir__van b{color:var(--tinta)}
 .elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
 .directo #horario > .elegir{visibility:hidden}
 .carrera-b{display:flex; align-items:center; gap:6px; max-width:210px; min-height:24px; padding:0 9px; margin-left:-9px; border-radius:999px; font-weight:600; font-size:13.5px; text-decoration:none; white-space:nowrap; transition:transform 160ms var(--sal), background-color 160ms ease}
@@ -443,7 +441,7 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .gracias ul{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
 .gracias li{display:flex; align-items:center; gap:8px; min-height:44px; padding:5px 14px 5px 6px; border-radius:999px; background:var(--carta); font-weight:600; font-size:15px; box-shadow:inset 0 0 0 1px var(--linea)}
 .gracias img{width:32px; height:32px; object-fit:contain}
-.elegir .volver{display:none}
+.elegir__cab{display:none}
 .cargando{align-items:center}
 .aviso-carga{display:grid; justify-items:center; gap:12px; margin:auto; text-align:center; font-weight:600}
 .aviso-carga img{width:72px; height:72px; object-fit:contain}
@@ -454,7 +452,8 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 @media (max-width:759px){
   .elegir .sitio, .cargando .sitio{display:none}
   .elegir{padding:14px 14px 28px}
-  .elegir .volver{display:grid; background:var(--carta)}
+  .elegir__cab{display:flex; justify-content:space-between; gap:12px}
+  .elegir .volver{background:var(--carta)}
   .elegir h1{margin-top:14px}
   .carreras{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

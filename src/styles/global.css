@@ -362,10 +362,6 @@
   .pie p + p {
     margin-top: 12px;
   }
-  .pie__van {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
   .hechos {
     background: #fff;
     padding: 64px 0;
