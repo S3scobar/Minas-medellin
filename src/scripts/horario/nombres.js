@@ -5,6 +5,6 @@ const MINI = {"1000004-M":"Cálculo dif.","1000006-M":"Varias var.","1000005-M":
 const PARTE = ['Opera ciones', 'adminis trativa', 'progra mación', 'Diferen ciales', 'mate máticas', 'Intro ducción', 'Arqui tectura', 'Video juegos', 'elec tricidad', 'Inte gración', 'Descrip tiva', 'Esta dística', 'neuro nales', 'Tele mática', 'Simu lación'].map((p) => p.split(' '));
 export const suave = (t) => PARTE.reduce((a, p) => a.replace(p.join(''), p.join('\u00AD')), t);
 
-const ABREVIA = [['Introducción', 'Intro.'], ['Fundamentos', 'Fund.'], ['Ingeniería', 'Ing.'], ['Laboratorio', 'Lab.'], ['Práctica', 'Práct.'], ['Operaciones de transferencia', 'Transf.'], ['Tópicos especiales en', 'Tóp.'], ['Administración', 'Admin.']];
+const ABREVIA = [[/: explora UN mundo/i, ''], [/Cátedra (nacional:? |de sede sobre |sobre |del? )?(la |el |- )?/i, 'Cát. '], [/^Inteligencia artificial/i, 'IA'], ['Historia', 'Hist.'], ['Introducción', 'Intro.'], ['Fundamentos', 'Fund.'], ['Ingeniería', 'Ing.'], ['Laboratorio', 'Lab.'], ['Práctica', 'Práct.'], ['Operaciones de transferencia', 'Transf.'], ['Tópicos especiales en', 'Tóp.'], ['Administración', 'Admin.']];
 export const corto = (m) => CORTO[m.cod] ?? (m.n.length > 22 ? ABREVIA.reduce((t, [de, a]) => t.replace(de, a), m.n) : m.n);
 export const mini = (m) => MINI[m.cod] ?? corto(m);

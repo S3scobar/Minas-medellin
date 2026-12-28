@@ -238,6 +238,9 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .ficha:focus-within .ficha__x{opacity:1; pointer-events:auto; transform:none}
 .sueltas{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 0 44px; font-size:14px; color:var(--suave)}
 .jv .sueltas button{display:flex; align-items:center; gap:8px; min-height:32px; padding:0 14px 0 10px; border-radius:11px; background:var(--k); color:var(--sobre); font-weight:600; transition:transform 160ms var(--sal)}
+.jv .sueltas button{white-space:nowrap}
+.sueltas i{flex:none}
+.sueltas span{max-width:min(52vw, 460px); overflow:hidden; text-overflow:ellipsis}
 .sueltas button:active{transform:scale(.97)}
 .sueltas i{width:9px; height:9px; border-radius:3px; background:var(--sobre); opacity:.6}
 .salto{position:absolute; z-index:4; display:grid; place-items:center; width:28px; height:28px; margin:-14px 0 0 -14px; border:3px solid var(--carta); border-radius:50%; background:var(--noche); color:var(--cian); pointer-events:none}
@@ -406,7 +409,6 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .titulo h1{flex-basis:100%}
 .viejo{font-style:normal; font-weight:700; color:var(--rojo)}
 .globo--s .viejo{display:block; line-height:1.2}
-.oferta{font-size:12.5px; font-weight:600; color:var(--suave); white-space:nowrap}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
 .elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
