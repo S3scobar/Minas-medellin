@@ -101,3 +101,14 @@ test('se sabe de qué semestre es lo elegido, y si está mezclado', () => {
   assert.deepEqual(C.semestres([{ sem: '2027-1' }, {}], '2026-2'), ['2026-2', '2027-1']);
   assert.deepEqual(C.semestres([{ sem: '2027-1' }], '2026-2'), ['2027-1']);
 });
+
+test('cada carrera conserva sus prerrequisitos aunque comparta la materia', () => {
+  const previo = {
+    planes: { sistemas: { plan: '3534', materias: { 1: 'O' } }, civil: { plan: '3530', materias: { 1: 'B' } } },
+    materias: { 1: { nombre: 'Uno', creditos: 3, pide: ['Siete'], al: '2026-12-25', grupos: [['1', [], 0, '', []]] } },
+  };
+  const r = unir(previo, [{ ...parcial, plan: 'INGENIERÍA CIVIL 3530' }], { parcial: true, sem: '2027-1' });
+  const pide = (carrera) => paquete(r.materias, r.planes[carrera]).materias[0][4];
+  assert.deepEqual(pide('civil'), ['Siete', 'Ocho o Nueve']);
+  assert.deepEqual(pide('sistemas'), ['Siete']);
+});
