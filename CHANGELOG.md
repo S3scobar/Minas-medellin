@@ -8,7 +8,8 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Añadido
 
-- Contadores: personas conectadas ahora y horarios armados, en una pastilla al lado del logo. Un horario cuenta desde tres materias, una vez por dispositivo y carrera. Solo se envía un código al azar y la carrera, nunca las materias. La base está en `supabase/contadores.sql`.
+- Mensaje de bienvenida de Santiago Escobar, como en la web de Sistemas. Sale una vez por visita, y no encima del tablero de «Cuadra tu horario».
+- Contadores: personas conectadas ahora y horarios armados, en una pastilla al lado del logo. Un horario cuenta desde tres materias, una vez por dispositivo y carrera. Solo se envía un código al azar y la carrera, nunca las materias. Cada dispositivo pregunta máximo una vez cada 5 minutos, y la base vuelve a contar máximo una vez por minuto. La base está en `supabase/contadores.sql`.
 - «Cuadra tu horario»: 140 materias de libre elección, las mismas para todas las carreras. Se bajan en un solo archivo, y solo al abrir su pestaña, al buscar o si ya hay una puesta.
 - «Cuadra tu horario»: agradecimientos a quienes pasaron los horarios, debajo de las carreras. La lista está en `src/data/gracias.js`.
 - Rutas: las webs de las carreras muestran esta misma página con sus colores, y leen de aquí los horarios. Cada una guarda su propia copia, que se actualiza sola los lunes, así que sus visitas no le piden nada a Minas.

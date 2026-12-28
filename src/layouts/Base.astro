@@ -7,6 +7,7 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-700.css';
 import '@fontsource/barlow-condensed/latin-600.css';
 import '../styles/global.css';
+import Bienvenida from '../components/Bienvenida.astro';
 import Barra from '../components/Barra.astro';
 import Instalar from '../components/Instalar.astro';
 import Pie from '../components/Pie.astro';
@@ -62,6 +63,7 @@ const datos = {
     <slot />
     <Pie />
     <Instalar />
+    <Bienvenida />
     <script>
       import '../scripts/movimiento.js';
       import '../scripts/transito.js';
