@@ -97,6 +97,12 @@ test('lo elegido antes de la oferta nueva de una materia se descarta, y lo elegi
   assert.deepEqual(C.variantes(por, { variantes: [puestas], v: 0, nuevas: ['b'] }).lista, [puestas]);
 });
 
+test('solo se marca con el semestre viejo la materia que tiene grupos y no tiene la oferta nueva', () => {
+  const oferta = { periodo: '2026-2', adelanto: '2027-1' }, g = [{ id: '1' }];
+  assert.equal(C.atrasada({ g }, oferta), '2026-2');
+  for (const [m, o] of [[{ g, sem: '2027-1' }, oferta], [{ g: [] }, oferta], [{ g }, { periodo: '2027-1' }]]) assert.equal(C.atrasada(m, o), null);
+});
+
 test('se sabe de qué semestre es lo elegido, y si está mezclado', () => {
   assert.deepEqual(C.semestres([{ sem: '2027-1' }, {}], '2026-2'), ['2026-2', '2027-1']);
   assert.deepEqual(C.semestres([{ sem: '2027-1' }], '2026-2'), ['2027-1']);

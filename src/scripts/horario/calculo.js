@@ -101,6 +101,8 @@ export const variantes = (por, g = {}) => {
 
 /* El semestre que sigue: 2026-2, 2027-1, 2027-2 */
 export const siguiente = (periodo) => { const [a, s] = periodo.split('-').map(Number); return s === 1 ? `${a}-2` : `${a + 1}-1`; };
-export const avisoOferta = (periodo, adelanto) => (adelanto ? `Algunas materias ya tienen la de ${adelanto}.` : `La de ${siguiente(periodo)} se cargará cuando esté disponible.`);
+export const avisoOferta = (periodo) => `Los de ${siguiente(periodo)} se cargarán cuando estén disponibles.`;
+/* Mientras llega completa la oferta nueva, el semestre viejo de una materia que todavía no la tiene */
+export const atrasada = (m, { periodo, adelanto }) => (adelanto && !m.sem && m.g.length ? periodo : null);
 /* Semestres de las materias elegidas, sin repetir y en orden */
 export const semestres = (materias, periodo) => [...new Set(materias.map((m) => m.sem ?? periodo))].sort();

@@ -8,6 +8,7 @@
 // Dentro del mismo semestre se puede correr con una sola carrera: actualiza sus materias (y las de todas las que las comparten).
 // Con --parcial el archivo no trae el plan completo, sino lo que un estudiante puede inscribir: no se quita ninguna materia,
 // y si es de otro semestre, las que vienen quedan marcadas con el suyo («sem») mientras llega la oferta completa.
+// Conviene pasar juntos todos los archivos del semestre: así se sabe qué grupos ve cada carrera.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 export const CARRERA_DE_PLAN = { 3528: 'administrativa', 3529: 'ambiental', 3530: 'civil', 3531: 'control', 3532: 'minas', 3533: 'petroleos', 3534: 'sistemas', 3535: 'electrica', 3536: 'geologica', 3537: 'industrial', 3538: 'mecanica', 3539: 'quimica' };
 const DIAS = ['LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO'];
 // El SIA escribe muchos nombres en mayúsculas y sin algunas tildes
-const TILDES = { algebra: 'álgebra', biologia: 'biología', construccion: 'construcción', dinamica: 'dinámica', basico: 'básico', evaluacion: 'evaluación', fisica: 'física', hormigon: 'hormigón', introduccion: 'introducción', mecanica: 'mecánica', cuantica: 'cuántica', perforacion: 'perforación', petrologia: 'petrología', presion: 'presión', petroleo: 'petróleo', vias: 'vías', hidraulica: 'hidráulica', teleinformaticas: 'teleinformáticas', depositos: 'depósitos', topografia: 'topografía', gestion: 'gestión', geomatica: 'geomática', metalurgica: 'metalúrgica', topicos: 'tópicos' };
+const TILDES = { algebra: 'álgebra', analitica: 'analítica', admnistración: 'administración', biologia: 'biología', construccion: 'construcción', dinamica: 'dinámica', basico: 'básico', evaluacion: 'evaluación', fisica: 'física', hormigon: 'hormigón', introduccion: 'introducción', mecanica: 'mecánica', cuantica: 'cuántica', perforacion: 'perforación', petrologia: 'petrología', presion: 'presión', petroleo: 'petróleo', vias: 'vías', hidraulica: 'hidráulica', teleinformaticas: 'teleinformáticas', depositos: 'depósitos', topografia: 'topografía', gestion: 'gestión', geomatica: 'geomática', metalurgica: 'metalúrgica', topicos: 'tópicos' };
 const inicial = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export function nombre(crudo) {
@@ -75,7 +76,8 @@ export function unir(previo, extracciones, { parcial = false, sem } = {}) {
   const materias = { ...previo.materias }, planes = { ...previo.planes };
   const crudas = new Map(), vistos = {}; // vistos[código][carrera] = sus grupos, según su propio archivo
   // De la más vieja a la más nueva: si una materia viene en varias, quedan los cupos más recientes
-  for (const e of [...extracciones].sort((a, b) => Date.parse(a.extraido_en) - Date.parse(b.extraido_en))) {
+  extracciones = [...extracciones].sort((a, b) => Date.parse(a.extraido_en) - Date.parse(b.extraido_en));
+  for (const e of extracciones) {
     const plan = numeroDePlan(e), carrera = CARRERA_DE_PLAN[plan];
     if (!carrera) throw new Error(`Plan desconocido: ${e.plan}`);
     const suyas = parcial ? { ...planes[carrera]?.materias } : {};

@@ -17,7 +17,7 @@ export const Selector = ({ ultima }) => html`<div class="jv elegir">
     <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a>
     <h1>Cuadra tu horario</h1>
     <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
-    <p class="elegir__oferta"><b>Oferta ${periodo}.</b> ${avisoOferta(periodo, adelanto)}</p>
+    <p class="elegir__oferta"><b>Horarios ${adelanto ?? periodo}.</b> ${adelanto ? html`Los que siguen en <em class="viejo">${periodo}</em> salen en rojo.` : avisoOferta(periodo)}</p>
     <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
       <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
     <section class="gracias" aria-labelledby="gracias">
