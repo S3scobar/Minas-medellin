@@ -407,6 +407,8 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .oferta{font-size:12.5px; font-weight:600; color:var(--suave); white-space:nowrap}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
+.elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
+.directo #horario > .elegir{visibility:hidden}
 .carrera-b{display:flex; align-items:center; gap:6px; max-width:210px; min-height:24px; padding:0 9px; margin-left:-9px; border-radius:999px; font-weight:600; font-size:13.5px; text-decoration:none; white-space:nowrap; transition:transform 160ms var(--sal), background-color 160ms ease}
 .carrera-b span{overflow:hidden; text-overflow:ellipsis}
 .jv .carrera-b svg{width:14px; height:14px}

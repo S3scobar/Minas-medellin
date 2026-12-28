@@ -69,3 +69,11 @@ test('la descarga muestra fin de semana y horas tarde solo si hay clase', () => 
   assert.deepEqual(marco([{ h: [[0, 8, 10]] }]), { dias: [0, 1, 2, 3, 4], desde: 8, hasta: 18 });
   assert.deepEqual(marco([{ h: [[6, 22, 23]] }, { h: [[5, 6.5, 9]] }]), { dias: [0, 1, 2, 3, 4, 5, 6], desde: 6, hasta: 23 });
 });
+
+test('la pantalla de elegir carrera se puede escribir en el build, sin depender del navegador', async () => {
+  const { html } = await import('htm/preact'), { renderToString } = await import('preact-render-to-string');
+  const codigo = readFileSync(new URL('../src/scripts/horario/selector.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(codigo, /\b(window|document|localStorage|location)\b/); // en el build no hay navegador
+  assert.equal(renderToString(html`<h1>Cuadra tu horario</h1>`), '<h1>Cuadra tu horario</h1>');
+  assert.match(readFileSync(new URL('../src/pages/horario.astro', import.meta.url), 'utf8'), /set:html=\{renderToString\(/);
+});

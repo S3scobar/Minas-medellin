@@ -15,6 +15,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Cambiado
 
+- Buscadores: el título de Inicio dice de qué trata la web, y la pantalla de elegir carrera de `/horario` ya viene escrita en la página, con un texto corto de para qué sirve. Antes solo aparecía al cargar el código.
 - La web gasta mucho menos CDN: lo visitado sale de la copia guardada en el dispositivo hasta que haya un despliegue nuevo. Lo avisa `/version.json` (se genera en el build a partir del contenido), que se consulta máximo cada 10 minutos, al recargar o al entrar a una página sin copia. Las imágenes duran 7 días, o hasta que un despliegue cambie alguna.
 - `vercel.json`: cada tipo de archivo tiene su `Cache-Control`. Antes el navegador volvía a preguntar por cada imagen en cada visita.
 - Logos, capturas de la app, mapa e íconos más livianos, y `sw.js` minificado en el build.
