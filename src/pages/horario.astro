@@ -13,6 +13,7 @@ import '../styles/horario.css';
 import { html } from 'htm/preact';
 import { renderToString } from 'preact-render-to-string';
 import { Selector } from '../scripts/horario/selector.js';
+import { versiones } from '../data/horarios/archivos.js';
 
 const titulo = 'Cuadra tu horario · Facultad de Minas UNAL';
 const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Todo se guarda en tu dispositivo.';
@@ -42,7 +43,7 @@ const url = new URL('/horario', Astro.site).href;
     </script>
   </head>
   <body>
-    <div id="horario" set:html={renderToString(html`<${Selector} />`)} />
+    <div id="horario" data-versiones={JSON.stringify(versiones)} set:html={renderToString(html`<${Selector} />`)} />
     <noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript>
     <script>
       import '../scripts/horario/app.js';

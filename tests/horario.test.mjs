@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CARRERAS } from '../src/data/carreras.js';
 import { paquete } from '../src/data/horarios/paquete.js';
-import { nombre, prerrequisitos, unir } from '../tools/importar-horarios.mjs';
+import { comprimir, descomprimir } from '../src/data/horarios/formato.js';
+import { libres, nombre, prerrequisitos, unir } from '../tools/importar-horarios.mjs';
 import * as C from '../src/scripts/horario/calculo.js';
 import { marco } from '../src/scripts/horario/descargar.js';
 
@@ -130,4 +131,51 @@ test('un grupo que el SIA no le muestra a una carrera no se borra para las demá
   for (const r of [dos, juntas]) { assert.deepEqual(ids(r, 'sistemas'), ['1', '2']); assert.deepEqual(ids(r, 'electrica'), ['2']); }
   const cerrado = unir(dos, [con('X 3534', '12', '2')], opciones); // a nadie se le muestra ya: se va
   assert.deepEqual(cerrado.materias['1'].grupos.map((x) => x[0]), ['2']);
+});
+
+test('el formato en que viajan las materias no pierde ni cambia nada', () => {
+  const libre = lee('libre.json'), todas = Object.values(planes).map((p) => paquete(materias, p));
+  todas.push(paquete(libre, { materias: Object.fromEntries(Object.keys(libre).map((c) => [c, 'L'])) }));
+  for (const p of todas) assert.deepEqual(descomprimir(comprimir(p)), p);
+  const rara = (nombre, h) => ({ fecha: '2026-12-28', materias: [['1', nombre, 3, 'L', [], [['1', [], null, '', h]]]] });
+  assert.deepEqual(descomprimir(comprimir(rara('Una', [[5, 6.5, 22, '', 1]]))), rara('Una', [[5, 6.5, 22, '', 1]]));
+  assert.throws(() => comprimir(rara('Una\tdos', [])));
+  assert.throws(() => comprimir(rara('Una', [[0, 7.25, 9, '', 0]])));
+});
+
+test('las de libre elección dejan por fuera otras sedes y lo que no se dicta', () => {
+  const g = (grupo, sede_externa) => ({ grupo, sede_externa, etiqueta: '01', profesores: [], cupos_disponibles: 9, horario: [] });
+  const r = libres({ extraido_en: '2026-12-29T00:55:11Z', asignaturas: [['1', [g('GRUPO01', true), g('ORIN-01', true)]], ['2', [g('ORIN-01', true)]], ['3', []]].map(([codigo, grupos]) => ({ codigo, nombre: 'CÁTEDRA', creditos: 3, prerrequisitos: null, grupos })) }, '2027-1');
+  assert.deepEqual(r, { 1: { nombre: 'Cátedra', creditos: 3, pide: [], al: '2026-12-28', sem: '2027-1', grupos: [['01', [], 9, '', []]] } });
+});
+
+test('las de libre elección se bajan solo si hacen falta', () => {
+  const p = { materias: [['a']] };
+  assert.equal(C.faltaLibre(p, undefined), false);
+  assert.equal(C.faltaLibre(p, { variantes: [[['a', '1']], []], comp: 'todo' }), false);
+  assert.equal(C.faltaLibre(p, { variantes: [[], [['otra', '1']]] }), true);
+  assert.equal(C.faltaLibre(p, { comp: 'libre' }), true);
+});
+
+test('las materias se piden una vez y se vuelven a pedir solo si cambian', async () => {
+  const caja = new Map(), pedidas = [], cuerpo = comprimir({ fecha: '2026-12-28', materias: [['1', 'Una', 3, 'L', [], []]] });
+  let red = 'v1';
+  globalThis.localStorage = { getItem: (k) => caja.get(k) ?? null, setItem: (k, v) => caja.set(k, v) };
+  globalThis.fetch = async (u) => { pedidas.push(u); if (!red) throw new Error('sin internet'); return { ok: true, text: async () => `${red}\n${cuerpo}` }; };
+  const { materias: pide } = await import('../src/scripts/horario/almacen.js');
+  await pide('libre', 'v1'); await pide('libre', 'v1');
+  assert.equal(pedidas.length, 1);
+  red = 'v2'; await pide('libre', 'v2'); await pide('libre', 'v2');
+  assert.equal(pedidas.length, 2);
+  red = null;
+  assert.equal((await pide('libre', 'v3')).materias[0][1], 'Una'); // sin internet sirve la copia vieja
+  await assert.rejects(pide('civil', 'v1'));
+});
+
+test('una carrera conserva sus prerrequisitos si la materia no viene en su archivo', () => {
+  const de = (plan, hora, codigo, pide) => ({ extraido_en: `2026-12-28T${hora}:00:00Z`, plan, asignaturas: [{ codigo, nombre: 'UNA', creditos: 3, tipologia_letra: 'T', programada: true, prerrequisitos: pide, grupos: [] }] });
+  const previo = { planes: { sistemas: { plan: '3534', materias: { 1: 'T', 2: 'T' } }, electrica: { plan: '3535', materias: { 1: 'T' } } }, materias: Object.fromEntries(['1', '2'].map((c) => [c, { nombre: 'Una', creditos: 3, pide: ['Lo de antes'], al: '2026-12-25', grupos: [['1', [], 3, '', []]] }])) };
+  const r = unir(previo, [de('3534', '10', '2', null), de('3535', '11', '1', '9 Otra cosa (M)')], { parcial: true, sem: '2027-1' });
+  const pide = (c) => paquete(r.materias, r.planes[c]).materias.find((m) => m[0] === '1')[4];
+  assert.deepEqual(pide('sistemas'), ['Lo de antes']); assert.deepEqual(pide('electrica'), ['Otra cosa']);
 });

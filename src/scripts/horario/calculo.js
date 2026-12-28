@@ -80,6 +80,9 @@ export const cuenta = (m, max = 3) => {
 /* Lo que llega por la red, en objetos cómodos de usar */
 export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g, sem, al]) => ({ cod, n, cr, t, pide, sem, al, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
 
+/* ¿Hace falta bajar las de libre elección para mostrar lo guardado? Sí, si hay puesta alguna que no es del plan */
+export const faltaLibre = ({ materias }, g) => !!g && (g.comp === 'libre' || [...(g.variantes ?? []), g.puestas ?? []].flat().some((p) => Array.isArray(p) && !materias.some(([cod]) => cod === p[0])));
+
 export const pagina = (lista, n, tam) => {
   const total = Math.max(1, Math.ceil(lista.length / tam)), k = Math.min(Math.max(0, n), total - 1);
   return { k, total, parte: lista.slice(k * tam, k * tam + tam) };

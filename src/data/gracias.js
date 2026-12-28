@@ -13,4 +13,6 @@ export const GRACIAS = [
   { nombre: 'David Arango', carrera: 'sistemas' },
   { nombre: 'Adrián José Moreno Ravelo', carrera: 'sistemas' },
   { nombre: 'Kevin David Aristizábal', carrera: 'electrica' },
+  { nombre: 'Felipe Barrios', carrera: 'control' },
+  { nombre: 'Manuela Duque', carrera: 'industrial' },
 ];

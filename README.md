@@ -29,7 +29,7 @@ Antes de cambiar algo, lee [CONTRIBUTING.md](CONTRIBUTING.md): ramas, commits, q
 | Editar convenios o trámites | `src/data/convenios.json`, `src/data/tramites.json` |
 | Editar un tema de Información | `src/components/info/` |
 | Cambiar la galería | `src/data/fotos.js` y `public/img/` |
-| Actualizar cupos y grupos de «Cuadra tu horario» | `node tools/importar-horarios.mjs <carpeta con los archivos del SIA> <semestre, como 2027-1>` |
+| Actualizar cupos y grupos de «Cuadra tu horario» | `node tools/importar-horarios.mjs <carpeta con los archivos del SIA> <semestre, como 2027-1>` (con `--parcial` si son de la sesión de un estudiante). El archivo de libre elección va en la misma carpeta y sale en todas las carreras |
 | Lo mismo, con el archivo de un solo estudiante | Igual, con `--parcial` al final: actualiza las materias que vienen y deja las demás |
 | Colores y letras | variables al inicio de `src/styles/global.css` |
 

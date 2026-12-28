@@ -8,6 +8,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Añadido
 
+- «Cuadra tu horario»: 140 materias de libre elección, las mismas para todas las carreras. Se bajan en un solo archivo, y solo al abrir su pestaña, al buscar o si ya hay una puesta.
 - «Cuadra tu horario»: agradecimientos a quienes pasaron los horarios, debajo de las carreras. La lista está en `src/data/gracias.js`.
 - Rutas: las webs de las carreras muestran esta misma página con sus colores, y leen de aquí los horarios. Cada una guarda su propia copia, que se actualiza sola los lunes, así que sus visitas no le piden nada a Minas.
 - «Cuadra tu horario» (`/horario`, con acceso desde Herramientas): eliges tu carrera y armas la semana con los grupos y cupos del SIA, sin choques. Muestra la oferta 2026-2; la de 2027-1 se cargará cuando esté disponible. Lo que armas queda guardado en tu dispositivo y se puede descargar como imagen o PDF. Admite hasta tres variantes por carrera para comparar.
@@ -17,8 +18,9 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 ### Cambiado
 
 - «Cuadra tu horario»: los prerrequisitos son los de cada carrera, porque el SIA no pide lo mismo en todas. Tampoco muestra siempre los mismos grupos, y eso también se respeta.
-- «Cuadra tu horario»: 295 materias ya tienen los grupos y cupos de 2027-1 (extracción del 28 de diciembre), de diez carreras y de las demás que las comparten. Las otras siguen en 2026-2. Cada una dice de qué semestre es, y se avisa si se mezclan. Lo que alguien había elegido de esas 295 con la oferta anterior se quita, porque los grupos ya no son los mismos.
+- «Cuadra tu horario»: 313 materias ya tienen los grupos y cupos de 2027-1 (extracción del 28 de diciembre), de las doce carreras. Las otras siguen en 2026-2. Cada una dice de qué semestre es, y se avisa si se mezclan. Lo que alguien había elegido de esas 313 con la oferta anterior se quita, porque los grupos ya no son los mismos.
 - «Cuadra tu horario»: los horarios se anuncian como 2027-1, y las materias que siguen en 2026-2 lo dicen en rojo.
+- «Cuadra tu horario»: las materias quedan guardadas en el dispositivo y no se vuelven a pedir hasta que cambie su contenido, aunque haya un despliegue nuevo. Van en un formato que pesa la mitad que el JSON.
 - `tools/importar-horarios.mjs --parcial` recibe lo que un solo estudiante puede inscribir, sin borrar el resto del plan.
 - Buscadores: el título de Inicio dice de qué trata la web, y la pantalla de elegir carrera de `/horario` ya viene escrita en la página, con un texto corto de para qué sirve. Antes solo aparecía al cargar el código.
 - La web gasta mucho menos CDN: lo visitado sale de la copia guardada en el dispositivo hasta que haya un despliegue nuevo. Lo avisa `/version.json` (se genera en el build a partir del contenido), que se consulta máximo cada 10 minutos, al recargar o al entrar a una página sin copia. Las imágenes duran 7 días, o hasta que un despliegue cambie alguna.
