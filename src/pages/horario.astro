@@ -11,6 +11,7 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/horario.css';
 import '../styles/van.css';
+import Bienvenida from '../components/Bienvenida.astro';
 import { html } from 'htm/preact';
 import { renderToString } from 'preact-render-to-string';
 import { Selector } from '../scripts/horario/selector.js';
@@ -46,6 +47,7 @@ const url = new URL('/horario', Astro.site).href;
   <body>
     <div id="horario" data-versiones={JSON.stringify(versiones)} set:html={renderToString(html`<${Selector} />`)} />
     <noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript>
+    <Bienvenida />
     <script>
       import '../scripts/horario/app.js';
       import { contar } from '../scripts/contador.js';
