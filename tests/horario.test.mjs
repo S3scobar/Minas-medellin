@@ -1,3 +1,4 @@
+import { armados, textoArmados, textoConectados } from '../src/scripts/contador.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -178,4 +179,12 @@ test('una carrera conserva sus prerrequisitos si la materia no viene en su archi
   const r = unir(previo, [de('3534', '10', '2', null), de('3535', '11', '1', '9 Otra cosa (M)')], { parcial: true, sem: '2027-1' });
   const pide = (c) => paquete(r.materias, r.planes[c]).materias.find((m) => m[0] === '1')[4];
   assert.deepEqual(pide('sistemas'), ['Lo de antes']); assert.deepEqual(pide('electrica'), ['Otra cosa']);
+});
+
+test('un horario cuenta como armado desde tres materias, en cualquiera de sus variantes', () => {
+  const m = (n) => Array.from({ length: n }, (_, i) => ['300' + i, '1']);
+  assert.deepEqual(armados({ por: { sistemas: { variantes: [m(1), m(3)] }, civil: { variantes: [m(2)] }, control: {} } }), ['sistemas']);
+  assert.deepEqual(armados(null), []);
+  assert.equal(textoArmados(1), '1 horario armado');
+  assert.equal(textoConectados(12345), '12.345 personas conectadas ahora');
 });

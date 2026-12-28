@@ -1,5 +1,5 @@
 // El planeador: materias a la izquierda, grupos a la derecha y la semana abajo (en celular, arriba y abajo).
-// Todo lo elegido se queda en este navegador (localStorage); nada se envía.
+// Todo lo elegido se queda en este navegador (localStorage); las materias no se envían.
 import { Component, html } from 'htm/preact';
 import * as C from './calculo.js';
 import { corto as CORTO_DE, mini as MINI_DE, suave } from './nombres.js';
