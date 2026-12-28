@@ -286,7 +286,7 @@ export class Planeador extends Component {
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     if (s.aviso) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
+    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo.replace('-', '-\u2060')}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
     if (m && !s.puestas.some((p) => p[0] === m.cod)) {
       const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
       if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
