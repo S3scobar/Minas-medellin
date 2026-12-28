@@ -55,7 +55,7 @@ test('hay hasta tres variantes y lo guardado sin variantes queda como la A', () 
 
 test('lo guardado que ya no existe se descarta al volver', () => {
   const por = Object.fromEntries(C.abrir(paquete(materias, planes.sistemas)).map((m) => [m.cod, m]));
-  const buena = Object.values(por).find((m) => m.g.length);
+  const buena = Object.values(por).find((m) => m.g.length && !m.sem);
   const puesta = [buena.cod, buena.g[0].id];
   assert.deepEqual(C.vigentes(por, [puesta, ['0000000', 1], puesta, null]), [puesta]);
 });

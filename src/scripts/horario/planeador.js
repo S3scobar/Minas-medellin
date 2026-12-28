@@ -43,7 +43,7 @@ export class Planeador extends Component {
     const antes = (g.variantes?.[g.v] ?? g.puestas ?? []).map((p) => this.POR[p?.[0]]).filter((m) => C.renovada(m, g.nuevas));
     this.state = {
       ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'todo', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
-      puestas, variantes, v, mira: null, aviso: antes.length ? { txt: 'Saqué ' + une(antes.map((m) => CORTO_DE(m))) + ': ya hay grupos de ' + antes[0].sem + '.' } : null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
+      puestas, variantes, v, mira: null, aviso: antes.length ? { txt: 'Saqué ' + (antes.length > 2 ? antes.length + ' materias' : une(antes.map((m) => CORTO_DE(m)))) + ': ya hay grupos de ' + antes[0].sem + '.' } : null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
     };
     if (abierta) this.state.pag = this.paginaDe(abierta, this.state);
     this.quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
