@@ -2,7 +2,8 @@
 //
 //   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json> <semestre, como 2027-1> [--parcial]
 //
-// Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera.
+// Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera
+// y, en «pide», los prerrequisitos que esa carrera tiene distintos a los de materias.json.
 // Dentro del mismo semestre se puede correr con una sola carrera: actualiza sus materias (y las de todas las que las comparten).
 // Con --parcial el archivo no trae el plan completo, sino lo que un estudiante puede inscribir: no se quita ninguna materia,
 // y si es de otro semestre, las que vienen quedan marcadas con el suyo («sem») mientras llega la oferta completa.
@@ -13,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 export const CARRERA_DE_PLAN = { 3528: 'administrativa', 3529: 'ambiental', 3530: 'civil', 3531: 'control', 3532: 'minas', 3533: 'petroleos', 3534: 'sistemas', 3535: 'electrica', 3536: 'geologica', 3537: 'industrial', 3538: 'mecanica', 3539: 'quimica' };
 const DIAS = ['LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO'];
 // El SIA escribe muchos nombres en mayúsculas y sin algunas tildes
-const TILDES = { algebra: 'álgebra', biologia: 'biología', construccion: 'construcción', dinamica: 'dinámica', basico: 'básico', evaluacion: 'evaluación', fisica: 'física', hormigon: 'hormigón', introduccion: 'introducción', mecanica: 'mecánica', cuantica: 'cuántica', perforacion: 'perforación', petrologia: 'petrología', presion: 'presión', petroleo: 'petróleo', vias: 'vías', hidraulica: 'hidráulica', teleinformaticas: 'teleinformáticas', depositos: 'depósitos', topografia: 'topografía', gestion: 'gestión', metalurgica: 'metalúrgica', topicos: 'tópicos' };
+const TILDES = { algebra: 'álgebra', biologia: 'biología', construccion: 'construcción', dinamica: 'dinámica', basico: 'básico', evaluacion: 'evaluación', fisica: 'física', hormigon: 'hormigón', introduccion: 'introducción', mecanica: 'mecánica', cuantica: 'cuántica', perforacion: 'perforación', petrologia: 'petrología', presion: 'presión', petroleo: 'petróleo', vias: 'vías', hidraulica: 'hidráulica', teleinformaticas: 'teleinformáticas', depositos: 'depósitos', topografia: 'topografía', gestion: 'gestión', geomatica: 'geomática', metalurgica: 'metalúrgica', topicos: 'tópicos' };
 const inicial = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export function nombre(crudo) {
@@ -80,7 +81,7 @@ export function unir(previo, extracciones, { parcial = false, sem } = {}) {
       suyas[a.codigo] = a.tipologia_letra;
       crudas.set(a.codigo, { a, fecha: e.extraido_en.slice(0, 10) });
     }
-    planes[carrera] = { plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
+    planes[carrera] = { ...(parcial && planes[carrera]), plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
   }
   const nombres = {};
   for (const [cod, m] of Object.entries(materias)) nombres[cod] = m.nombre;
@@ -89,11 +90,21 @@ export function unir(previo, extracciones, { parcial = false, sem } = {}) {
   for (const { a } of crudas.values()) for (const [, cod, n] of (a.prerrequisitos ?? '').matchAll(/(\d[\w-]{5,}) (?!o )([^;|(]+)/g)) nombres[cod] ??= nombre(n);
   for (const [cod, { a, fecha }] of crudas) {
     // Hay extracciones que no dicen cuál clase es de laboratorio: se sabe por el salón que ya estaba marcado en esa materia
+    const deOtras = Object.entries(planes).some(([c, p]) => p.materias[cod] && !extracciones.some((e) => CARRERA_DE_PLAN[numeroDePlan(e)] === c));
+    const previa = parcial && deOtras && previo.materias?.[cod]?.grupos.length ? previo.materias[cod].pide : null;
     const laboratorios = new Set((previo.materias?.[cod]?.grupos ?? []).flatMap((g) => g[4]).filter((h) => h[4] && h[3]).map((h) => h[3]));
     materias[cod] = {
-      nombre: nombres[cod], creditos: a.creditos, pide: prerrequisitos(a.prerrequisitos, nombres), al: fecha, ...(sem && { sem }),
+      nombre: nombres[cod], creditos: a.creditos, pide: previa ?? prerrequisitos(a.prerrequisitos, nombres), al: fecha, ...(sem && { sem }),
       grupos: a.programada ? a.grupos.filter((g) => !g.sede_externa).map((g) => grupo(g, laboratorios)) : [],
     };
+  }
+  for (const e of extracciones) {
+    const plan = planes[CARRERA_DE_PLAN[numeroDePlan(e)]], pide = { ...plan.pide };
+    for (const a of e.asignaturas) {
+      const suyos = prerrequisitos(a.prerrequisitos, nombres);
+      if (JSON.stringify(suyos) === JSON.stringify(materias[a.codigo].pide)) delete pide[a.codigo]; else pide[a.codigo] = suyos;
+    }
+    if (Object.keys(pide).length) plan.pide = pide; else delete plan.pide;
   }
   const usadas = new Set(Object.values(planes).flatMap((p) => Object.keys(p.materias)));
   return { planes, materias: Object.fromEntries(Object.entries(materias).filter(([c]) => usadas.has(c)).sort()) };

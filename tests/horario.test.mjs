@@ -55,7 +55,7 @@ test('hay hasta tres variantes y lo guardado sin variantes queda como la A', () 
 
 test('lo guardado que ya no existe se descarta al volver', () => {
   const por = Object.fromEntries(C.abrir(paquete(materias, planes.sistemas)).map((m) => [m.cod, m]));
-  const buena = Object.values(por).find((m) => m.g.length);
+  const buena = Object.values(por).find((m) => m.g.length && !m.sem);
   const puesta = [buena.cod, buena.g[0].id];
   assert.deepEqual(C.vigentes(por, [puesta, ['0000000', 1], puesta, null]), [puesta]);
 });
@@ -100,4 +100,15 @@ test('lo elegido antes de la oferta nueva de una materia se descarta, y lo elegi
 test('se sabe de qué semestre es lo elegido, y si está mezclado', () => {
   assert.deepEqual(C.semestres([{ sem: '2027-1' }, {}], '2026-2'), ['2026-2', '2027-1']);
   assert.deepEqual(C.semestres([{ sem: '2027-1' }], '2026-2'), ['2027-1']);
+});
+
+test('cada carrera conserva sus prerrequisitos aunque comparta la materia', () => {
+  const previo = {
+    planes: { sistemas: { plan: '3534', materias: { 1: 'O' } }, civil: { plan: '3530', materias: { 1: 'B' } } },
+    materias: { 1: { nombre: 'Uno', creditos: 3, pide: ['Siete'], al: '2026-12-25', grupos: [['1', [], 0, '', []]] } },
+  };
+  const r = unir(previo, [{ ...parcial, plan: 'INGENIERÍA CIVIL 3530' }], { parcial: true, sem: '2027-1' });
+  const pide = (carrera) => paquete(r.materias, r.planes[carrera]).materias[0][4];
+  assert.deepEqual(pide('civil'), ['Siete', 'Ocho o Nueve']);
+  assert.deepEqual(pide('sistemas'), ['Siete']);
 });
