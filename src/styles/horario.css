@@ -3,7 +3,7 @@
   --tinta:#0a2c52; --suave:#4d5866; --suelo:#f1f6fb; --carta:#ffffff; --hueco:#e8eff8; --celda:#f2f7fd; --linea:rgba(10,44,82,.13);
   --acento:#2fa8ff; --sobre-acento:#04182f; --acento-suave:#dff0ff; --azul:#1667c2; --noche:#0a2340; --cian:#8fd2ff; --blanco:#ffffff;
   --k-b:#b08ad6; --k-o:#f29ac6; --k-c:#2fb3a6; --k-t:#9ccf5c; --k-l:#f7b61a; --k-p:#ff9570; --k-e:#93adfb;
-  --sobre:#08182b; --gris:#e9edf2; --gris-2:#cbd3dc; --gris-t:#55616f; --aviso:#a33d00;
+  --sobre:#08182b; --gris:#e9edf2; --gris-2:#cbd3dc; --gris-t:#55616f; --aviso:#a33d00; --rojo:#c81e1e;
   --acento-2:#5bbbff; --pista:#5a6878; --gris-3:#93a1b0; --agarre:#a9bdd3; --agarre-2:#7e97b3; --aro:#9cc3e8; --borde:#d5e1ee;
   --sal:cubic-bezier(.23,1,.32,1); --mov:cubic-bezier(.77,0,.175,1);
   --tit:'Alfa Slab One','Rockwell',serif; --tex:'Barlow','Helvetica Neue',Arial,sans-serif; --est:'Barlow Condensed','Arial Narrow',sans-serif;
@@ -404,6 +404,8 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 /* ---------- Lo que suma la versión de la web: carrera, páginas, selector y carga ---------- */
 .titulo{display:flex; flex-wrap:wrap; align-items:center; column-gap:8px; row-gap:2px; min-width:0; max-width:300px}
 .titulo h1{flex-basis:100%}
+.viejo{font-style:normal; font-weight:700; color:var(--rojo)}
+.globo--s .viejo{display:block; line-height:1.2}
 .oferta{font-size:12.5px; font-weight:600; color:var(--suave); white-space:nowrap}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
