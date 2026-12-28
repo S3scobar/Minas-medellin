@@ -1,9 +1,11 @@
 // Convierte las extracciones del SIA (un archivo por carrera) en el catálogo que usa «Cuadra tu horario».
 //
-//   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json> <semestre, como 2027-1>
+//   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json> <semestre, como 2027-1> [--parcial]
 //
 // Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera.
 // Dentro del mismo semestre se puede correr con una sola carrera: actualiza sus materias (y las de todas las que las comparten).
+// Con --parcial el archivo no trae el plan completo, sino lo que un estudiante puede inscribir: no se quita ninguna materia,
+// y si es de otro semestre, las que vienen quedan marcadas con el suyo («sem») mientras llega la oferta completa.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -32,21 +34,24 @@ export const persona = (crudo) => crudo.trim().replace(/\s+/g, ' ').split(' ').m
   return p === p.toUpperCase() || p === b ? inicial(b) : p;
 }).join(' ');
 
+// «3534» o «INGENIERÍA DE SISTEMAS E INFORMÁTICA 3534»
+const numeroDePlan = (e) => String(e.plan).match(/\d{4}$/)?.[0];
+
 const hora = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
 
-export function grupo(g) {
+export function grupo(g, laboratorios = new Set()) {
   const horario = g.horario.map((h) => {
-    const lab = /\sLAB$/i.test(h.aula ?? '');
+    const lab = /\sLAB$/i.test(h.aula ?? '') || laboratorios.has(h.aula);
     return [DIAS.indexOf(h.dia), hora(h.inicio), hora(h.fin), (h.aula ?? '').replace(/\sLAB$/i, ''), lab ? 1 : 0];
   }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const eti = g.solo_repitentes ? 'Solo repitentes' : g.etiqueta ? nombre(g.etiqueta) : '';
   return [g.grupo, g.profesores.map(persona), g.cupos_disponibles, eti, horario];
 }
 
-/** «A; B (M, todas) | C; D (M, 1 de)» → ['A', 'B', 'C o D']. La marca (M o Y) es del SIA y no se muestra. */
+/** «A; B (M, todas) | C; D (M, 1 de)» → ['A', 'B', 'C o D']. Entre bloques puede venir «|» o «;». La marca (M o Y) es del SIA y no se muestra. */
 export function prerrequisitos(texto, nombres) {
   if (!texto || texto === 'ninguno') return [];
-  return [...new Set(texto.split(' | ').flatMap((bloque) => {
+  return [...new Set(texto.split(/ \| |(?<=\([MY](?:, (?:todas|\d+ de))?\)); /).flatMap((bloque) => {
     const marca = /\s*\([MY](?:, (todas|\d+ de))?\)\s*$/;
     let modo = bloque.match(marca)?.[1] ?? 'todas';
     let resto = bloque.replace(marca, '');
@@ -62,20 +67,20 @@ export function prerrequisitos(texto, nombres) {
   }))];
 }
 
-/** Une las extracciones nuevas con lo que ya había. No toca lo que no viene en ellas. */
-export function unir(previo, extracciones) {
+/** Une las extracciones nuevas con lo que ya había. No toca lo que no viene en ellas. sem: semestre de una extracción parcial. */
+export function unir(previo, extracciones, { parcial = false, sem } = {}) {
   const materias = { ...previo.materias }, planes = { ...previo.planes };
   const crudas = new Map();
   // De la más vieja a la más nueva: si una materia viene en varias, quedan los cupos más recientes
   for (const e of [...extracciones].sort((a, b) => Date.parse(a.extraido_en) - Date.parse(b.extraido_en))) {
-    const carrera = CARRERA_DE_PLAN[e.plan];
+    const plan = numeroDePlan(e), carrera = CARRERA_DE_PLAN[plan];
     if (!carrera) throw new Error(`Plan desconocido: ${e.plan}`);
-    const suyas = {};
+    const suyas = parcial ? { ...planes[carrera]?.materias } : {};
     for (const a of e.asignaturas) {
       suyas[a.codigo] = a.tipologia_letra;
       crudas.set(a.codigo, { a, fecha: e.extraido_en.slice(0, 10) });
     }
-    planes[carrera] = { plan: e.plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
+    planes[carrera] = { plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
   }
   const nombres = {};
   for (const [cod, m] of Object.entries(materias)) nombres[cod] = m.nombre;
@@ -83,9 +88,11 @@ export function unir(previo, extracciones) {
   // Hay prerrequisitos que citan solo el código: su nombre sale de donde otra materia sí lo escribe
   for (const { a } of crudas.values()) for (const [, cod, n] of (a.prerrequisitos ?? '').matchAll(/(\d[\w-]{5,}) (?!o )([^;|(]+)/g)) nombres[cod] ??= nombre(n);
   for (const [cod, { a, fecha }] of crudas) {
+    // Hay extracciones que no dicen cuál clase es de laboratorio: se sabe por el salón que ya estaba marcado en esa materia
+    const laboratorios = new Set((previo.materias?.[cod]?.grupos ?? []).flatMap((g) => g[4]).filter((h) => h[4] && h[3]).map((h) => h[3]));
     materias[cod] = {
-      nombre: nombres[cod], creditos: a.creditos, pide: prerrequisitos(a.prerrequisitos, nombres), al: fecha,
-      grupos: a.programada ? a.grupos.filter((g) => !g.sede_externa).map(grupo) : [],
+      nombre: nombres[cod], creditos: a.creditos, pide: prerrequisitos(a.prerrequisitos, nombres), al: fecha, ...(sem && { sem }),
+      grupos: a.programada ? a.grupos.filter((g) => !g.sede_externa).map((g) => grupo(g, laboratorios)) : [],
     };
   }
   const usadas = new Set(Object.values(planes).flatMap((p) => Object.keys(p.materias)));
@@ -96,20 +103,21 @@ export function unir(previo, extracciones) {
 const porLinea = (objeto) => `{\n${Object.entries(objeto).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`;
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const [carpeta, periodo] = process.argv.slice(2);
-  if (!carpeta || !/^\d{4}-[12]$/.test(periodo ?? '')) { console.error('Uso: node tools/importar-horarios.mjs <carpeta> <semestre, como 2027-1>'); process.exit(1); }
+  const parcial = process.argv.includes('--parcial'), [carpeta, periodo] = process.argv.slice(2).filter((a) => a !== '--parcial');
+  if (!carpeta || !/^\d{4}-[12]$/.test(periodo ?? '')) { console.error('Uso: node tools/importar-horarios.mjs <carpeta> <semestre, como 2027-1> [--parcial]'); process.exit(1); }
   const destino = new URL('../src/data/horarios/', import.meta.url);
   const leer = (f) => (existsSync(new URL(f, destino)) ? JSON.parse(readFileSync(new URL(f, destino), 'utf8')) : {});
   const extracciones = readdirSync(carpeta).filter((f) => /asignaturas.*\.(txt|json)$/i.test(f)).map((f) => JSON.parse(readFileSync(join(carpeta, f), 'utf8')));
   if (!extracciones.length) { console.error('No hay archivos asignaturas_* en esa carpeta.'); process.exit(1); }
   const previo = { materias: leer('materias.json'), planes: leer('planes.json') };
   // Cambiar de semestre con pocas carreras dejaría grupos viejos bajo el nombre nuevo
-  const faltan = Object.keys(previo.planes ?? {}).filter((c) => !extracciones.some((e) => CARRERA_DE_PLAN[e.plan] === c));
-  if (periodo !== leer('oferta.json').periodo && faltan.length) { console.error(`Para cambiar de semestre van todas las carreras. Faltan: ${faltan.join(', ')}`); process.exit(1); }
-  const salida = unir(previo, extracciones);
+  const faltan = Object.keys(previo.planes ?? {}).filter((c) => !extracciones.some((e) => CARRERA_DE_PLAN[numeroDePlan(e)] === c));
+  const oferta = leer('oferta.json'), adelanto = parcial && periodo !== oferta.periodo;
+  if (!parcial && periodo !== oferta.periodo && faltan.length) { console.error(`Para cambiar de semestre van todas las carreras. Faltan: ${faltan.join(', ')}`); process.exit(1); }
+  const salida = unir(previo, extracciones, { parcial, sem: adelanto ? periodo : undefined });
   mkdirSync(destino, { recursive: true });
   writeFileSync(new URL('materias.json', destino), porLinea(salida.materias));
   writeFileSync(new URL('planes.json', destino), porLinea(salida.planes));
-  writeFileSync(new URL('oferta.json', destino), JSON.stringify({ periodo }) + '\n');
+  writeFileSync(new URL('oferta.json', destino), JSON.stringify(parcial ? { ...oferta, ...(adelanto && { adelanto: periodo }) } : { periodo }) + '\n');
   console.log(`${extracciones.length} carreras leídas · ${Object.keys(salida.materias).length} materias en el catálogo`);
 }

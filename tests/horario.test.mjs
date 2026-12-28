@@ -69,3 +69,35 @@ test('la descarga muestra fin de semana y horas tarde solo si hay clase', () => 
   assert.deepEqual(marco([{ h: [[0, 8, 10]] }]), { dias: [0, 1, 2, 3, 4], desde: 8, hasta: 18 });
   assert.deepEqual(marco([{ h: [[6, 22, 23]] }, { h: [[5, 6.5, 9]] }]), { dias: [0, 1, 2, 3, 4, 5, 6], desde: 6, hasta: 23 });
 });
+
+test('la pantalla de elegir carrera se puede escribir en el build, sin depender del navegador', async () => {
+  const { html } = await import('htm/preact'), { renderToString } = await import('preact-render-to-string');
+  const codigo = readFileSync(new URL('../src/scripts/horario/selector.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(codigo, /\b(window|document|localStorage|location)\b/); // en el build no hay navegador
+  assert.equal(renderToString(html`<h1>Cuadra tu horario</h1>`), '<h1>Cuadra tu horario</h1>');
+  assert.match(readFileSync(new URL('../src/pages/horario.astro', import.meta.url), 'utf8'), /set:html=\{renderToString\(/);
+});
+
+const parcial = { extraido_en: '2026-12-28T10:00:00', plan: 'INGENIERÍA DE SISTEMAS E INFORMÁTICA 3534', asignaturas: [{ codigo: '1', nombre: 'UNO', creditos: 3, tipologia_letra: 'O', programada: true, prerrequisitos: '7 SIETE (M); 8 OCHO; 9 Nueve (M, 1 de)', grupos: [{ grupo: '1', profesores: [], cupos_disponibles: 5, horario: [{ dia: 'LUNES', inicio: '08:00', fin: '10:00', aula: '21-417' }] }] }] };
+
+test('una extracción parcial marca su semestre y no quita ni toca las demás materias', () => {
+  const vieja = { nombre: 'Dos', creditos: 2, pide: [], al: '2026-12-25', grupos: [] };
+  const previo = { planes: { sistemas: { plan: '3534', materias: { 1: 'O', 2: 'T' } } }, materias: { 1: { ...vieja, nombre: 'Uno', grupos: [['1', [], 0, '', [[0, 6, 8, '21-417', 1]]]] }, 2: vieja } };
+  const r = unir(previo, [parcial], { parcial: true, sem: '2027-1' });
+  assert.deepEqual(r.planes, previo.planes);
+  assert.deepEqual(r.materias['2'], vieja);
+  assert.equal(r.materias['1'].sem, '2027-1');
+  assert.deepEqual(r.materias['1'].pide, ['Siete', 'Ocho o Nueve']);
+  assert.deepEqual(r.materias['1'].grupos[0][4], [[0, 8, 10, '21-417', 1]]); // el salón ya era de laboratorio
+});
+
+test('lo elegido antes de la oferta nueva de una materia se descarta, y lo elegido después se conserva', () => {
+  const por = { a: { cod: 'a', g: [{ id: '1' }] }, b: { cod: 'b', sem: '2027-1', g: [{ id: '1' }] } }, puestas = [['a', '1'], ['b', '1']];
+  assert.deepEqual(C.variantes(por, { variantes: [puestas], v: 0 }).lista, [[['a', '1']]]);
+  assert.deepEqual(C.variantes(por, { variantes: [puestas], v: 0, nuevas: ['b'] }).lista, [puestas]);
+});
+
+test('se sabe de qué semestre es lo elegido, y si está mezclado', () => {
+  assert.deepEqual(C.semestres([{ sem: '2027-1' }, {}], '2026-2'), ['2026-2', '2027-1']);
+  assert.deepEqual(C.semestres([{ sem: '2027-1' }], '2026-2'), ['2027-1']);
+});

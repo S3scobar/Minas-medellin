@@ -1,0 +1,24 @@
+// Pantalla para elegir la carrera. Se escribe en el build (horario.astro), para que buscadores y conexiones lentas la vean sin esperar el código.
+import { html } from 'htm/preact';
+import { CARRERAS } from '../../data/carreras.js';
+import { avisoOferta } from './calculo.js';
+import { periodo, adelanto } from '../../data/horarios/oferta.json';
+
+const PESTANAS = [['/', 'Inicio'], ['/carreras', 'Carreras'], ['/rutas', 'Rutas'], ['/herramientas', 'Herramientas'], ['/informacion', 'Información']];
+export const barra = html`<header class="sitio">
+  <a class="marca vidrio" href="/" aria-label="Minas Medellín: ir al inicio"><img src="/img/marca-barra.svg" alt="" width="107" height="50" /></a>
+  <nav class="tabs vidrio" aria-label="Secciones">${PESTANAS.map(([url, n]) => html`<a key=${url} href=${url} aria-current=${url === '/herramientas' ? 'page' : undefined}>${n}</a>`)}</nav>
+</header>`;
+
+export const Selector = ({ ultima }) => html`<div class="jv elegir">
+  ${barra}
+  <main class="elegir__caja">
+    <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a>
+    <h1>Cuadra tu horario</h1>
+    <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
+    <p class="elegir__oferta"><b>Oferta ${periodo}.</b> ${avisoOferta(periodo, adelanto)}</p>
+    <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
+      <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
+    <p class="elegir__nota">Es para las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Buscas tus materias, escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
+  </main>
+</div>`;

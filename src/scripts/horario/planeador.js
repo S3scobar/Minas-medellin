@@ -5,6 +5,7 @@ import * as C from './calculo.js';
 import { corto as CORTO_DE, mini as MINI_DE, suave } from './nombres.js';
 import { Paginas } from './paginas.js';
 import { descargar } from './descargar.js';
+import oferta from '../../data/horarios/oferta.json';
 
 const { DIAS, DM, HI, hora, rango, une, cuantas, mayus } = C;
 const SAL = 'cubic-bezier(.23,1,.32,1)', MOV = 'cubic-bezier(.77,0,.175,1)';
@@ -38,9 +39,11 @@ export class Planeador extends Component {
     const g = props.guardado ?? {};
     const { lista: variantes, v } = C.variantes(this.POR, g), puestas = variantes[v];
     const abierta = this.POR[g.abierta] ? g.abierta : null;
+    this.nuevas = this.M.filter((m) => m.sem).map((m) => m.cod);
+    const antes = (g.variantes?.[g.v] ?? g.puestas ?? []).map((p) => this.POR[p?.[0]]).filter((m) => C.renovada(m, g.nuevas));
     this.state = {
       ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'todo', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
-      puestas, variantes, v, mira: null, aviso: null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
+      puestas, variantes, v, mira: null, aviso: antes.length ? { txt: 'Saqué ' + une(antes.map((m) => CORTO_DE(m))) + ': ya hay grupos de ' + antes[0].sem + '.' } : null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
     };
     if (abierta) this.state.pag = this.paginaDe(abierta, this.state);
     this.quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +58,7 @@ export class Planeador extends Component {
   componentWillUnmount() { this.ro?.disconnect(); clearTimeout(this.reloj); clearTimeout(this.dz); }
   componentDidUpdate(_, antes) {
     const s = this.state;
-    if (['puestas', 'variantes', 'v', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ variantes: this.todas(), v: s.v, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
+    if (['puestas', 'variantes', 'v', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ nuevas: this.nuevas, variantes: this.todas(), v: s.v, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
     this.cortar();
     if (this.hoja) this.animarHoja();
     if (this.antes) { const a = this.antes, d = this.desde; this.antes = this.desde = null; this.animar(a, d); }
@@ -222,7 +225,7 @@ export class Planeador extends Component {
     const materias = s.puestas.map(([cod, id]) => { const m = this.POR[cod], g = m.g.find((x) => x.id === id); return { cod, nombre: m.n, cr: m.cr, color: est(m.t), grupo: id, h: g.h, profes: g.p.join(', ') }; });
     this.setState({ menu: null });
     try {
-      await descargar(formato, { variante: s.variantes.length > 1 ? LETRAS[s.v] : null, carrera: this.props.carrera.nombre, periodo: this.props.periodo, creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
+      await descargar(formato, { variante: s.variantes.length > 1 ? LETRAS[s.v] : null, carrera: this.props.carrera.nombre, periodo: C.semestres(s.puestas.map(([cod]) => this.POR[cod]), this.props.periodo).join(' y '), creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
     } catch { this.setState({ aviso: this.avisa({ txt: 'No pude crear el archivo. Inténtalo otra vez.' }) }); }
   }
   copia() {
@@ -282,7 +285,7 @@ export class Planeador extends Component {
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     if (s.aviso) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: `Oferta ${this.props.periodo} · ${C.siguiente(this.props.periodo)} cuando esté disponible.` };
+    if (!n) return { txt: this.nuevas.length ? `Hay ${this.nuevas.length} materias con oferta ${oferta.adelanto}. Las demás siguen en ${this.props.periodo}.` : `Oferta ${this.props.periodo} · ${C.siguiente(this.props.periodo)} cuando esté disponible.` };
     if (m && !s.puestas.some((p) => p[0] === m.cod)) {
       const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
       if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
@@ -292,6 +295,8 @@ export class Planeador extends Component {
       if (van.some((v) => v.m.hueco > b.m.hueco)) return { txt: 'El grupo ' + b.g.id + ' es el que menos huecos deja.' };
       return { txt: 'Te caben ' + van.length + ' grupos. Mira dónde caen.' };
     }
+    const sems = C.semestres(pares.map(([c]) => this.POR[c]), this.props.periodo);
+    if (sems.length > 1) return { txt: 'Ojo: mezclas materias de ' + une(sems) + '.' };
     const r = C.medir(pares);
     if (r.saltos.length) { const x = r.saltos[0]; return { txt: 'Ojo el ' + DIAS[x.d].toLowerCase() + ' a las ' + hora(x.h) + ': de ' + x.de + ' a ' + x.a + '.' }; }
     if (r.mayor) return { txt: 'Hueco de ' + cuantas(r.mayor.g) + ' el ' + DIAS[r.mayor.d].toLowerCase() + '.' };
@@ -325,7 +330,7 @@ export class Planeador extends Component {
       const con = Object.keys(veces).sort((a, b) => veces[b] - veces[a]);
       const nada = m.g.length && !van && !p;
       return { cod: m.cod, nombre: m.n, cr: m.cr, k: 'k-' + m.t, titulo, abre: s.abierta === m.cod, puesta: p ? 'Grupo ' + p : null, choca: !!(nada || !m.g.length),
-        meta: p || !m.g.length ? null : nada ? 'choca con ' + this.corto(con[0]) + (con.length > 1 ? ' +' + (con.length - 1) : '') : van < m.g.length ? 'caben ' + van + ' de ' + m.g.length : m.g.length === 1 ? '1 grupo' : m.g.length + ' grupos',
+        meta: p || !m.g.length ? null : nada ? 'choca con ' + this.corto(con[0]) + (con.length > 1 ? ' +' + (con.length - 1) : '') : (m.sem ? m.sem + ' · ' : '') + (van < m.g.length ? (m.sem ? '' : 'caben ') + van + ' de ' + m.g.length : m.g.length === 1 ? '1 grupo' : m.g.length + ' grupos'),
         elige: () => {
           const cierra = cel && s.abierta === m.cod, uno = cel && !cierra && !p && (r.find((x) => !x.t.length) || r[0]);
           if (cel) this.medirFilas(m.cod);
@@ -362,9 +367,9 @@ export class Planeador extends Component {
     const pg = C.pagina(van.concat(no), s.pagG, GRUPOS_POR_PAGINA);
     /* En el carrusel el orden se decide al abrir y no cambia bajo el dedo */
     if (cel && this.ordenDe !== s.abierta) { this.ordenDe = s.abierta; this.orden = van.concat(no).map((x) => x.g.id).sort((a, b) => (b === puesto[s.abierta]) - (a === puesto[s.abierta])); }
-    const detalle = ab && (ab.g.length ? (ab.pide.length ? 'Pide ' + une(ab.pide.slice(0, 2)) + (ab.pide.length > 2 ? ' y ' + (ab.pide.length - 2) + ' más' : '') : 'Sin prerrequisitos en el SIA') : 'No se dicta este semestre');
-    const dia = new Date(datos.fecha + 'T12:00:00');
-    const fecha = `Oferta ${this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}. ${C.avisoOferta(this.props.periodo)}`;
+    const detalle = ab && (ab.g.length ? (ab.sem ? 'Oferta ' + ab.sem + ' · ' : '') + (ab.pide.length ? 'Pide ' + une(ab.pide.slice(0, 2)) + (ab.pide.length > 2 ? ' y ' + (ab.pide.length - 2) + ' más' : '') : 'Sin prerrequisitos en el SIA') : 'No se dicta este semestre');
+    const dia = new Date((ab?.al ?? datos.fecha) + 'T12:00:00');
+    const fecha = `Oferta ${ab?.sem ?? this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}.${ab?.sem ? '' : ' ' + C.avisoOferta(this.props.periodo, oferta.adelanto)}`;
 
     /* Fichas, opciones y vista previa sobre el tablero */
     const miraG = s.mira && this.grupo(s.mira.cod, s.mira.g), miraT = miraG ? this.topa(s.mira.cod, miraG) : [];
@@ -407,7 +412,7 @@ export class Planeador extends Component {
         <div class="filtros">
           ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a>`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
-          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta" title=${C.avisoOferta(this.props.periodo)}>Oferta ${this.props.periodo}</span></div>
+          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta" title=${C.avisoOferta(this.props.periodo, oferta.adelanto)}>Oferta ${this.props.periodo}${this.nuevas.length ? html` · ${this.nuevas.length} en ${oferta.adelanto}` : ''}</span></div>
           <div class="seg-caja">
             <div class="seg" role="group" aria-label="Componente" ref=${this._refSeg}>
               <span class="seg__f" style=${'clip-path: ' + s.corte} aria-hidden="true"></span>
