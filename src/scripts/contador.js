@@ -8,8 +8,8 @@ const MINIMO = 3; // con menos materias todavía no es un horario armado
 /** Carreras con al menos una variante de tres materias o más. */
 export const armados = (guardado) => Object.entries(guardado?.por ?? {}).filter(([, g]) => (g?.variantes ?? []).some((v) => v?.length >= MINIMO)).map(([id]) => id).sort();
 const cifra = (n) => n.toLocaleString('es-CO');
-export const textoConectados = (n) => cifra(n) + (n === 1 ? ' persona conectada ahora' : ' personas conectadas ahora');
-export const textoArmados = (n) => cifra(n) + (n === 1 ? ' horario armado' : ' horarios armados');
+/** [número, palabra, lo que se quita si no cabe] de cada renglón. Sin horarios armados todavía, solo va el primero. */
+export const renglones = ({ conectados: c, armados: a }) => [[cifra(c), c === 1 ? 'conectado' : 'conectados'], ...(a ? [[cifra(a), a === 1 ? 'horario' : 'horarios', a === 1 ? 'armado' : 'armados']] : [])];
 
 const leer = (clave) => { try { return JSON.parse(localStorage.getItem(clave)); } catch { return null; } };
 let ultimo = null;
@@ -18,6 +18,7 @@ async function pulso() {
   const suyos = armados(leer('minas.horario')), antes = leer('minas.pulso') ?? {}, nuevos = suyos.some((c) => !antes.suyos?.includes(c));
   // Al cambiar de página o con varias pestañas abiertas sirve la respuesta anterior: no se vuelve a pedir
   if (!nuevos && Math.abs(Date.now() - antes.t) < CADA - 5000) return mostrar(antes);
+  if (Number.isFinite(antes.conectados) && !ultimo) mostrar(antes); // mientras llegan los nuevos
   const id = antes.id ?? crypto.randomUUID();
   // Si no se puede guardar el código (modo privado), solo se leen los números: con uno nuevo por página se inflarían
   try { localStorage.setItem('minas.pulso', JSON.stringify({ ...antes, id })); } catch { return pedir({}).then(mostrar); }
@@ -32,7 +33,15 @@ async function pedir(cuerpo) {
 }
 function mostrar(datos) {
   ultimo = datos;
-  for (const p of document.querySelectorAll('[data-conectados]')) { p.textContent = textoConectados(datos.conectados); p.hidden = false; }
+  for (const p of document.querySelectorAll('[data-van]')) {
+    p.replaceChildren(...renglones(datos).map(([n, t, resto]) => {
+      const fila = document.createElement('span'), num = document.createElement('b');
+      num.textContent = n; fila.append(num, ' ' + t);
+      if (resto) { const i = document.createElement('i'); i.textContent = ' ' + resto; fila.append(i); }
+      return fila;
+    }));
+    p.hidden = false;
+  }
   dispatchEvent(new CustomEvent('minas:pulso'));
 }
 export const cuentas = () => ultimo;

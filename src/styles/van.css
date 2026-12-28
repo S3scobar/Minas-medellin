@@ -1,0 +1,55 @@
+/* Pastilla con los conectados y los horarios armados, al lado del logo. La usan la barra de todas las páginas y «Cuadra tu horario». */
+.van {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  height: 66px;
+  margin: 0 auto 0 0;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  animation: van 200ms ease-out;
+}
+.barra .instalar { flex: none; }
+.van b { font-weight: 700; }
+.van i { font-style: normal; }
+@keyframes van { from { opacity: 0; } }
+@media (max-width: 1240px) {
+  .van { padding: 0 16px; }
+  .van i { display: none; }
+}
+/* Donde el menú deja poco espacio, letra angosta */
+@media (max-width: 1060px) {
+  .van { padding: 0 14px; font-family: var(--est); font-weight: 600; font-size: 15px; line-height: 1.2; }
+}
+@media (min-width: 861px) and (max-width: 1060px) {
+  .barra .tab { padding-inline: 7px; }
+  .barra .van { padding: 0 12px; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .barra__f { gap: 8px; }
+  .barra .barra__in { padding: 0 12px; }
+  .barra .tab { padding-inline: 5px; }
+}
+@media (max-width: 860px) {
+  .barra .van { height: 58px; }
+  .barra .instalar { order: 1; }
+}
+@media (max-width: 759px) {
+  .elegir__cab .van { height: 44px; margin: 0; }
+}
+/* En las demás páginas del celular no caben el logo, la pastilla y el botón completo: del botón queda el ícono, como en tabletas */
+@media (max-width: 480px) {
+  .barra:not(.barra--inicio) .instalar { padding: 0 16px; }
+  .barra:not(.barra--inicio) .instalar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 350px) {
+  .barra__f { gap: 8px; }
+  .barra .barra__in { padding: 0 10px; }
+  .barra .barra__marca .pal { height: 32px; }
+}
