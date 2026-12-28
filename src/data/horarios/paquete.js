@@ -2,9 +2,10 @@
 export function paquete(materias, plan) {
   const suyas = Object.entries(plan.materias).map(([cod, tipo]) => {
     const m = materias[cod];
-    return [cod, m.nombre, m.creditos, tipo, m.pide, m.grupos];
+    // Las que ya tienen la oferta de otro semestre llevan además cuál es y la fecha de sus cupos
+    return [cod, m.nombre, m.creditos, tipo, m.pide, m.grupos, ...(m.sem ? [m.sem, m.al] : [])];
   });
   // La fecha que se muestra es la más vieja: no promete cupos más frescos de lo que son
-  const fecha = Object.keys(plan.materias).map((c) => materias[c].al).sort()[0];
+  const fecha = Object.keys(plan.materias).filter((c) => !materias[c].sem).map((c) => materias[c].al).sort()[0];
   return { fecha, materias: suyas };
 }

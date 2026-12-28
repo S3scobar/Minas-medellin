@@ -122,7 +122,7 @@ export async function descargar(formato, horario) {
   }
   const enlace = document.createElement('a');
   enlace.href = URL.createObjectURL(archivo);
-  enlace.download = `mi-horario-${horario.periodo}${horario.variante ? `-${horario.variante}` : ''}.${formato}`;
+  enlace.download = `mi-horario-${horario.periodo.replaceAll(" ", "-")}${horario.variante ? `-${horario.variante}` : ''}.${formato}`;
   document.body.append(enlace);
   enlace.click();
   enlace.remove();
