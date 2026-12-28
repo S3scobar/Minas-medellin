@@ -2,8 +2,9 @@
 //
 //   node tools/importar-horarios.mjs <carpeta con los archivos asignaturas_<carrera>_<plan>.txt o .json> <semestre, como 2027-1> [--parcial]
 //
-// Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera
-// y, en «pide», los prerrequisitos que esa carrera tiene distintos a los de materias.json.
+// Cada materia queda UNA sola vez en materias.json, con sus grupos y cupos; planes.json dice cuáles son de cada carrera;
+// en «pide», los prerrequisitos que esa carrera tiene distintos a los de materias.json, y en «sin», los grupos que el SIA no
+// le muestra a esa carrera aunque a otra sí.
 // Dentro del mismo semestre se puede correr con una sola carrera: actualiza sus materias (y las de todas las que las comparten).
 // Con --parcial el archivo no trae el plan completo, sino lo que un estudiante puede inscribir: no se quita ninguna materia,
 // y si es de otro semestre, las que vienen quedan marcadas con el suyo («sem») mientras llega la oferta completa.
@@ -62,7 +63,8 @@ export function prerrequisitos(texto, nombres) {
       const [, cod, n] = x.match(/^(\d\S*)(?:\s+(.+))?$/) ?? [null, null, x];
       return nombres[cod] ?? (n ? nombre(n) : cod);
     });
-    const unicos = [...new Set(items)];
+    // Dos códigos pueden ser la misma materia escrita con otras mayúsculas
+    const unicos = [...new Map(items.map((x) => [x.toLowerCase(), x])).values()];
     if (modo === 'todas') return unicos;
     return [modo === '1 de' ? unicos.join(' o ') : `${modo}: ${unicos.join(', ')}`];
   }))];
@@ -71,7 +73,7 @@ export function prerrequisitos(texto, nombres) {
 /** Une las extracciones nuevas con lo que ya había. No toca lo que no viene en ellas. sem: semestre de una extracción parcial. */
 export function unir(previo, extracciones, { parcial = false, sem } = {}) {
   const materias = { ...previo.materias }, planes = { ...previo.planes };
-  const crudas = new Map();
+  const crudas = new Map(), vistos = {}; // vistos[código][carrera] = sus grupos, según su propio archivo
   // De la más vieja a la más nueva: si una materia viene en varias, quedan los cupos más recientes
   for (const e of [...extracciones].sort((a, b) => Date.parse(a.extraido_en) - Date.parse(b.extraido_en))) {
     const plan = numeroDePlan(e), carrera = CARRERA_DE_PLAN[plan];
@@ -79,6 +81,7 @@ export function unir(previo, extracciones, { parcial = false, sem } = {}) {
     const suyas = parcial ? { ...planes[carrera]?.materias } : {};
     for (const a of e.asignaturas) {
       suyas[a.codigo] = a.tipologia_letra;
+      (vistos[a.codigo] ??= {})[carrera] = a.programada ? a.grupos.filter((g) => !g.sede_externa) : [];
       crudas.set(a.codigo, { a, fecha: e.extraido_en.slice(0, 10) });
     }
     planes[carrera] = { ...(parcial && planes[carrera]), plan, materias: Object.fromEntries(Object.entries(suyas).sort()) };
@@ -93,18 +96,28 @@ export function unir(previo, extracciones, { parcial = false, sem } = {}) {
     const deOtras = Object.entries(planes).some(([c, p]) => p.materias[cod] && !extracciones.some((e) => CARRERA_DE_PLAN[numeroDePlan(e)] === c));
     const previa = parcial && deOtras && previo.materias?.[cod]?.grupos.length ? previo.materias[cod].pide : null;
     const laboratorios = new Set((previo.materias?.[cod]?.grupos ?? []).flatMap((g) => g[4]).filter((h) => h[4] && h[3]).map((h) => h[3]));
+    const grupos = Object.values(vistos[cod]).at(-1).map((g) => grupo(g, laboratorios)), esta = (id) => grupos.some((g) => g[0] === id);
+    for (const g of Object.values(vistos[cod]).flat()) if (!esta(g.grupo)) grupos.push(grupo(g, laboratorios));
+    // Lo que ya había de este mismo semestre se conserva si a otra carrera, que no viene ahora, se le sigue mostrando
+    const antes = previo.materias?.[cod];
+    if (parcial && antes?.sem === sem) for (const g of antes.grupos) {
+      if (!esta(g[0]) && Object.entries(planes).some(([c, p]) => p.materias[cod] && !vistos[cod][c] && !p.sin?.[cod]?.includes(g[0]))) grupos.push(g);
+    }
     materias[cod] = {
       nombre: nombres[cod], creditos: a.creditos, pide: previa ?? prerrequisitos(a.prerrequisitos, nombres), al: fecha, ...(sem && { sem }),
-      grupos: a.programada ? a.grupos.filter((g) => !g.sede_externa).map((g) => grupo(g, laboratorios)) : [],
+      grupos: grupos.length > Object.values(vistos[cod]).at(-1).length ? grupos.sort((x, y) => (x[0] < y[0] ? -1 : 1)) : grupos,
     };
   }
   for (const e of extracciones) {
-    const plan = planes[CARRERA_DE_PLAN[numeroDePlan(e)]], pide = { ...plan.pide };
+    const plan = planes[CARRERA_DE_PLAN[numeroDePlan(e)]], pide = { ...plan.pide }, sin = { ...plan.sin };
     for (const a of e.asignaturas) {
       const suyos = prerrequisitos(a.prerrequisitos, nombres);
       if (JSON.stringify(suyos) === JSON.stringify(materias[a.codigo].pide)) delete pide[a.codigo]; else pide[a.codigo] = suyos;
+      const ocultos = materias[a.codigo].grupos.map((g) => g[0]).filter((id) => !a.grupos.some((g) => g.grupo === id));
+      if (ocultos.length) sin[a.codigo] = ocultos; else delete sin[a.codigo];
     }
     if (Object.keys(pide).length) plan.pide = pide; else delete plan.pide;
+    if (Object.keys(sin).length) plan.sin = sin; else delete plan.sin;
   }
   const usadas = new Set(Object.values(planes).flatMap((p) => Object.keys(p.materias)));
   return { planes, materias: Object.fromEntries(Object.entries(materias).filter(([c]) => usadas.has(c)).sort()) };
