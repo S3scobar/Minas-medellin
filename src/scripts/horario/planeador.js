@@ -286,7 +286,7 @@ export class Planeador extends Component {
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     if (s.aviso) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas === 1 ? 'la que sigue' : `las ${this.viejas} que siguen`} en ${oferta.periodo}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
+    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
     if (m && !s.puestas.some((p) => p[0] === m.cod)) {
       const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
       if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
@@ -413,7 +413,7 @@ export class Planeador extends Component {
         <div class="filtros">
           ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a>`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
-          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta">Horarios ${oferta.adelanto ?? this.props.periodo}${this.viejas ? html` · <em class="viejo">${this.viejas} en ${oferta.periodo}</em>` : ''}</span></div>
+          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a></div>
           <div class="seg-caja">
             <div class="seg" role="group" aria-label="Componente" ref=${this._refSeg}>
               <span class="seg__f" style=${'clip-path: ' + s.corte} aria-hidden="true"></span>

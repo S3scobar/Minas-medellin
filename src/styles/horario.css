@@ -406,7 +406,6 @@ a{color:var(--azul)} a:hover{color:var(--tinta)}
 .titulo h1{flex-basis:100%}
 .viejo{font-style:normal; font-weight:700; color:var(--rojo)}
 .globo--s .viejo{display:block; line-height:1.2}
-.oferta{font-size:12.5px; font-weight:600; color:var(--suave); white-space:nowrap}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
 .elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
