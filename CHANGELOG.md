@@ -6,6 +6,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+### Corregido
+
+- El cambio de facultad lleva a la nueva dirección de Ciencias Humanas y Económicas.
+
 ### Cambiado
 
 - «Cuadra tu horario»: Dibujo asistido por computador y Ecología General con su oferta 2027-1.

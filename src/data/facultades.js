@@ -5,5 +5,5 @@ export const FACULTADES = [
   { id: 'ciencias', nombre: 'Ciencias', color: '#2ed573', url: 'https://ciencias-medellin.vercel.app/horario' },
   { id: 'agrarias', nombre: 'Ciencias Agrarias', color: '#7ac943', url: 'https://agrarias-medellin.vercel.app/horario' },
   { id: 'arquitectura', nombre: 'Arquitectura', color: '#2bb7a3', url: 'https://arquitectura-unal.github.io/arqui-unal/horario' },
-  { id: 'humanas', nombre: 'Ciencias Humanas y Económicas', color: '#f68562', url: 'https://ing-quimica.github.io/humanas-medellin/horario' },
+  { id: 'humanas', nombre: 'Ciencias Humanas y Económicas', color: '#f68562', url: 'https://humanas-medellin.vercel.app/horario' },
 ];
