@@ -1,5 +1,6 @@
 // El planeador: materias a la izquierda, grupos a la derecha y la semana abajo (en celular, arriba y abajo).
 // Todo lo elegido se queda en este navegador (localStorage); las materias no se envían.
+import { BotonInstalar } from './selector.js';
 import { Component, html } from 'htm/preact';
 import * as C from './calculo.js';
 import { corto as CORTO_DE, mini as MINI_DE, suave } from './nombres.js';
@@ -423,7 +424,7 @@ export class Planeador extends Component {
       ${!cel && this.props.barra}
       <section class="panel" aria-label="Materias y grupos">
         <div class="filtros">
-          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a>`}
+          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a><${BotonInstalar} />`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
           <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a></div>
           <div class="seg-caja">

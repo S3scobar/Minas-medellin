@@ -1,0 +1,17 @@
+{
+  "id": "/horario",
+  "name": "Cuadra tu horario",
+  "short_name": "Horario",
+  "description": "Arma tu horario de la Facultad de Minas, UNAL Medellín, con los grupos y cupos del SIA y sin choques.",
+  "lang": "es-CO",
+  "start_url": "/horario",
+  "scope": "/horario",
+  "display": "standalone",
+  "background_color": "#F1F6FB",
+  "theme_color": "#F1F6FB",
+  "icons": [
+    { "src": "/img/app/horario-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/horario-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/horario-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

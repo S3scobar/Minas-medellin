@@ -16,16 +16,19 @@ class Van extends Component {
     return c && html`<p class="van vidrio">${renglones(c).map(([n, t, resto]) => html`<span key=${t}><b>${n}</b> ${t}${resto && html`<i> ${resto}</i>`}</span>`)}</p>`;
   }
 }
+// El mismo botón de las demás páginas; lo atiende src/scripts/instalar.js
+export const BotonInstalar = () => html`<button type="button" class="boton instalar" data-instalar aria-label="Instalar esta herramienta como app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" /></svg><span>Instalar</span></button>`;
 export const barra = html`<header class="sitio">
   <a class="marca vidrio" href="/" aria-label="Minas Medellín: ir al inicio"><img src="/img/marca-barra.svg" alt="" width="107" height="50" /></a>
   <${Van} />
   <nav class="tabs vidrio" aria-label="Secciones">${PESTANAS.map(([url, n]) => html`<a key=${url} href=${url} aria-current=${url === '/herramientas' ? 'page' : undefined}>${n}</a>`)}</nav>
+  <${BotonInstalar} />
 </header>`;
 
 export const Selector = ({ ultima }) => html`<div class="jv elegir">
   ${barra}
   <main class="elegir__caja">
-    <div class="elegir__cab"><a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a><${Van} /></div>
+    <div class="elegir__cab"><a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a><${Van} /><${BotonInstalar} /></div>
     <h1>Cuadra tu horario</h1>
     <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
     <p class="elegir__oferta"><b>Horarios ${adelanto ?? periodo}.</b> ${adelanto ? html`Los que siguen en <em class="viejo">${periodo}</em> salen en rojo.` : avisoOferta(periodo)}</p>

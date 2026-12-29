@@ -5,7 +5,7 @@ import { alTocar, elegir } from './selector.js';
 const ventana = document.getElementById('instalar'), seg = ventana.querySelector('[data-seg]'), casa = document.documentElement;
 const mio = equipoDe({ ua: navigator.userAgent, plataforma: navigator.platform, toques: navigator.maxTouchPoints });
 const pestana = { android: 'android', pc: 'pc' }[mio] ?? (mio === 'en-app' && /Android/.test(navigator.userAgent) ? 'android' : 'iphone');
-const CLAVE = 'minas.instalada';
+const CLAVE = ventana.dataset.clave;
 let oferta; // la que manda el navegador cuando puede instalar por su cuenta
 
 function marcar(si) {
@@ -33,7 +33,7 @@ document.addEventListener('click', async (e) => {
 ventana.addEventListener('click', (e) => { if (e.target === ventana || e.target.closest('[data-cerrar]')) ventana.close(); });
 document.getElementById('instalar-copiar').addEventListener('click', async (e) => {
   const texto = e.currentTarget.querySelector('span');
-  try { await navigator.clipboard.writeText(location.origin); texto.textContent = 'Enlace copiado'; } catch { texto.textContent = location.host; }
+  try { await navigator.clipboard.writeText(location.origin + ventana.dataset.ruta); texto.textContent = 'Enlace copiado'; } catch { texto.textContent = location.host; }
 });
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { updateViaCache: 'all' }).catch(() => {}));
