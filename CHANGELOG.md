@@ -6,6 +6,8 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+- «Cuadra tu horario»: «¿Eres de otra facultad?» resalta más.
+
 ### Añadido
 
 - «Cuadra tu horario»: «¿Eres de otra facultad?» lleva al armador de las otras cuatro facultades.
