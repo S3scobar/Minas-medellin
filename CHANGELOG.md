@@ -8,6 +8,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Añadido
 
+- «Cuadra tu horario» se puede instalar como app propia, con su ícono y un botón arriba a la derecha. Es aparte de la app de Minas.
 - Mensaje de bienvenida de Santiago Escobar, como en la web de Sistemas. Sale una vez por visita, y no encima del tablero de «Cuadra tu horario».
 - Contadores: personas conectadas ahora y horarios armados, en una pastilla al lado del logo. Un horario cuenta desde tres materias, una vez por dispositivo y carrera. Solo se envía un código al azar y la carrera, nunca las materias. Cada dispositivo pregunta máximo una vez cada 5 minutos, y la base vuelve a contar máximo una vez por minuto. La base está en `supabase/contadores.sql`.
 - «Cuadra tu horario»: 140 materias de libre elección, las mismas para todas las carreras. Se bajan en un solo archivo, y solo al abrir su pestaña, al buscar o si ya hay una puesta.

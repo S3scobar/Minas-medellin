@@ -148,5 +148,7 @@ test('cada archivo tiene su Cache-Control, y solo uno', () => {
 });
 
 test('todos los registros del service worker aprovechan la caché', () => {
-  for (const f of ['src/scripts/instalar.js', 'src/pages/horario.astro', 'src/pages/compartido/rutas.astro']) assert.match(leer(f), /register\('\/sw\.js', \{ updateViaCache: 'all' \}\)/, f);
+  for (const f of ['src/scripts/instalar.js', 'src/pages/compartido/rutas.astro']) assert.match(leer(f), /register\('\/sw\.js', \{ updateViaCache: 'all' \}\)/, f);
+  // Las demás páginas lo registran con el botón de instalar
+  for (const f of ['src/layouts/Base.astro', 'src/pages/horario.astro']) assert.match(leer(f), /import '\.\.\/scripts\/instalar\.js'/, f);
 });

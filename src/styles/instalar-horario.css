@@ -1,0 +1,33 @@
+/* Botón y ventana de instalar en «Cuadra tu horario», que no usa global.css. Lo demás está en instalar.css. */
+.instalar, .inst { --ama:#ffb612; --car:#434a54; --piz:#5b636e; --cal:#f3f4f6; --gri:#e4e6e9; --linea:#d3d7dc; }
+.instalar{display:inline-flex; flex:none; align-items:center; justify-content:center; align-self:center; gap:10px; border-radius:999px; background:var(--ama); color:var(--car); font-family:var(--uni); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; transition:transform 160ms var(--sal)}
+.jv .instalar{margin:0; padding:0 24px; background:var(--ama); color:var(--car); font-size:14px; font-family:var(--uni)}
+.instalar:active{transform:scale(.97)}
+.instalar svg{width:20px; height:20px}
+/* Con poco espacio queda solo el ícono */
+@media (max-width:1180px){
+  .sitio .tabs{min-width:0; overflow-x:auto; scrollbar-width:none}
+  .jv .instalar{width:56px; min-height:56px; padding:0}
+  .instalar span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+}
+@media (max-width:759px){
+  .jv .instalar{width:44px; min-height:44px; box-shadow:inset 0 0 0 3px var(--ama), inset 0 0 0 4.5px #fff, 0 10px 20px -12px rgba(67,74,84,.6)}
+  .instalar svg{width:18px; height:18px}
+  .elegir__cab .van{margin-left:auto}
+}
+.es-cel .filtros{grid-template-columns:auto minmax(0,1fr) auto}
+.es-cel .filtros .instalar{grid-column:3; grid-row:1}
+
+.inst{box-sizing:border-box; font-family:var(--tex); font-size:17px; line-height:1.4}
+.inst *{box-sizing:border-box}
+.inst :where(h2,p,ol){margin:0; padding:0}
+.inst :where(ol){list-style:none}
+.inst :where(svg){display:block; flex:none}
+.inst :where(button){border:0; padding:0; background:none; color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.inst .h{font-family:var(--tit); font-weight:400; line-height:1.12}
+.inst .seg{display:grid; grid-template-columns:repeat(var(--n),1fr); padding:5px; background:rgba(67,74,84,.12)}
+.inst .seg button{min-height:46px; border-radius:999px; font-weight:600; text-align:center; white-space:nowrap}
+.inst .seg .ind{position:absolute; z-index:-1; inset:5px auto 5px 5px; width:calc((100% - 10px) / var(--n)); border-radius:999px; background:var(--ama); transform:translateX(calc(100% * var(--i,0))); transition:transform 260ms var(--mov)}
+.inst .boton{display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:56px; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 6px var(--ama); font-family:var(--uni); font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+.inst :focus-visible{outline:3px solid var(--azul); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .instalar, .inst .seg .ind{transition:none} }

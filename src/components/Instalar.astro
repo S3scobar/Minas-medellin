@@ -4,12 +4,15 @@
 import '../styles/instalar.css';
 import Icono from './Icono.astro';
 import Selector from './Selector.astro';
+// «Cuadra tu horario» se instala como app aparte: cambia el nombre, el ícono y dónde se recuerda que ya está instalada
+interface Props { app?: string; titulo?: string; icono?: string; clave?: string; ruta?: string }
+const { app = 'Minas', titulo = 'Instala Minas', icono = '/img/app/icono-192.png', clave = 'minas.instalada', ruta = '' } = Astro.props;
 const EQUIPOS = [{ valor: 'iphone', texto: 'iPhone' }, { valor: 'android', texto: 'Android' }, { valor: 'pc', texto: 'Computador' }];
 ---
-<dialog class="inst" id="instalar" aria-labelledby="instalar-t">
+<dialog class="inst" id="instalar" aria-labelledby="instalar-t" data-clave={clave} data-ruta={ruta}>
   <div class="inst__c">
     <button type="button" class="inst__x" data-cerrar aria-label="Cerrar"><Icono nombre="x" px={22} /></button>
-    <div class="inst__cab"><img src="/img/app/icono-192.png" alt="" width="64" height="64" loading="lazy" /><div><h2 class="h" id="instalar-t">Instala Minas</h2><p>Se abre como una app y lo último que viste funciona sin internet.</p></div></div>
+    <div class="inst__cab"><img src={icono} alt="" width="64" height="64" loading="lazy" /><div><h2 class="h" id="instalar-t">{titulo}</h2><p>Se abre como una app y lo último que viste funciona sin internet.</p></div></div>
     <Selector nombre="equipo" etiqueta="Tu equipo" opciones={EQUIPOS} />
 
     <div data-pasos="iphone ipad ios-otro" hidden>
@@ -31,7 +34,7 @@ const EQUIPOS = [{ valor: 'iphone', texto: 'iPhone' }, { valor: 'android', texto
           <div class="dib" aria-hidden="true"><span class="dib__fila dib__fila--gris">Agregar a marcadores</span><span class="dib__fila toca">Agregar a Inicio<Icono nombre="square-plus" px={20} /></span></div>
         </li>
         <li>
-          <div><b>Deja encendido «Abrir como app web» y toca Agregar</b><p>Listo: Minas queda en tu pantalla de inicio.</p></div>
+          <div><b>Deja encendido «Abrir como app web» y toca Agregar</b><p>Listo: {app} queda en tu pantalla de inicio.</p></div>
           <div class="dib" aria-hidden="true"><span class="dib__fila">Abrir como app web<i class="dib__si"></i></span><span class="dib__ok toca">Agregar</span></div>
         </li>
       </ol>
@@ -50,7 +53,7 @@ const EQUIPOS = [{ valor: 'iphone', texto: 'iPhone' }, { valor: 'android', texto
     <ol class="inst__p" data-pasos="android" hidden>
       <li><div><b>Abre el menú del navegador</b><p>Son los tres puntos <Icono nombre="ellipsis-vertical" px={17} />, arriba a la derecha en Chrome.</p></div></li>
       <li><div><b>Toca Agregar a la pantalla principal</b><p>En otros navegadores dice «Instalar app».</p></div></li>
-      <li><div><b>Confirma con Instalar</b><p>Minas aparece con tus demás apps.</p></div></li>
+      <li><div><b>Confirma con Instalar</b><p>{app} aparece con tus demás apps.</p></div></li>
     </ol>
 
     <ol class="inst__p" data-pasos="pc" hidden>

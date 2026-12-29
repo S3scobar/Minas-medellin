@@ -23,6 +23,14 @@ test('la app tiene sus íconos y sus accesos llevan a páginas que existen', () 
   for (const s of app.shortcuts) assert.ok(existsSync(new URL(`src/pages${s.url}.astro`, raiz)), s.url);
 });
 
+test('«Cuadra tu horario» se instala como app aparte, sin quitarle nada a la de Minas', () => {
+  const [minas, horario] = ['manifest', 'horario'].map((n) => JSON.parse(readFileSync(new URL(`public/${n}.webmanifest`, raiz), 'utf8')));
+  assert.notEqual(horario.id, minas.id);
+  assert.equal(horario.start_url, '/horario');
+  assert.ok(horario.start_url.startsWith(horario.scope));
+  for (const i of horario.icons) assert.ok(existe(i.src), i.src);
+});
+
 test('los estilos generales van en una capa, para que no pisen los de cada página', () => {
   const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8').replace(/\/\*.*?\*\//gs, '').trim();
   assert.match(css, /^@layer base \{\n(?: .*\n|\n)*\}$/);
