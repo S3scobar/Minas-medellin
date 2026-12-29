@@ -6,6 +6,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+### Cambiado
+
+- «Cuadra tu horario»: Dibujo asistido por computador y Ecología General con su oferta 2027-1.
+
 - «Cuadra tu horario»: «¿Eres de otra facultad?» resalta más.
 
 ### Añadido
