@@ -484,8 +484,9 @@ noscript{display:block; padding:40px 20px; text-align:center}
 @media (prefers-reduced-motion:no-preference){ @view-transition{navigation:auto} }
 
 /* ¿De otra facultad?: lleva al armador de esa web */
-.otra{margin-top:18px; padding:14px; border:1.5px dashed var(--borde); border-radius:18px}
-.otra p{margin:0 0 10px; font-weight:600}
+.otra{margin-top:22px; padding:20px 16px; border:2px solid var(--acento); border-radius:22px; background:var(--acento-suave)}
+.otra p{margin:0 0 12px; font-family:var(--tit); font-size:clamp(20px,4vw,24px); line-height:1.2; color:var(--tinta)}
+.otra .boton{display:inline-flex; align-items:center; border-style:solid; border-width:0; border-radius:999px; width:min(100%,340px); min-height:54px; justify-content:center; background:var(--acento); border-color:var(--acento); color:var(--sobre-acento); font-size:18px; font-weight:700; box-shadow:0 10px 22px -10px var(--tinta)}
 .facs{width:min(360px,calc(100% - 28px)); margin:auto; padding:16px; border:1px solid var(--linea); border-radius:22px; background:var(--carta); color:var(--tinta); text-align:left}
 .facs::backdrop{background:rgba(0,0,0,.45)}
 .facs__cab{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
