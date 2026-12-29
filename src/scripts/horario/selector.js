@@ -1,6 +1,7 @@
 // Pantalla para elegir la carrera. Se escribe en el build (horario.astro), para que buscadores y conexiones lentas la vean sin esperar el código.
 import { Component, html } from 'htm/preact';
 import { CARRERAS } from '../../data/carreras.js';
+import { AQUI, FACULTADES } from '../../data/facultades.js';
 import { GRACIAS } from '../../data/gracias.js';
 import { avisoOferta } from './calculo.js';
 import { cuentas, renglones } from '../contador.js';
@@ -34,6 +35,16 @@ export const Selector = ({ ultima }) => html`<div class="jv elegir">
     <p class="elegir__oferta"><b>Horarios ${adelanto ?? periodo}.</b> ${adelanto ? html`Los que siguen en <em class="viejo">${periodo}</em> salen en rojo.` : avisoOferta(periodo)}</p>
     <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
       <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
+    <div class="otra">
+      <p>¿Eres de otra facultad?</p>
+      <button type="button" class="boton" popovertarget="facultades">Escoge tu facultad</button>
+    </div>
+    <div class="facs" id="facultades" popover aria-labelledby="facultades-t">
+      <div class="facs__cab"><h2 id="facultades-t">Escoge tu facultad</h2><button type="button" popovertarget="facultades" popovertargetaction="hide" aria-label="Cerrar">×</button></div>
+      <ul>${FACULTADES.map((f) => html`<li key=${f.id}>${f.id === AQUI
+        ? html`<span aria-current="true"><i style=${'background:' + f.color}></i>${f.nombre}<small>Estás aquí</small></span>`
+        : html`<a href=${f.url}><i style=${'background:' + f.color}></i>${f.nombre}</a>`}</li>`)}</ul>
+    </div>
     <section class="gracias" aria-labelledby="gracias">
       <h2 id="gracias">Gracias a quienes pasaron los horarios</h2>
       <ul>${GRACIAS.map((p) => html`<li key=${p.nombre}><img src=${'/img/logo-' + p.carrera + '.webp'} alt=${CARRERAS.find((c) => c.id === p.carrera).nombre} width="32" height="32" loading="lazy" decoding="async" />${p.nombre}</li>`)}</ul>

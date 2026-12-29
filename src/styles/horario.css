@@ -482,3 +482,18 @@ noscript{display:block; padding:40px 20px; text-align:center}
 
 /* Igual que el resto del sitio: el paso entre páginas se funde */
 @media (prefers-reduced-motion:no-preference){ @view-transition{navigation:auto} }
+
+/* ¿De otra facultad?: lleva al armador de esa web */
+.otra{margin-top:18px; padding:14px; border:1.5px dashed var(--borde); border-radius:18px}
+.otra p{margin:0 0 10px; font-weight:600}
+.facs{width:min(360px,calc(100% - 28px)); margin:auto; padding:16px; border:1px solid var(--linea); border-radius:22px; background:var(--carta); color:var(--tinta); text-align:left}
+.facs::backdrop{background:rgba(0,0,0,.45)}
+.facs__cab{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+.facs h2{margin:0; font-size:19px}
+.facs__cab button{display:grid; place-items:center; padding:0; flex:none; width:44px; height:44px; border:0; border-radius:50%; background:var(--hueco); color:inherit; font-size:24px; line-height:1; cursor:pointer}
+.facs ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.facs li > *{display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 14px; border:1px solid var(--linea); border-radius:16px; color:inherit; font-weight:600; text-decoration:none}
+.facs a:hover{background:var(--hueco)}
+.facs span[aria-current]{background:var(--acento-suave)}
+.facs i{flex:none; width:22px; height:22px; border-radius:50%}
+.facs small{margin-left:auto; font-weight:400; white-space:nowrap}
