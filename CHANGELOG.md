@@ -21,6 +21,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 ### Cambiado
 
 - «Cuadra tu horario»: los prerrequisitos son los de cada carrera, porque el SIA no pide lo mismo en todas. Tampoco muestra siempre los mismos grupos, y eso también se respeta.
+- «Cuadra tu horario»: las materias compartidas con Ingeniería Biológica, con su oferta 2027-1 del 29 de diciembre.
 - «Cuadra tu horario»: 313 materias ya tienen los grupos y cupos de 2027-1 (extracción del 28 de diciembre), de las doce carreras. Las otras siguen en 2026-2. Cada una dice de qué semestre es, y se avisa si se mezclan. Lo que alguien había elegido de esas 313 con la oferta anterior se quita, porque los grupos ya no son los mismos.
 - «Cuadra tu horario»: los horarios se anuncian como 2027-1, y las materias que siguen en 2026-2 lo dicen en rojo.
 - «Cuadra tu horario»: las materias quedan guardadas en el dispositivo y no se vuelven a pedir hasta que cambie su contenido, aunque haya un despliegue nuevo. Van en un formato que pesa la mitad que el JSON.
