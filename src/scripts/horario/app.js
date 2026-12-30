@@ -6,6 +6,7 @@ import { Planeador } from './planeador.js';
 import { barra, Selector } from './selector.js';
 import { guardadas, materias } from './almacen.js';
 import { faltaLibre } from './calculo.js';
+import { logo } from '../../data/tiras.js';
 import { periodo } from '../../data/horarios/oferta.json';
 
 const CLAVE = 'minas.horario';
@@ -53,7 +54,7 @@ class App extends Component {
     const carrera = CARRERAS.find((c) => c.id === ruta);
     if (!carrera) return html`<${Selector} ultima=${this.guardado.carrera} />`;
     if (!datos[ruta]) return html`<div class="jv cargando">${barra}<div class="aviso-carga" role="status">
-      <img src=${'/img/logo-' + ruta + '.webp'} alt="" width="72" height="72" />
+      <img ...${logo(ruta)} alt="" width="72" height="72" />
       ${fallo === ruta ? html`<p>No pude traer las materias. Revisa tu conexión.</p><button class="accion accion--p" type="button" onClick=${() => { this.setState({ fallo: null }); this.traer(); }}>Reintentar</button><a href="#elegir">Cambiar de carrera</a>` : html`<p>Trayendo las materias de ${carrera.nombre}…</p>`}
     </div></div>`;
     return html`<${Planeador} key=${ruta} carrera=${carrera} periodo=${periodo} datos=${datos[ruta]} libre=${this.libre} traerLibre=${this.traerLibre} barra=${barra} guardado=${this.guardado.por?.[ruta]}

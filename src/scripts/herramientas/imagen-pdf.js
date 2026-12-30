@@ -13,7 +13,6 @@
      · Un PDF real de hasta 30 MB y 50 páginas, sin contraseña.
      · Cada página sale como PNG o JPG; si son varias, se ofrecen sueltas y en un .zip.
    ============================================================= */
-import { PDFDocument } from 'pdf-lib';
 import { crearEscenaPintor } from './pinguino-pintor.js';
 import { crearZip } from './zip.js';
 
@@ -411,6 +410,7 @@ function ofrecer(blob, archivo) {
 
 /* ---------- Imagen a PDF ---------- */
 async function imagenesAPdf(titulo) {
+  const { PDFDocument } = await import('pdf-lib').catch(() => { throw new Rechazo('No se pudo cargar la herramienta: revisa tu conexión.'); }); // pesa: se pide solo al crear el PDF
   const salida = await PDFDocument.create();
   const margen = MARGENES[pref.margen];
   for (const [i, img] of imagenes.entries()) {

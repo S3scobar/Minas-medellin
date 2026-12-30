@@ -1,5 +1,5 @@
 // Al terminar el build: deja sw.js liviano y escribe /version.json, con lo que el service worker sabe si hay algo nuevo.
-// La versión sale del contenido y no del commit: un despliegue que no cambia la web no obliga a nadie a descargar nada.
+// Cada archivo tiene su huella, sacada del contenido y no del commit: tras un despliegue solo se vuelve a pedir lo que cambió.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -8,12 +8,21 @@ import { minifySync } from 'rolldown/utils';
 
 const IMAGEN = /\.(webp|png|jpe?g|svg)$/; // la misma regla de public/sw.js
 
+// Lo que nadie pide desde la web, o ya lleva la huella en el nombre
+const SOBRA = /^(_astro\/|google|robots\.txt|sitemap\.xml|img\/og\.jpg|(version\.json|sw\.js)$)/;
+const direccion = (archivo) => `/${archivo.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
+
+/** v y i: huella de toda la web y de las imágenes. a: huella de cada archivo, por su dirección. */
 export function versionDe(carpeta) {
-  const web = createHash('sha256'), imagenes = createHash('sha256');
+  const web = createHash('sha256'), imagenes = createHash('sha256'), a = {};
   const rutas = readdirSync(carpeta, { recursive: true }).map((f) => join(carpeta, f)).filter((f) => statSync(f).isFile())
     .map((f) => relative(carpeta, f).split(sep).join('/')).filter((f) => f !== 'version.json' && f !== 'sw.js').sort();
-  for (const ruta of rutas) (IMAGEN.test(ruta) ? imagenes : web).update(ruta).update('\0').update(readFileSync(join(carpeta, ruta))).update('\0');
-  return { v: web.digest('hex').slice(0, 10), i: imagenes.digest('hex').slice(0, 10) };
+  for (const ruta of rutas) {
+    const contenido = readFileSync(join(carpeta, ruta));
+    (IMAGEN.test(ruta) ? imagenes : web).update(ruta).update('\0').update(contenido).update('\0');
+    if (!SOBRA.test(ruta)) a[direccion(ruta)] = createHash('sha256').update(contenido).digest('hex').slice(0, 8);
+  }
+  return { v: web.digest('hex').slice(0, 10), i: imagenes.digest('hex').slice(0, 10), a };
 }
 
 // Sin renombrar lo global y conservando los comentarios de autoría (/*! … */, @license, @preserve)

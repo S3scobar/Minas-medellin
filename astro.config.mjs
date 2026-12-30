@@ -7,7 +7,7 @@ const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'minas-medellin.ver
 
 export default defineConfig({
   site: `https://${dominio}`,
-  build: { format: 'file' },
+  // El CSS va dentro de cada página: son tres peticiones menos en cada una
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [version()],
-  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });
