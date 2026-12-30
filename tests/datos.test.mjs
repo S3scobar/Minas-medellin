@@ -31,6 +31,13 @@ test('«Cuadra tu horario» se instala como app aparte, sin quitarle nada a la d
   for (const i of horario.icons) assert.ok(existe(i.src), i.src);
 });
 
+test('Google encuentra un ícono en un formato que acepta', () => {
+  const png = readFileSync(new URL('public/favicon.png', raiz));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [192, 192]);
+  assert.ok(existe('/favicon.ico'));
+  assert.match(readFileSync(new URL('src/layouts/Base.astro', raiz), 'utf8'), /rel="icon" href="\/favicon\.png"/);
+});
+
 test('los estilos generales van en una capa, para que no pisen los de cada página', () => {
   const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8').replace(/\/\*.*?\*\//gs, '').trim();
   assert.match(css, /^@layer base \{\n(?: .*\n|\n)*\}$/);

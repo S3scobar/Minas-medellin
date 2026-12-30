@@ -12,6 +12,7 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ### Corregido
 
+- Ícono en PNG e ICO para que Google muestre el logo en los resultados: no acepta el SVG.
 - El cambio de facultad lleva a la nueva dirección de Ciencias Humanas y Económicas.
 
 ### Cambiado

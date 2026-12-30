@@ -139,7 +139,7 @@ test('cada archivo tiene su Cache-Control, y solo uno', () => {
   const de = (ruta) => headers.filter((r) => new RegExp(`^${r.source}$`).test(ruta)).flatMap((r) => r.headers).filter((h) => h.key === 'Cache-Control').map((h) => h.value);
   const espera = {
     '/_astro/Base.abc.css': 'public, max-age=31536000, immutable', '/_astro/pdf.abc.mjs': 'public, max-age=31536000, immutable',
-    '/img/app/icono-192.png': 'public, max-age=604800', '/favicon.svg': 'public, max-age=604800', '/apple-touch-icon.png': 'public, max-age=604800',
+    '/img/app/icono-192.png': 'public, max-age=604800', '/favicon.svg': 'public, max-age=604800', '/favicon.png': 'public, max-age=604800', '/favicon.ico': 'public, max-age=604800', '/apple-touch-icon.png': 'public, max-age=604800',
     '/datos/intercampus.json': 'public, max-age=600', '/suelto.js': 'public, max-age=600', '/estilos/a.css': 'public, max-age=600',
     '/sw.js': 'public, max-age=3600', '/version.json': 'public, max-age=0, must-revalidate',
   };
