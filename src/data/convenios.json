@@ -4,7 +4,7 @@
     "nombre": "Kiro (AWS)",
     "tipo": "convenio",
     "categoria": "Inteligencia artificial",
-    "icono": "bot",
+    "logo": "conv-kiro.svg",
     "resumen": "1 año gratis de programación con IA (1.000 créditos/mes) de AWS para estudiantes UNAL.",
     "pasos": [
       {
@@ -38,7 +38,7 @@
     "nombre": "Coursera",
     "tipo": "convenio",
     "categoria": "Cursos en línea",
-    "icono": "graduation-cap",
+    "logo": "conv-coursera.svg",
     "resumen": "Cursos y programas en línea para estudiantes activos, docentes y administrativos, con tu correo @unal.edu.co.",
     "pasos": [
       {
@@ -76,7 +76,7 @@
     "nombre": "MATLAB y Simulink",
     "tipo": "convenio",
     "categoria": "Software de cálculo",
-    "icono": "square-function",
+    "logo": "conv-matlab.svg",
     "resumen": "Licencia de MATLAB y Simulink de la Universidad, disponible a través de MathWorks.",
     "pasos": [
       {
@@ -106,7 +106,7 @@
     "nombre": "Microsoft 365 (Office)",
     "tipo": "convenio",
     "categoria": "Ofimática y nube",
-    "icono": "file-text",
+    "logo": "conv-microsoft-365.svg",
     "resumen": "Word, Excel, PowerPoint y más con tu correo institucional. Pasos por confirmar con la Universidad.",
     "pasos": [
       {
@@ -136,7 +136,7 @@
     "nombre": "Autodesk",
     "tipo": "beneficio",
     "categoria": "Diseño e ingeniería",
-    "icono": "box",
+    "logo": "conv-autodesk.svg",
     "resumen": "Acceso educativo gratuito de un año (renovable) a AutoCAD, Revit, Inventor, Fusion y más.",
     "pasos": [
       {
@@ -174,7 +174,7 @@
     "nombre": "GitHub Student Developer Pack",
     "tipo": "beneficio",
     "categoria": "Desarrollo de software",
-    "icono": "code",
+    "logo": "conv-github-education.svg",
     "resumen": "Herramientas de desarrollo gratuitas para estudiantes, con una cuenta de GitHub verificada.",
     "pasos": [
       {
@@ -208,7 +208,7 @@
     "nombre": "JetBrains Student Pack",
     "tipo": "beneficio",
     "categoria": "Entornos de programación",
-    "icono": "terminal",
+    "logo": "conv-jetbrains.svg",
     "resumen": "IDEs, complementos y cursos de JetBrains para tus estudios.",
     "pasos": [
       {
@@ -234,7 +234,7 @@
     "nombre": "Spotify Premium Estudiantes",
     "tipo": "beneficio",
     "categoria": "Música",
-    "icono": "music",
+    "logo": "conv-spotify.svg",
     "resumen": "Descuento para estudiantes de educación superior, verificado con SheerID, hasta por 4 años.",
     "pasos": [
       {
@@ -268,7 +268,7 @@
     "nombre": "Auxilios y Apoyos Socioeconómicos (Bienestar Universitario)",
     "tipo": "auxilio",
     "categoria": "Gestión y Fomento Socioeconómico",
-    "icono": "hand-heart",
+    "icono": "hand-coins",
     "resumen": "Apoyo alimentario, subsidios económicos, bono de transporte y alojamiento estudiantil de Bienestar Universitario Sede Medellín.",
     "pasos": [
       {

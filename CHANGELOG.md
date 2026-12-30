@@ -58,6 +58,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - Ícono de la pestaña del navegador: la M va sin fondo y centrada.
 - Carreras, «Si quieres entrar a Minas»: al abrir una pregunta se cierra la anterior, y cada una tiene un ícono distinto.
 - Carreras: nuevo orden de las doce.
+- Carreras: cada tarjeta es del color de su carrera, con el logo grande, el nombre completo y «Entrar», sin descripción.
+- Pie de página: en el celular, el logo de Minas y el texto van centrados.
+- Herramientas: las cuatro tarjetas tienen el mismo botón «Abrir».
+- Información, «Convenios»: cada uno sale con el logo de su marca.
 - Calculadora PAPA: resultado en filas a lo alto del recuadro y «Restablecer ejemplo» junto al título de las materias.
 - ¿Coroné?: sin el pingüino ni el recuadro de la derecha; el resultado sale debajo de «Calcular».
 - Herramientas PDF: unir PDF, pasar imágenes a PDF y sacar un PDF como imágenes quedan en una sola tarjeta con tres modos. Los enlaces anteriores la siguen abriendo.

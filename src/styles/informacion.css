@@ -338,6 +338,16 @@
 .conv summary::-webkit-details-marker {
   display: none;
 }
+/* Marcas con su propio logo: fondo claro para no cambiarles el color */
+.conv .ic--marca {
+  border-radius: 14px;
+  background: #f3f4f6;
+}
+.ic--marca img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
 .conv summary b {
   display: block;
   font-family: var(--tit);

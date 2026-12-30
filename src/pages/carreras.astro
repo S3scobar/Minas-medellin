@@ -7,7 +7,7 @@ import Letras from '../components/Letras.astro';
 import MesaCarreras from '../components/MesaCarreras.astro';
 import Paso from '../components/Paso.astro';
 import Pregunta from '../components/Pregunta.astro';
-import { CARRERAS } from '../data/carreras.js';
+import { CARRERAS, completo } from '../data/carreras.js';
 const ALFABETO = [...CARRERAS].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 const FACULTADES = [
   { nombre: 'Minas', aqui: true, carreras: ['Las doce de esta página'] },
@@ -23,25 +23,23 @@ const PASOS = [
   ['graduation-cap', 'Mira', 'los resultados de admisión'],
 ];
 ---
-<Base titulo="Carreras de ingeniería en la UNAL Medellín · Minas" pagina="carreras" descripcion="Las doce carreras de ingeniería de la Facultad de Minas de la UNAL Medellín: qué hace cada una, su web con la malla y cómo entrar a la Universidad Nacional.">
+<Base titulo="Carreras de ingeniería en la UNAL Medellín · Minas" pagina="carreras" descripcion="Las doce carreras de ingeniería de la Facultad de Minas de la UNAL Medellín, la web de cada una con su malla y cómo entrar a la Universidad Nacional.">
   <main class="pagina">
     <div class="ancho">
       <div class="pagina__cab cab-mesa">
         <Letras nivel={1} class="titulo" texto="Carreras" />
-        <p>Las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Toca Ir y entras a la web de esa carrera, con su malla, tu avance y todo lo demás.</p>
+        <p>Las doce ingenierías de la Facultad de Minas, en la UNAL Medellín. Toca Entrar y vas a la web de esa carrera, con su malla, tu avance y todo lo demás.</p>
         <MesaCarreras />
       </div>
       <ul class="tarjetas" data-rvs>
         {CARRERAS.map((c, i) => (
           <li>
-            <article class="tj" style={`--fo:${c.fondo};--ac:${c.acento}`}>
-              <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" loading={i < 6 ? undefined : 'lazy'} /></div>
-              <div class="tj__t">
-                <h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p>
-                {c.url
-                  ? <a class="boton" href={c.url} aria-label={`Ir a la web de ${c.nombre}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Ir</a>
-                  : <span class="pronto">Pronto</span>}
-              </div>
+            <article class="tj" style={`--fo:${c.fondo}`}>
+              <img src={`/img/logo-${c.id}.webp`} alt="" width="136" height="136" loading={i < 6 ? undefined : 'lazy'} />
+              <h2><span>Ingeniería{c.de && ' de'} </span>{c.nombre}</h2>
+              {c.url
+                ? <a class="boton" href={c.url} aria-label={`Entrar a la web de ${completo(c)}`} data-carrera={c.id} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}>Entrar</a>
+                : <span class="pronto">Pronto</span>}
             </article>
           </li>
         ))}

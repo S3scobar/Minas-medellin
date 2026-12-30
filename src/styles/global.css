@@ -544,6 +544,8 @@
     }
     .pie__in {
       grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
     }
     .barra {
       top: 10px;

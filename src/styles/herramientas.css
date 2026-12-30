@@ -916,13 +916,6 @@
   .herr__b .si {
     display: none;
   }
-  .herr .herr__enlace {
-    grid-template-columns: 48px minmax(0, 1fr) auto;
-  }
-  .herr__enlace .herr__b {
-    font-size: 13px;
-    letter-spacing: 0.02em;
-  }
   .herr__c {
     padding: 0 10px 18px;
   }

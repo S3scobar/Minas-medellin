@@ -39,7 +39,7 @@ Cada página tiene su CSS en `src/styles` y su lógica en `src/scripts`. Los cá
 
 Desarrollada por Santiago Escobar Arias y Jerónimo Hoyos Botero. Proyecto estudiantil, no es un sitio oficial de la Universidad Nacional de Colombia.
 
-Fotos: Facultad de Minas (archivos `g-*` y `h-*`, tomadas de su página web: pide permiso antes de publicar) y Semana de Sistemas (`s-*`). Íconos de [Lucide](https://lucide.dev) (ISC). Fuentes Alfa Slab One, Graduate y Barlow (OFL).
+Fotos: Facultad de Minas (archivos `g-*` y `h-*`, tomadas de su página web: pide permiso antes de publicar) y Semana de Sistemas (`s-*`). Íconos de [Lucide](https://lucide.dev) (ISC). Los logos de los convenios (`conv-*`) son marcas de sus dueños; los dibujos vienen de theSVG y Devicon (MIT), SVG Logos y Simple Icons (CC0) y [selfh.st/icons](https://github.com/selfhst/icons) (CC BY 4.0). Fuentes Alfa Slab One, Graduate y Barlow (OFL).
 
 ## Licencia
 
