@@ -28,5 +28,8 @@
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.7.284",
     "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "preact-render-to-string": "^6.8.4"
   }
 }

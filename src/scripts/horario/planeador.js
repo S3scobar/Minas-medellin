@@ -1,10 +1,12 @@
 // El planeador: materias a la izquierda, grupos a la derecha y la semana abajo (en celular, arriba y abajo).
-// Todo lo elegido se queda en este navegador (localStorage); nada se envía.
+// Todo lo elegido se queda en este navegador (localStorage); las materias no se envían.
+import { BotonInstalar } from './selector.js';
 import { Component, html } from 'htm/preact';
 import * as C from './calculo.js';
 import { corto as CORTO_DE, mini as MINI_DE, suave } from './nombres.js';
 import { Paginas } from './paginas.js';
 import { descargar } from './descargar.js';
+import oferta from '../../data/horarios/oferta.json';
 
 const { DIAS, DM, HI, hora, rango, une } = C;
 const SAL = 'cubic-bezier(.23,1,.32,1)', MOV = 'cubic-bezier(.77,0,.175,1)';
@@ -33,20 +35,34 @@ const svg = (cual) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=$
 export class Planeador extends Component {
   constructor(props) {
     super(props);
-    this.M = C.abrir(props.datos);
-    this.POR = Object.fromEntries(this.M.map((m) => [m.cod, m]));
+    this.M = []; this.POR = {};
+    this.suma(props.datos);
+    if (props.libre) this.suma(props.libre);
     const g = props.guardado ?? {};
     const { lista: variantes, v } = C.variantes(this.POR, g), puestas = variantes[v];
     const abierta = this.POR[g.abierta] ? g.abierta : null;
+    const antes = (g.variantes?.[g.v] ?? g.puestas ?? []).map((p) => this.POR[p?.[0]]).filter((m) => C.renovada(m, g.nuevas));
     this.state = {
-      ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'todo', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
-      puestas, variantes, v, mira: null, aviso: null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
+      libre: props.libre ? 'lista' : null, ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'todo', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
+      puestas, variantes, v, mira: null, aviso: antes.length ? { txt: 'Saqué ' + (antes.length > 2 ? antes.length + ' materias' : une(antes.map((m) => CORTO_DE(m)))) + ': ya hay grupos de ' + antes[0].sem + '.' } : null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
     };
     if (abierta) this.state.pag = this.paginaDe(abierta, this.state);
     this.quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
     ['raiz', 'refSeg', 'refFilas', 'refCancha', 'refTablero', 'refCarrusel', 'refCartas'].forEach((k) => { this['_' + k] = (n) => { this[k] = n; }; });
   }
+  /* Agrega materias. Una de libre elección que ya está en el plan se queda como la del plan */
+  suma(datos) {
+    const otras = C.abrir(datos).filter((m) => !this.POR[m.cod]);
+    this.M = this.M.concat(otras); otras.forEach((m) => { this.POR[m.cod] = m; });
+    this.nuevas = this.M.filter((m) => m.sem).map((m) => m.cod);
+  }
+  async conLibre() {
+    if (this.state.libre === 'lista' || this.state.libre === 'va') return;
+    this.setState({ libre: 'va' });
+    try { this.suma(await this.props.traerLibre()); this.setState({ libre: 'lista' }); } catch { this.setState({ libre: 'fallo' }); }
+  }
   componentDidMount() {
+    if (this.state.comp === 'libre') this.conLibre();
     this.ro = new ResizeObserver(() => { const w = this.raiz ? this.raiz.clientWidth : 0; if (w && w !== this.state.ancho) this.setState({ ancho: w }); this.cortar(); if (!this.visto && this.refFilas && this.refFilas.clientHeight > 40) { this.visto = true; this.aLaVista(); } });
     this.ro.observe(this.raiz); this.ro.observe(this.refFilas);
     document.fonts?.ready.then(() => { this.cortar(); this.aLaVista(); });
@@ -55,7 +71,7 @@ export class Planeador extends Component {
   componentWillUnmount() { this.ro?.disconnect(); clearTimeout(this.reloj); clearTimeout(this.dz); }
   componentDidUpdate(_, antes) {
     const s = this.state;
-    if (['puestas', 'variantes', 'v', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ variantes: this.todas(), v: s.v, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
+    if (['puestas', 'variantes', 'v', 'comp', 'tipo', 'abierta'].some((k) => antes[k] !== s[k])) this.props.guardar({ nuevas: this.nuevas, variantes: this.todas(), v: s.v, comp: s.comp, tipo: s.tipo, abierta: s.abierta });
     this.cortar();
     if (this.hoja) this.animarHoja();
     if (this.antes) { const a = this.antes, d = this.desde; this.antes = this.desde = null; this.animar(a, d); }
@@ -69,7 +85,7 @@ export class Planeador extends Component {
   /* ---- La lista de materias ---- */
   lista(s) {
     const q = C.norm(s.q.trim());
-    const L = q ? this.M.filter((m) => C.coincide(m, q)) : this.M.filter((m) => m.g.length && (s.comp === 'todo' || TIPO[m.t].c === s.comp) && (!s.tipo || m.t === s.tipo));
+    const L = q ? this.M.filter((m) => C.coincide(m, q)) : this.M.filter((m) => m.g.length && (s.comp === 'todo' ? m.t !== 'L' : TIPO[m.t].c === s.comp) && (!s.tipo || m.t === s.tipo));
     return L.sort((a, b) => !a.g.length - !b.g.length || ORDEN.indexOf(a.t) - ORDEN.indexOf(b.t) || a.n.localeCompare(b.n, 'es'));
   }
   paginaDe(cod, s) {
@@ -204,7 +220,7 @@ export class Planeador extends Component {
   }
   abre(cod) {
     const t = this.POR[cod].t, c = TIPO[t].c, s = this.state;
-    const visible = !s.q && (s.comp === 'todo' || s.comp === c) && (!s.tipo || s.tipo === t);
+    const visible = !s.q && ((s.comp === 'todo' && t !== 'L') || s.comp === c) && (!s.tipo || s.tipo === t);
     this.buscaFila = true;
     if (s.plegado) this.pliega(false);
     const filtros = visible || s.q ? {} : { comp: c, tipo: s.tipo ? t : null };
@@ -222,7 +238,7 @@ export class Planeador extends Component {
     const materias = s.puestas.map(([cod, id]) => { const m = this.POR[cod], g = m.g.find((x) => x.id === id); return { cod, nombre: m.n, cr: m.cr, color: est(m.t), grupo: id, h: g.h, profes: g.p.join(', ') }; });
     this.setState({ menu: null });
     try {
-      await descargar(formato, { variante: s.variantes.length > 1 ? LETRAS[s.v] : null, carrera: this.props.carrera.nombre, periodo: this.props.periodo, creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
+      await descargar(formato, { variante: s.variantes.length > 1 ? LETRAS[s.v] : null, carrera: this.props.carrera.nombre, periodo: C.semestres(s.puestas.map(([cod]) => this.POR[cod]), this.props.periodo).join(' y '), creditos: materias.reduce((a, m) => a + m.cr, 0), materias });
     } catch { this.setState({ aviso: this.avisa({ txt: 'No pude crear el archivo. Inténtalo otra vez.' }) }); }
   }
   copia() {
@@ -261,12 +277,14 @@ export class Planeador extends Component {
   }
 
   /* ---- Aviso: lo que se puede deshacer o contestar; si no hay nada, no sale ---- */
-  aviso() {
+  aviso(pares) {
     const s = this.state;
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     // El de un choque es de una sola tarjeta: al mirar otra se esconde
     if (s.aviso && !(s.aviso.de && s.mira && s.aviso.de !== s.mira.cod + s.mira.g)) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
+    const sems = C.semestres(pares.map(([c]) => this.POR[c]), this.props.periodo);
+    if (sems.length > 1) return { txt: 'Ojo: mezclas materias de ' + une(sems) + '.' };
     return null;
   }
 
@@ -296,8 +314,8 @@ export class Planeador extends Component {
       const veces = {}; r.forEach((x) => new Set(x.t.map((t) => t.cod)).forEach((c) => { veces[c] = (veces[c] || 0) + 1; }));
       const con = Object.keys(veces).sort((a, b) => veces[b] - veces[a]);
       const nada = m.g.length && !van && !p;
-      return { cod: m.cod, nombre: m.n, cr: m.cr, k: 'k-' + m.t, titulo, abre: s.abierta === m.cod, puesta: p ? 'Grupo ' + p : null, choca: !!(nada || !m.g.length),
-        meta: p || !m.g.length ? null : nada ? 'choca con ' + this.corto(con[0]) + (con.length > 1 ? ' +' + (con.length - 1) : '') : van < m.g.length ? 'caben ' + van + ' de ' + m.g.length : m.g.length === 1 ? '1 grupo' : m.g.length + ' grupos',
+      return { cod: m.cod, nombre: m.n, cr: m.cr, k: 'k-' + m.t, titulo, viejo: C.atrasada(m, oferta), abre: s.abierta === m.cod, puesta: p ? 'Grupo ' + p : null, choca: !!(nada || !m.g.length),
+        meta: p || !m.g.length ? null : nada ? 'choca con ' + this.corto(con[0]) + (con.length > 1 ? ' +' + (con.length - 1) : '') : (van < m.g.length ? (C.atrasada(m, oferta) ? '' : 'caben ') + van + ' de ' + m.g.length : m.g.length === 1 ? '1 grupo' : m.g.length + ' grupos'),
         elige: () => {
           const cierra = cel && s.abierta === m.cod, uno = cel && !cierra && !p && (r.find((x) => !x.t.length) || r[0]);
           if (cel) this.medirFilas(m.cod);
@@ -335,8 +353,8 @@ export class Planeador extends Component {
     /* En el carrusel el orden se decide al abrir y no cambia bajo el dedo */
     if (cel && this.ordenDe !== s.abierta) { this.ordenDe = s.abierta; this.orden = van.concat(no).map((x) => x.g.id).sort((a, b) => (b === puesto[s.abierta]) - (a === puesto[s.abierta])); }
     const detalle = ab && (ab.g.length ? (ab.pide.length ? 'Pide ' + une(ab.pide.slice(0, 2)) + (ab.pide.length > 2 ? ' y ' + (ab.pide.length - 2) + ' más' : '') : 'Sin prerrequisitos en el SIA') : 'No se dicta este semestre');
-    const dia = new Date(datos.fecha + 'T12:00:00');
-    const fecha = `Oferta ${this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}. ${C.avisoOferta(this.props.periodo)}`;
+    const viejo = ab && C.atrasada(ab, oferta), dia = new Date((ab?.al ?? datos.fecha) + 'T12:00:00');
+    const fecha = `Horarios ${ab?.sem ?? this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}.${viejo ? ` Todavía no están los de ${oferta.adelanto}.` : ''}`;
 
     /* Fichas, opciones y vista previa sobre el tablero */
     const miraG = s.mira && this.grupo(s.mira.cod, s.mira.g), miraT = miraG ? this.topa(s.mira.cod, miraG) : [];
@@ -365,7 +383,7 @@ export class Planeador extends Component {
     });
     const previas = miraG ? miraG.h.map(([d, i, f], n) => html`<div key=${n} class=${'previa k-' + POR[s.mira.cod].t} data-choca=${miraT.length > 0} style=${pone(d, i, f)}><span>${miraT.length ? 'Grupo ' + miraG.id : (cel ? (s.plegado ? suave(this.corto(s.mira.cod)) : MINI_DE(POR[s.mira.cod])) : null) || POR[s.mira.cod].n}</span></div>`) : [];
     const r = C.medir(pares), cr = s.puestas.reduce((a, [c]) => a + POR[c].cr, 0), porTipo = ORDEN.split('').map((t) => [t, s.puestas.reduce((a, [c]) => a + (POR[c].t === t ? POR[c].cr : 0), 0)]).filter((x) => x[1]);
-    const aviso = this.aviso(), f = s.filtro && s.filtro.split(',').map(Number);
+    const aviso = this.aviso(pares), f = s.filtro && s.filtro.split(',').map(Number);
     const vacio = !s.puestas.length && !s.mira && !opciones.length;
     const tipos = q || !{ fund: 1, disc: 1 }[s.comp] ? [] : Object.entries(TIPO).filter(([, t]) => t.c === s.comp);
 
@@ -377,20 +395,21 @@ export class Planeador extends Component {
       ${!cel && this.props.barra}
       <section class="panel" aria-label="Materias y grupos">
         <div class="filtros">
-          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a>`}
+          ${cel && html`<a class="volver vidrio" href="#elegir" aria-label="Cambiar de carrera">Volver</a><${BotonInstalar} />`}
           <div class="titulo"><h1>Cuadra tu horario</h1>
-          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a><span class="oferta" title=${C.avisoOferta(this.props.periodo)}>Oferta ${this.props.periodo}</span></div>
+          <a class="carrera-b" href="#elegir" aria-label=${'Carrera: ' + carrera.nombre + '. Cambiar de carrera'}><span>${carrera.nombre}</span>${svg('cambia')}</a></div>
           <div class="seg-caja">
             <div class="seg" role="group" aria-label="Componente" ref=${this._refSeg}>
               <span class="seg__f" style=${'clip-path: ' + s.corte} aria-hidden="true"></span>
               ${COMP.map(([id, n]) => html`<button key=${id} type="button" data-seg=${id} aria-pressed=${q ? id === 'todo' : s.comp === id}
-                onClick=${() => { const sigue = ab && (id === 'todo' || TIPO[ab.t].c === id); this.buscaFila = true; this.setState({ comp: id, tipo: null, q: '', pag: sigue ? this.paginaDe(ab.cod, { ...s, comp: id, tipo: null, q: '' }) : 0, plegado: false, mira: null, filtro: null, ...(sigue ? {} : { abierta: null }) }); }}>${n}</button>`)}
+                onClick=${() => { if (id === 'libre') this.conLibre(); const sigue = ab && ((id === 'todo' && ab.t !== 'L') || TIPO[ab.t].c === id); this.buscaFila = true; this.setState({ comp: id, tipo: null, q: '', pag: sigue ? this.paginaDe(ab.cod, { ...s, comp: id, tipo: null, q: '' }) : 0, plegado: false, mira: null, filtro: null, ...(sigue ? {} : { abierta: null }) }); }}>${n}</button>`)}
             </div>
           </div>
           <div class="busca">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.9-3.9" /></svg>
             <input type="search" name="buscar" autocomplete="off" aria-label="Buscar materia, código o profe" placeholder="Materia, código o profe" value=${s.q}
               onInput=${(e) => {
+                if (e.target.value.trim()) this.conLibre();
                 const v = e.target.value, n = C.norm(v.trim()), hay = n ? this.M.filter((m) => m.g.length && C.coincide(m, n)) : [], una = hay.length === 1 && hay[0].cod !== s.abierta;
                 this.setState({ q: v, pag: 0, plegado: false, ...(una ? { abierta: hay[0].cod, pagG: 0, mira: null, filtro: null } : cel && n && ab && !C.coincide(ab, n) ? { abierta: null, mira: null } : {}) });
                 this.buscaFila = una && cel; if (this.refFilas) this.refFilas.scrollTop = 0;
@@ -405,14 +424,14 @@ export class Planeador extends Component {
             ${tipos.map(([id, t]) => html`<button key=${id} class=${'chip k-' + id} type="button" aria-pressed=${s.tipo === id} onClick=${() => { this.buscaFila = true; this.setState({ tipo: s.tipo === id ? null : id, pag: 0 }); }}><i aria-hidden="true"></i>${t.t}s</button>`)}
           </div>
           <div class="filas" ref=${this._refFilas}>
-            ${!L.length && html`<p class="nadie">${q ? 'No hay materias con ese nombre, código o profe.' : s.comp === 'libre' ? 'Las de libre elección todavía no están cargadas.' : 'No hay materias de este componente este semestre.'}</p>`}
+            ${!L.length && html`<p class="nadie">${(q || s.comp === 'libre') && s.libre === 'va' ? 'Trayendo las de libre elección…' : (q || s.comp === 'libre') && s.libre === 'fallo' ? html`No pude traer las de libre elección. <button class="texto-b" type="button" onClick=${() => this.conLibre()}>Reintentar</button>` : q ? 'No hay materias con ese nombre, código o profe.' : 'No hay materias de este componente este semestre.'}</p>`}
             <ul>
               ${filas.map((m) => html`<li key=${m.cod}>
                 ${m.titulo && html`<p class="grupo-t">${m.titulo}</p>`}
                 <button class=${'fila ' + m.k} type="button" data-cod=${m.cod} data-choca=${m.choca} aria-expanded=${m.abre} title=${m.nombre} onClick=${m.elige}>
                   <span class="fi" aria-label=${m.cr + ' créditos'}>${m.cr}</span><b>${m.nombre}</b>
-                  ${m.puesta && html`<span class="puesta"><span>${m.puesta}</span>${svg('chulo')}</span>`}
-                  ${m.meta && html`<small title=${m.meta}>${m.meta}</small>`}
+                  ${m.puesta && html`<span class="puesta">${m.viejo && html`<em class="viejo">${m.viejo}</em>`}<span>${m.puesta}</span>${svg('chulo')}</span>`}
+                  ${m.meta && html`<small title=${m.meta}>${m.viejo && html`<em class="viejo">${m.viejo}</em> · `}${m.meta}</small>`}
                 </button>
                 ${cel && m.abre && html`<div class="carrusel" ref=${this._refCarrusel} onScroll=${(e) => this.desliza(e)}>
                   ${todos.slice().sort((a, b) => this.orden.indexOf(a.g.id) - this.orden.indexOf(b.g.id)).map(carta)}
@@ -428,7 +447,7 @@ export class Planeador extends Component {
           ${ab ? html`
             <div class=${'abierta k-' + ab.t}>
               <span class="fi fi--g" aria-hidden="true">${ab.cr}</span>
-              <div><h2>${ab.n}</h2><p title=${ab.pide.join(' · ')}>${detalle}</p></div>
+              <div><h2>${ab.n}</h2><p title=${ab.pide.join(' · ')}>${viejo && html`<em class="viejo">Horario ${viejo}</em> · `}${detalle}</p></div>
               ${f && html`<button class="texto-b" type="button" onClick=${() => this.setState({ filtro: null, pagG: 0 })}>${DM[f[0]] + ' ' + rango(f[1], f[2])} ×</button>`}
               ${puesto[ab.cod] && html`<button class="texto-b" type="button" onClick=${() => this.quita(ab.cod)}>Quitar</button>`}
             </div>
@@ -485,7 +504,7 @@ export class Planeador extends Component {
             </div>`}
             ${s.menu === 's' && html`<div class="globo globo--s" role="group" aria-label="Lista para el SIA">
               <div class="globo__cab"><div><h2>Lista para el SIA${s.variantes.length > 1 ? ', variante ' + LETRAS[s.v] : ''}</h2><p>Tenla a mano en tu cita: aquí no se inscribe.</p></div><button class="accion accion--p" type="button" onClick=${() => this.copia()}>${s.copiado ? 'Copiada' : 'Copiar'}</button></div>
-              <ul>${s.puestas.map(([c, g]) => html`<li key=${c}><span class=${'fi k-' + POR[c].t} aria-hidden="true">${POR[c].cr}</span><b>${POR[c].n}</b><code>${c}</code><span>Grupo ${g}</span></li>`)}</ul>
+              <ul>${s.puestas.map(([c, g]) => html`<li key=${c}><span class=${'fi k-' + POR[c].t} aria-hidden="true">${POR[c].cr}</span><b>${POR[c].n}</b><code>${c}</code><span>${C.atrasada(POR[c], oferta) && html`<em class="viejo">${oferta.periodo}</em>`}Grupo ${g}</span></li>`)}</ul>
             </div>`}
           </div>
         </div>
@@ -502,7 +521,7 @@ export class Planeador extends Component {
             <h2>Arma tu semana</h2>
             <p>Elige una materia arriba y toca un grupo: aquí se va dibujando tu horario.</p></div>`}
         </div>
-        ${pares.some(([, g]) => !g.h.length) && html`<ul class="sueltas"><li>Sin hora fija</li>${pares.filter(([, g]) => !g.h.length).map(([c, g]) => html`<li key=${c}><button class=${'k-' + POR[c].t} type="button" onClick=${() => this.abre(c)}><i aria-hidden="true"></i>${(cel ? this.corto(c) : POR[c].n) + ', grupo ' + g.id}</button></li>`)}</ul>`}
+        ${pares.some(([, g]) => !g.h.length) && html`<ul class="sueltas"><li>Sin hora fija</li>${pares.filter(([, g]) => !g.h.length).map(([c, g]) => html`<li key=${c}><button class=${'k-' + POR[c].t} type="button" onClick=${() => this.abre(c)}><i aria-hidden="true"></i><span>${cel ? this.corto(c) : POR[c].n}</span> grupo ${g.id}</button></li>`)}</ul>`}
       </section>
     </div>`;
   }

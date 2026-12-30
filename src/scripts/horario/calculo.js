@@ -77,23 +77,34 @@ export const cuenta = (m, max = 3) => {
 };
 
 /* Lo que llega por la red, en objetos cómodos de usar */
-export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g]) => ({ cod, n, cr, t, pide, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
+export const abrir = (p) => p.materias.map(([cod, n, cr, t, pide, g, sem, al]) => ({ cod, n, cr, t, pide, sem, al, g: g.map(([id, pr, cupos, eti, h]) => ({ id, p: pr, cupos, eti, h })) }));
+
+/* ¿Hace falta bajar las de libre elección para mostrar lo guardado? Sí, si hay puesta alguna que no es del plan */
+export const faltaLibre = ({ materias }, g) => !!g && (g.comp === 'libre' || [...(g.variantes ?? []), g.puestas ?? []].flat().some((p) => Array.isArray(p) && !materias.some(([cod]) => cod === p[0])));
 
 export const pagina = (lista, n, tam) => {
   const total = Math.max(1, Math.ceil(lista.length / tam)), k = Math.min(Math.max(0, n), total - 1);
   return { k, total, parte: lista.slice(k * tam, k * tam + tam) };
 };
 
+/* Al llegar la oferta de otro semestre, el grupo 1 ya no es el mismo grupo 1: lo elegido antes de eso no vale.
+   nuevas = materias que ya tenían la oferta nueva cuando se guardó */
+export const renovada = (m, nuevas = []) => !!m?.sem && !nuevas.includes(m.cod);
+
 /* Lo guardado puede ser viejo: solo queda lo que todavía existe en el catálogo */
-export const vigentes = (por, puestas) => (Array.isArray(puestas) ? puestas : []).filter((p, i, l) => Array.isArray(p) && por[p[0]]?.g.some((g) => g.id === p[1]) && l.findIndex((o) => o?.[0] === p[0]) === i);
+export const vigentes = (por, puestas, nuevas) => (Array.isArray(puestas) ? puestas : []).filter((p, i, l) => Array.isArray(p) && por[p[0]]?.g.some((g) => g.id === p[1]) && !renovada(por[p[0]], nuevas) && l.findIndex((o) => o?.[0] === p[0]) === i);
 
 /* Hasta tres semanas distintas por carrera. Lo guardado antes de las variantes solo trae «puestas»: esa es la A */
 export const MAX_VARIANTES = 3;
 export const variantes = (por, g = {}) => {
-  const lista = (Array.isArray(g.variantes) && g.variantes.length ? g.variantes : [g.puestas]).slice(0, MAX_VARIANTES).map((p) => vigentes(por, p));
+  const lista = (Array.isArray(g.variantes) && g.variantes.length ? g.variantes : [g.puestas]).slice(0, MAX_VARIANTES).map((p) => vigentes(por, p, g.nuevas ?? []));
   return { lista, v: lista[g.v] ? g.v : 0 };
 };
 
 /* El semestre que sigue: 2026-2, 2027-1, 2027-2 */
 export const siguiente = (periodo) => { const [a, s] = periodo.split('-').map(Number); return s === 1 ? `${a}-2` : `${a + 1}-1`; };
-export const avisoOferta = (periodo) => `La de ${siguiente(periodo)} se cargará cuando esté disponible.`;
+export const avisoOferta = (periodo) => `Los de ${siguiente(periodo)} se cargarán cuando estén disponibles.`;
+/* Mientras llega completa la oferta nueva, el semestre viejo de una materia que todavía no la tiene */
+export const atrasada = (m, { periodo, adelanto }) => (adelanto && !m.sem && m.g.length ? periodo : null);
+/* Semestres de las materias elegidas, sin repetir y en orden */
+export const semestres = (materias, periodo) => [...new Set(materias.map((m) => m.sem ?? periodo))].sort();

@@ -3,7 +3,7 @@
   --tinta:#0a2c52; --suave:#4d5866; --suelo:#f1f6fb; --carta:#ffffff; --hueco:#e4e6e9; --celda:#f3f4f6; --linea:rgba(10,44,82,.13);
   --acento:#ffb612; --sobre-acento:#434a54; --acento-suave:#fff0cc; --ocre:#7d4f00; --noche:#0a2340; --blanco:#ffffff;
   --k-b:#b08ad6; --k-o:#f29ac6; --k-c:#2fb3a6; --k-t:#9ccf5c; --k-l:#f7b61a; --k-p:#ff9570; --k-e:#93adfb;
-  --sobre:#08182b; --gris:#e9edf2; --gris-2:#cbd3dc; --gris-t:#55616f; --aviso:#a33d00;
+  --sobre:#08182b; --gris:#e9edf2; --gris-2:#cbd3dc; --gris-t:#55616f; --aviso:#a33d00; --rojo:#c81e1e;
   --acento-2:#ffc53d; --pista:#5a6878; --gris-3:#93a1b0; --agarre:#c3c8cf; --agarre-2:#8d949e; --borde:#d5e1ee;
   --sal:cubic-bezier(.23,1,.32,1); --mov:cubic-bezier(.77,0,.175,1);
   --tit:'Alfa Slab One','Rockwell',serif; --tex:'Barlow','Helvetica Neue',Arial,sans-serif; --est:'Barlow Condensed','Arial Narrow',sans-serif;
@@ -238,6 +238,9 @@ a{color:var(--ocre)} a:hover{color:var(--tinta)}
 .ficha:focus-within .ficha__x{opacity:1; pointer-events:auto; transform:none}
 .sueltas{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 0 44px; font-size:14px; color:var(--suave)}
 .jv .sueltas button{display:flex; align-items:center; gap:8px; min-height:32px; padding:0 14px 0 10px; border-radius:11px; background:var(--k); color:var(--sobre); font-weight:600; transition:transform 160ms var(--sal)}
+.jv .sueltas button{white-space:nowrap}
+.sueltas i{flex:none}
+.sueltas span{max-width:min(52vw, 460px); overflow:hidden; text-overflow:ellipsis}
 .sueltas button:active{transform:scale(.97)}
 .sueltas i{width:9px; height:9px; border-radius:3px; background:var(--sobre); opacity:.6}
 .salto{position:absolute; z-index:4; display:grid; place-items:center; width:28px; height:28px; margin:-14px 0 0 -14px; border:3px solid var(--carta); border-radius:50%; background:var(--noche); color:var(--acento); pointer-events:none}
@@ -405,9 +408,12 @@ a{color:var(--ocre)} a:hover{color:var(--tinta)}
 /* ---------- Lo que suma la versión de la web: carrera, páginas, selector y carga ---------- */
 .titulo{display:flex; flex-wrap:wrap; align-items:center; column-gap:8px; row-gap:2px; min-width:0; max-width:300px}
 .titulo h1{flex-basis:100%}
-.oferta{font-size:12.5px; font-weight:600; color:var(--suave); white-space:nowrap}
+.viejo{font-style:normal; font-weight:700; color:var(--rojo)}
+.globo--s .viejo{display:block; line-height:1.2}
 .elegir__caja > p.elegir__oferta{margin-top:-12px; font-size:14.5px}
 .elegir__oferta b{color:var(--tinta)}
+.elegir__caja > p.elegir__nota{max-width:44em; margin:22px auto 0; font-size:14.5px}
+.directo #horario > .elegir{visibility:hidden}
 .carrera-b{display:flex; align-items:center; gap:6px; max-width:210px; min-height:24px; padding:0 9px; margin-left:-9px; border-radius:999px; font-weight:600; font-size:13.5px; text-decoration:none; white-space:nowrap; transition:transform 160ms var(--sal), background-color 160ms ease}
 .carrera-b span{overflow:hidden; text-overflow:ellipsis}
 .jv .carrera-b svg{width:14px; height:14px}
@@ -431,7 +437,12 @@ a{color:var(--ocre)} a:hover{color:var(--tinta)}
 .carreras a:active{transform:scale(.97)}
 .carreras a[aria-current]{box-shadow:inset 0 0 0 2.5px var(--acento)}
 .carreras img{width:56px; height:56px; object-fit:contain}
-.elegir .volver{display:none}
+.gracias{margin-top:30px}
+.gracias h2{font-size:18px; font-weight:600}
+.gracias ul{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
+.gracias li{display:flex; align-items:center; gap:8px; min-height:44px; padding:5px 14px 5px 6px; border-radius:999px; background:var(--carta); font-weight:600; font-size:15px; box-shadow:inset 0 0 0 1px var(--linea)}
+.gracias img{width:32px; height:32px; object-fit:contain}
+.elegir__cab{display:none}
 .cargando{align-items:center}
 .aviso-carga{display:grid; justify-items:center; gap:12px; margin:auto; text-align:center; font-weight:600}
 .aviso-carga img{width:72px; height:72px; object-fit:contain}
@@ -442,7 +453,8 @@ a{color:var(--ocre)} a:hover{color:var(--tinta)}
 @media (max-width:759px){
   .elegir .sitio, .cargando .sitio{display:none}
   .elegir{padding:14px 14px 28px}
-  .elegir .volver{display:grid; background:var(--carta)}
+  .elegir__cab{display:flex; justify-content:space-between; gap:12px}
+  .elegir .volver{background:var(--carta)}
   .elegir h1{margin-top:14px}
   .carreras{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -471,3 +483,19 @@ noscript{display:block; padding:40px 20px; text-align:center}
 
 /* Igual que el resto del sitio: el paso entre páginas se funde */
 @media (prefers-reduced-motion:no-preference){ @view-transition{navigation:auto} }
+
+/* ¿De otra facultad?: lleva al armador de esa web */
+.otra{margin-top:22px; padding:20px 16px; border:2px solid var(--acento); border-radius:22px; background:var(--acento-suave)}
+.otra p{margin:0 0 12px; font-family:var(--tit); font-size:clamp(20px,4vw,24px); line-height:1.2; color:var(--tinta)}
+.otra .boton{display:inline-flex; align-items:center; border-style:solid; border-width:0; border-radius:999px; width:min(100%,340px); min-height:54px; justify-content:center; background:var(--acento); border-color:var(--acento); color:var(--sobre-acento); font-size:18px; font-weight:700; box-shadow:0 10px 22px -10px var(--tinta)}
+.facs{width:min(360px,calc(100% - 28px)); margin:auto; padding:16px; border:1px solid var(--linea); border-radius:22px; background:var(--carta); color:var(--tinta); text-align:left}
+.facs::backdrop{background:rgba(0,0,0,.45)}
+.facs__cab{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+.facs h2{margin:0; font-size:19px}
+.facs__cab button{display:grid; place-items:center; padding:0; flex:none; width:44px; height:44px; border:0; border-radius:50%; background:var(--hueco); color:inherit; font-size:24px; line-height:1; cursor:pointer}
+.facs ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.facs li > *{display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 14px; border:1px solid var(--linea); border-radius:16px; color:inherit; font-weight:600; text-decoration:none}
+.facs a:hover{background:var(--hueco)}
+.facs span[aria-current]{background:var(--acento-suave)}
+.facs i{flex:none; width:22px; height:22px; border-radius:50%}
+.facs small{margin-left:auto; font-weight:400; white-space:nowrap}

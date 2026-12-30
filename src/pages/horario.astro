@@ -10,9 +10,17 @@ import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/horario.css';
+import '../styles/van.css';
+import '../styles/instalar-horario.css';
+import Instalar from '../components/Instalar.astro';
+import Bienvenida from '../components/Bienvenida.astro';
+import { html } from 'htm/preact';
+import { renderToString } from 'preact-render-to-string';
+import { Selector } from '../scripts/horario/selector.js';
+import { versiones } from '../data/horarios/archivos.js';
 
 const titulo = 'Cuadra tu horario · Facultad de Minas UNAL';
-const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Todo se guarda en tu dispositivo.';
+const descripcion = 'Elige tu carrera de la Facultad de Minas y arma tu horario con los grupos y cupos del SIA, sin choques. Lo que armas se guarda en tu dispositivo.';
 const url = new URL('/horario', Astro.site).href;
 ---
 <!doctype html>
@@ -31,14 +39,24 @@ const url = new URL('/horario', Astro.site).href;
     <meta property="og:image" content={new URL('/img/og.jpg', Astro.site).href} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/img/app/horario-iphone.png" />
+    <link rel="manifest" href="/horario.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Horario" />
+    <script is:inline>
+      // Quien ya eligió carrera entra directo a la suya, sin ver pasar la pantalla de elegir
+      try { if (location.hash || JSON.parse(localStorage.getItem('minas.horario')).carrera) document.documentElement.classList.add('directo'); } catch { /* primera vez */ }
+    </script>
   </head>
   <body>
-    <div id="horario"><noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript></div>
+    <div id="horario" data-versiones={JSON.stringify(versiones)} set:html={renderToString(html`<${Selector} />`)} />
+    <noscript>Para armar tu horario hace falta JavaScript. <a href="/herramientas">Volver a Herramientas</a></noscript>
+    <Instalar app="Horario" titulo="Instala tu horario" icono="/img/app/horario-192.png" clave="minas.horario-instalada" ruta="/horario" />
+    <Bienvenida />
     <script>
       import '../scripts/horario/app.js';
-      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+      import '../scripts/instalar.js';
+      import { contar } from '../scripts/contador.js';
+      contar();
     </script>
   </body>
 </html>

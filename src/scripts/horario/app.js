@@ -1,32 +1,20 @@
 // Primero se elige la carrera; luego sale su planeador. La ruta va en el # para que «atrás» funcione en el celular.
+import { hydrate } from 'preact';
 import { Component, html, render } from 'htm/preact';
 import { CARRERAS } from '../../data/carreras.js';
 import { Planeador } from './planeador.js';
-import { avisoOferta } from './calculo.js';
+import { barra, Selector } from './selector.js';
+import { guardadas, materias } from './almacen.js';
+import { faltaLibre } from './calculo.js';
 import { periodo } from '../../data/horarios/oferta.json';
 
 const CLAVE = 'minas.horario';
 const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) ?? {}; } catch { return {}; } };
 const escribir = (datos) => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* modo privado o sin espacio: se usa sin guardar */ } };
+const caja = document.getElementById('horario'), raiz = document.documentElement;
+// Versión de cada archivo de materias, escrita en la página al compilar
+const VERSION = JSON.parse(caja.dataset.versiones ?? '{}');
 const existe = (id) => CARRERAS.some((c) => c.id === id);
-
-const PESTANAS = [['/', 'Inicio'], ['/carreras', 'Carreras'], ['/rutas', 'Rutas'], ['/herramientas', 'Herramientas'], ['/informacion', 'Información']];
-const barra = html`<header class="sitio">
-  <a class="marca vidrio" href="/" aria-label="Minas Medellín: ir al inicio"><img src="/img/marca-barra.svg" alt="" width="107" height="50" /></a>
-  <nav class="tabs vidrio" aria-label="Secciones">${PESTANAS.map(([url, n]) => html`<a key=${url} href=${url} aria-current=${url === '/herramientas' ? 'page' : undefined}>${n}</a>`)}</nav>
-</header>`;
-
-const Selector = ({ ultima }) => html`<div class="jv elegir">
-  ${barra}
-  <main class="elegir__caja">
-    <a class="volver vidrio" href="/herramientas" aria-label="Volver a Herramientas">Volver</a>
-    <h1>Cuadra tu horario</h1>
-    <p>Elige tu carrera y arma tu semana con los grupos y cupos del SIA.</p>
-    <p class="elegir__oferta"><b>Oferta ${periodo}.</b> ${avisoOferta(periodo)}</p>
-    <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
-      <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
-  </main>
-</div>`;
 
 class App extends Component {
   constructor() {
@@ -37,11 +25,17 @@ class App extends Component {
     const ruta = location.hash.slice(1);
     // Quien ya eligió carrera entra directo a la suya
     if (!ruta && existe(this.guardado.carrera)) history.replaceState(null, '', '#' + this.guardado.carrera);
-    this.state = { ruta: location.hash.slice(1), datos: {}, fallo: null };
+    const id = location.hash.slice(1), listas = existe(id) && guardadas(id, VERSION[id]);
+    this.libre = guardadas('libre', VERSION.libre);
+    this.state = { ruta: id, datos: listas && !this.falta(id, listas) ? { [id]: listas } : {}, fallo: null };
+    this.traerLibre = async () => (this.libre ??= await materias('libre', VERSION.libre));
     this.ir = () => { this.setState({ ruta: location.hash.slice(1), fallo: null }, () => this.traer()); };
   }
   componentDidMount() { addEventListener('hashchange', this.ir); this.traer(); }
   componentWillUnmount() { removeEventListener('hashchange', this.ir); }
+
+  // Las de libre elección se bajan solo cuando hacen falta: al abrir su pestaña, al buscar o si ya hay una puesta
+  falta(id, listas) { return !this.libre && faltaLibre(listas, this.guardado.por?.[id]); }
 
   async traer() {
     const id = this.state.ruta;
@@ -49,10 +43,9 @@ class App extends Component {
     if (this.guardado.carrera !== id) { this.guardado.carrera = id; escribir(this.guardado); }
     if (this.state.datos[id]) return;
     try {
-      const r = await fetch(`/datos/horarios/${id}.json`);
-      if (!r.ok) throw new Error(r.status);
-      const paquete = await r.json();
-      this.setState((s) => ({ datos: { ...s.datos, [id]: paquete }, fallo: null }));
+      const suyas = await materias(id, VERSION[id]);
+      if (this.falta(id, suyas)) await this.traerLibre();
+      this.setState((s) => ({ datos: { ...s.datos, [id]: suyas }, fallo: null }));
     } catch { this.setState({ fallo: id }); }
   }
 
@@ -63,11 +56,10 @@ class App extends Component {
       <img src=${'/img/logo-' + ruta + '.webp'} alt="" width="72" height="72" />
       ${fallo === ruta ? html`<p>No pude traer las materias. Revisa tu conexión.</p><button class="accion accion--p" type="button" onClick=${() => { this.setState({ fallo: null }); this.traer(); }}>Reintentar</button><a href="#elegir">Cambiar de carrera</a>` : html`<p>Trayendo las materias de ${carrera.nombre}…</p>`}
     </div></div>`;
-    return html`<${Planeador} key=${ruta} carrera=${carrera} periodo=${periodo} datos=${datos[ruta]} barra=${barra} guardado=${this.guardado.por?.[ruta]}
+    return html`<${Planeador} key=${ruta} carrera=${carrera} periodo=${periodo} datos=${datos[ruta]} libre=${this.libre} traerLibre=${this.traerLibre} barra=${barra} guardado=${this.guardado.por?.[ruta]}
       guardar=${(estado) => { this.guardado.por = { ...this.guardado.por, [ruta]: estado }; escribir(this.guardado); }} />`;
   }
 }
 
-const caja = document.getElementById('horario');
-caja.textContent = '';
-render(html`<${App} />`, caja);
+// La pantalla de elegir ya viene escrita en la página (horario.astro): se aprovecha tal cual, salvo que toque ir directo a una carrera
+if (raiz.classList.contains('directo')) { caja.textContent = ''; render(html`<${App} />`, caja); raiz.classList.remove('directo'); } else hydrate(html`<${App} />`, caja);

@@ -32,10 +32,10 @@ const PASOS = [
         <MesaCarreras />
       </div>
       <ul class="tarjetas" data-rvs>
-        {CARRERAS.map((c) => (
+        {CARRERAS.map((c, i) => (
           <li>
             <article class="tj" style={`--fo:${c.fondo};--ac:${c.acento}`}>
-              <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" /></div>
+              <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" loading={i < 6 ? undefined : 'lazy'} /></div>
               <div class="tj__t">
                 <h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p>
                 {c.url
