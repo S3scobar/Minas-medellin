@@ -23,6 +23,9 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - Ícono de la pestaña del navegador: la M va sin fondo y centrada.
 - Carreras, «Si quieres entrar a Minas»: al abrir una pregunta se cierra la anterior, y cada una tiene un ícono distinto.
 - Carreras: nuevo orden de las doce.
+- Calculadora PAPA: resultado en filas a lo alto del recuadro y «Restablecer ejemplo» junto al título de las materias.
+- ¿Coroné?: sin el pingüino ni el recuadro de la derecha; el resultado sale debajo de «Calcular».
+- Rutas: «Entre campus» y «Al metro» son pestañas dentro del panel de la próxima salida.
 - Rutas: el texto de arriba ocupa el ancho del título y el bus queda alineado con él.
 - Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 

@@ -4,55 +4,10 @@ import { notaQueFalta } from '../calculos.js';
 (() => {
   const $ = (s) => document.querySelector(s);
   const CLAVE = 'minas.corone';
+  const MINIMA = 3; // nota para ganar en pregrado
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const filas = $('#corone-filas');
-  const salida = $('#corone-salida');
-
-  /* ---------- Pingüino propio en pixel art (16 × 18). Cada letra es un color. ---------- */
-  const COLORES = { K: '#434a54', k: '#5b636e', W: '#ffffff', E: '#2f353d', e: '#ffffff', A: '#ff8a3d', S: '#e39a00', s: '#ffb612', F: '#ff8a3d', H: '#ffb612', y: '#fff3cf' };
-  const BASE = [
-    '......HyyH......',
-    '....HHyyHHHH....',
-    '..HHHHHHHHHHHH..',
-    '...KKWWKKWWKK...',
-    '..KKWEeKKEeWKK..',
-    '..KKWWWAAWWWKK..',
-    '..KKKWWAAWWKKK..',
-    '..SSSSSSSSSSSS..',
-    '.KKSsWWWWWWWWKK.',
-    '.KKKSWWWWWWWWKK.',
-    'KK.KWWWWWWWWK.KK',
-    'K..KWWWWWWWWK..K',
-    '...KWWWWWWWWK...',
-    '...KkWWWWWWkK...',
-    '....KKKKKKKK....',
-    '...FFF....FFF...',
-  ];
-  // Accesorios según el resultado (se dibujan encima)
-  const EXTRAS = {
-    gafas: { color: { G: '#020812', g: '#8fd2ff' }, filas: { 4: '...GGgG.GGgG....', 3: '...GGGGGGGGGG...' } },
-    banda: { color: { R: '#ff4d6d', r: '#ffb3c1' }, filas: { 1: '...RRRRRRRRRR...', 2: '..rRRRRRRRRRRr..' } },
-    gorro: { color: { P: '#f7b61a', p: '#2fa8ff' }, filas: { '-2': '.......P........', '-1': '......pPp.......', 0: '.....PPpPP......' } },
-    sudor: { color: { D: '#8fd2ff' }, filas: { 2: '.............D..', 3: '..............D.' } },
-    lagrima: { color: { T: '#8fd2ff' }, filas: { 5: '....T...........', 6: '....T...........' } },
-  };
-
-  function dibujarPinguino(accesorio) {
-    const svg = $('#corone-pinguino');
-    const capas = [];
-    const pintar = (fila, y, colores, clase = '') => [...fila].forEach((c, x) => {
-      if (colores[c]) capas.push(`<rect class="${clase}" x="${x}" y="${y + 2}" width="1.02" height="1.02" fill="${colores[c]}"/>`);
-    });
-    BASE.forEach((f, y) => pintar(f, y, COLORES));
-    const extra = EXTRAS[accesorio];
-    if (extra) {
-      capas.push(`<g class="corone__accesorio corone__accesorio--${accesorio}">`);
-      Object.entries(extra.filas).forEach(([y, f]) => pintar(f, Number(y), extra.color));
-      capas.push('</g>');
-    }
-    svg.setAttribute('viewBox', '0 0 16 20');
-    svg.innerHTML = capas.join('');
-  }
+  const res = $('#corone-res');
 
   /* ---------- Filas ---------- */
   const leerNumero = (v) => {
@@ -102,17 +57,14 @@ import { notaQueFalta } from '../calculos.js';
       if (!malPct && !malNota && pct !== null && nota !== null) { peso += pct; acumulado += nota * pct / 100; }
     });
     if (peso > 100.0001) error ||= `Los porcentajes suman ${redondear(peso, 1)} %: no pueden pasar de 100 %.`;
-    const minima = leerNumero($('#corone-minima').value);
-    const malMinima = minima === null || !Number.isFinite(minima) || minima <= 0 || minima > 5;
-    $('#corone-minima').toggleAttribute('aria-invalid', malMinima);
-    if (malMinima) error ||= 'La nota para ganar debe estar entre 0.1 y 5.0.';
 
     $('#corone-evaluado').textContent = `${redondear(peso, 1)} %`;
     $('#corone-acumulado').textContent = acumulado.toFixed(2);
     $('#corone-falta').textContent = `${redondear(Math.max(0, 100 - peso), 1)} %`;
     $('#corone-medidor').style.transform = `scaleX(${Math.min(peso, 100) / 100})`;
+    res.hidden = true;
     guardar();
-    return { peso, acumulado, minima, error };
+    return { peso, acumulado, error };
   }
 
   const redondear = (n, d) => Number(n.toFixed(d)).toLocaleString('es-CO', { maximumFractionDigits: d });
@@ -121,37 +73,25 @@ import { notaQueFalta } from '../calculos.js';
   // La definitiva se aproxima a un decimal: 2.95 cuenta como 3.0
   const aproximar = (n) => Math.round(n * 10 + 1e-9) / 10;
 
-  function resultado({ peso, acumulado, minima }) {
+  function resultado({ peso, acumulado }) {
     const falta = 100 - peso;
     if (falta < 0.0001) {
       const final = aproximar(acumulado);
-      return final >= minima - 1e-9
-        ? { estado: 'fiesta', accesorio: 'gorro', nota: `Final: ${final.toFixed(1)}`, texto: `¡Coronaste! Ya tienes el 100 % evaluado: ${acumulado.toFixed(2)} se aproxima a ${final.toFixed(1)}.` }
-        : { estado: 'triste', accesorio: 'lagrima', nota: `Final: ${final.toFixed(1)}`, texto: `Con todo evaluado (${acumulado.toFixed(2)}) quedas por debajo de ${minima.toFixed(1)}. Habla con tu docente sobre tus opciones.` };
+      return final >= MINIMA - 1e-9
+        ? { estado: 'bien', nota: `Final: ${final.toFixed(1)}`, texto: `¡Coronaste! Ya tienes el 100 % evaluado: ${acumulado.toFixed(2)} se aproxima a ${final.toFixed(1)}.` }
+        : { estado: 'triste', nota: `Final: ${final.toFixed(1)}`, texto: `Con todo evaluado (${acumulado.toFixed(2)}) quedas por debajo de ${MINIMA.toFixed(1)}. Habla con tu docente sobre tus opciones.` };
     }
-    const n = notaQueFalta({ peso, acumulado, minima });
+    const n = notaQueFalta({ peso, acumulado, minima: MINIMA });
     const enFalta = `en el ${redondear(falta, 1)} % que falta`;
     const queda = `Te queda el ${redondear(falta, 1)} %.`;
-    if (n <= 0) return { estado: 'fiesta', accesorio: 'gorro', nota: '¡Ya coronaste!', texto: `Aunque saques 0.0 ${enFalta}, pasas. Igual preséntate: suma.` };
-    if (n <= 2) return { estado: 'esfuerzo', accesorio: 'sudor', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Un último esfuerzo y coronas: no lo dejes ir.` };
-    if (n < 4) return { estado: 'crack', accesorio: 'gafas', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Ese reto no es nada para ti.` };
-    if (n <= 5) return { estado: 'leyenda', accesorio: 'banda', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Modo leyenda activado: toca darlo todo.` };
-    return { estado: 'triste', accesorio: 'lagrima', nota: `Necesitarías ${n.toFixed(1)}`, texto: `Ni con 5.0 ${enFalta} alcanza. Habla con tu docente o revisa las fechas de cancelación.` };
+    if (n <= 0) return { estado: 'bien', nota: '¡Ya coronaste!', texto: `Aunque saques 0.0 ${enFalta}, pasas. Igual preséntate: suma.` };
+    if (n <= 2) return { estado: 'bien', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Un último esfuerzo y coronas: no lo dejes ir.` };
+    if (n < 4) return { estado: 'bien', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Ese reto no es nada para ti.` };
+    if (n <= 5) return { estado: 'bien', nota: `Necesitas ${n.toFixed(1)}`, texto: `${queda} Modo leyenda activado: toca darlo todo.` };
+    return { estado: 'triste', nota: `Necesitarías ${n.toFixed(1)}`, texto: `Ni con 5.0 ${enFalta} alcanza. Habla con tu docente o revisa las fechas de cancelación.` };
   }
 
-  // La cuenta aparece paso a paso antes de que hable el pingüino
-  function lineasCuenta(d, r) {
-    const terminos = datos().filter((x) => x.pct && x.nota !== null).map((x) => `${x.nota.toFixed(1)}×${+(x.pct / 100).toFixed(3)}`);
-    return [
-      `<span class="c-gris">Llevas</span> ${terminos.join(' + ') || '0'} = <b>${d.acumulado.toFixed(2)}</b>`,
-      100 - d.peso > 0.0001
-        ? `<span class="c-gris">Necesitas</span> (${(d.minima - 0.05).toFixed(2)} − ${d.acumulado.toFixed(2)}) / ${+((100 - d.peso) / 100).toFixed(3)}`
-        : `<span class="c-gris">Final</span> ${d.acumulado.toFixed(2)}, que se aproxima a <b>${aproximar(d.acumulado).toFixed(1)}</b>`,
-    ];
-  }
-
-  let corriendo = 0;
-  async function ejecutar(e) {
+  function ejecutar(e) {
     e?.preventDefault();
     const d = calcular();
     const err = $('#corone-error');
@@ -161,50 +101,17 @@ import { notaQueFalta } from '../calculos.js';
     if (d.error) { filas.querySelector('[aria-invalid]')?.focus(); return; }
 
     const r = resultado(d);
-    const turno = ++corriendo;
-    salida.dataset.estado = 'calculando';
-    salida.dataset.ani = '';
-    $('#corone-globo').classList.remove('is-visible');
-    const consola = $('#corone-consola');
-    const lineas = lineasCuenta(d, r);
-    consola.innerHTML = '';
-    for (const l of lineas) {
-      if (turno !== corriendo) return;
-      consola.innerHTML += `${l}\n`;
-      if (!reducir) await new Promise((ok) => setTimeout(ok, 160));
-    }
-    dibujarPinguino(r.accesorio);
     $('#corone-nota').textContent = r.nota;
     $('#corone-texto').textContent = r.texto;
-    salida.dataset.estado = r.estado;
-    void salida.offsetWidth;            // reinicia las animaciones CSS si se calcula dos veces seguidas
-    salida.dataset.ani = 'on';
-    $('#corone-globo').classList.add('is-visible');
-    lluvia(r.estado);
-    if (matchMedia('(max-width: 900px)').matches) salida.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
-  }
-
-  // Partículas: bits que caen (fiesta), chispas que suben (leyenda), ráfaga de carga (esfuerzo)
-  function lluvia(estado) {
-    const caja = $('#corone-chispas');
-    caja.innerHTML = '';
-    if (reducir || !['fiesta', 'leyenda', 'esfuerzo', 'crack'].includes(estado)) return;
-    const simbolos = { fiesta: ['★', '5.0', '★', '✦'], leyenda: ['★', '◆', '⚡', '★'], esfuerzo: ['+1', '+', '+1', '+'], crack: ['✓', '★', '✓', '✦'] }[estado];
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('span');
-      s.textContent = simbolos[i % simbolos.length];
-      s.style.setProperty('--x', `${Math.random() * 100}%`);
-      s.style.setProperty('--d', `${(Math.random() * 0.6).toFixed(2)}s`);
-      s.style.setProperty('--r', `${Math.round(Math.random() * 60 - 30)}deg`);
-      caja.append(s);
-    }
+    res.dataset.estado = r.estado;
+    res.hidden = false;
+    res.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   /* ---------- Guardar en este navegador ---------- */
   function guardar() {
     try {
       localStorage.setItem(CLAVE, JSON.stringify({
-        minima: $('#corone-minima').value,
         filas: [...filas.children].map((li) => [li.querySelector('[data-pct]').value, li.querySelector('[data-nota]').value]),
       }));
     } catch { /* modo privado */ }
@@ -214,7 +121,6 @@ import { notaQueFalta } from '../calculos.js';
     try { g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { /* nada */ }
     const lista = g?.filas?.length ? g.filas : [['', ''], ['', ''], ['', '']];
     lista.forEach(([p, n]) => filas.append(fila(p, n)));
-    if (g?.minima) $('#corone-minima').value = g.minima;
     numerar();
     calcular();
   }
@@ -245,6 +151,5 @@ import { notaQueFalta } from '../calculos.js';
     }
   });
 
-  dibujarPinguino(null);
   cargar();
 })();

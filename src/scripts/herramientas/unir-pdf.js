@@ -299,4 +299,3 @@ nombre.addEventListener('input', limpiarSalida);
 nombre.addEventListener('blur', () => { nombre.value = limpiarNombre(nombre.value); });
 
 pintarLista();
-linea('Listo. Los archivos no salen de este dispositivo.', 'dim');

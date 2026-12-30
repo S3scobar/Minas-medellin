@@ -21,7 +21,6 @@ function pintar() {
   poner('#salida-falta', v.falta);
   poner('#salida-detalle', v.detalle);
   $('#salida-ahora').hidden = estado.hora === null;
-  $('#rutas-aviso').hidden = !v.terminado;
 
   SELECTORES.forEach((s) => elegir(s, estado[s.dataset.seg]));
   $$('[data-ver]').forEach((n) => { n.hidden = n.dataset.ver !== estado.modo; });
