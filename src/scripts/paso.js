@@ -1,4 +1,6 @@
 // Al ir a la web de una carrera, su tarjeta crece hasta llenar la pantalla y ahí mismo se abre la web.
+import { logo } from '../data/tiras.js';
+
 const paso = document.getElementById('paso');
 const [amarilla, media, final] = paso.querySelectorAll('[data-capa]');
 const saludo = paso.querySelector('[data-saludo]');
@@ -11,7 +13,8 @@ document.addEventListener('click', (e) => {
 
   const { carrera, nombre, colores } = enlace.dataset, [acento, fondo] = colores.split(',');
   amarilla.style.background = 'var(--ama)'; media.style.background = acento; final.style.background = fondo;
-  saludo.querySelector('img').src = `/img/logo-${carrera}.webp`;
+  const sello = logo(carrera), img = saludo.querySelector('img');
+  img.src = sello.src; img.style = sello.style;
   saludo.querySelector('b').textContent = nombre;
   paso.hidden = false;
 

@@ -58,6 +58,18 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 - Ícono de la pestaña del navegador: la M va sin fondo y centrada.
 - Carreras, «Si quieres entrar a Minas»: al abrir una pregunta se cierra la anterior, y cada una tiene un ícono distinto.
 - Carreras: nuevo orden de las doce.
+- Pie de página: en el celular, el logo de Minas y el texto van centrados.
+- Primera visita más liviana: fotos al tamaño en que se ven, logos y galería agrupados en pocas imágenes, y el estilo dentro de cada página.
+- Tras un despliegue solo se vuelve a pedir lo que cambió: `/version.json` trae la huella de cada archivo y se consulta máximo cada 3 horas, o al recargar.
+- Herramientas PDF: la librería se descarga al usarla y no al abrir la tarjeta.
+- Vercel no compila si el cambio no toca la web (pruebas, documentación).
+- Herramientas: las cuatro tarjetas tienen el mismo botón «Abrir».
+- Información, «Convenios»: cada uno sale con el logo de su marca.
+- Calculadora PAPA: resultado en filas a lo alto del recuadro y «Restablecer ejemplo» junto al título de las materias.
+- ¿Coroné?: sin el pingüino ni el recuadro de la derecha; el resultado sale debajo de «Calcular».
+- Herramientas PDF: unir PDF, pasar imágenes a PDF y sacar un PDF como imágenes quedan en una sola tarjeta con tres modos. Los enlaces anteriores la siguen abriendo.
+- «Cuadra tu horario»: sin los comentarios de «jarvis» y con los colores de la web. El aviso sale solo si hay algo que deshacer o elegir, o si se mezclan semestres.
+- Rutas: «Entre campus» y «Al metro» son pestañas dentro del panel de la próxima salida.
 - Rutas: el texto de arriba ocupa el ancho del título y el bus queda alineado con él.
 - Logos de las carreras sin el aro de texto y con el dibujo hasta el borde. Mecánica, Geológica, Petróleos, Minas, Civil y Control tienen logo nuevo (originales en `tools/logos`).
 

@@ -317,20 +317,6 @@
   .seg button:active {
     transform: scale(0.97);
   }
-  .seg--modo {
-    width: min(100%, 460px);
-    margin-top: 28px;
-    background: #fff;
-    box-shadow: 0 0 0 1px var(--linea);
-  }
-  .seg--modo button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 52px;
-    font-size: 17px;
-  }
   .eti {
     font-weight: 600;
     font-size: 15.5px;
@@ -558,6 +544,8 @@
     }
     .pie__in {
       grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
     }
     .barra {
       top: 10px;
@@ -633,13 +621,6 @@
     }
     .pagina {
       padding: 96px 0 72px;
-    }
-    .seg--modo {
-      margin-top: 18px;
-    }
-    .seg--modo button {
-      min-height: 46px;
-      font-size: 16px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

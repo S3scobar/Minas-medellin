@@ -3,6 +3,9 @@ import Tema from './Tema.astro';
 import Icono from '../Icono.astro';
 import Selector from '../Selector.astro';
 import convenios from '../../data/convenios.json';
+// Los logos van dentro de la página, como imagen aparte cada uno para que no se mezclen sus degradados: así no se piden ocho archivos
+const marcas = import.meta.glob('../../iconos/marcas/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const marca = (nombre: string) => `data:image/svg+xml,${encodeURIComponent(marcas[`../../iconos/marcas/${nombre}.svg`].trim())}`;
 const TIPOS = [['convenio', 'De la UNAL', 'Se activan con tu correo institucional.'], ['beneficio', 'Estudiantes', 'Los da la empresa: no son convenios de la UNAL.'], ['auxilio', 'Auxilios', 'Apoyos de Bienestar Universitario.']];
 ---
 <Tema id="convenios" titulo="Convenios y beneficios" clave="Con tu correo @unal.edu.co *ya tienes* software y cursos gratis.">
@@ -14,7 +17,7 @@ const TIPOS = [['convenio', 'De la UNAL', 'Se activan con tu correo instituciona
         <div class="conv">
           {convenios.filter((c) => c.tipo === tipo).map((c) => (
             <details name="convenio">
-              <summary><span class="ic"><Icono nombre={c.icono} px={26} /></span><span><b>{c.nombre}</b>{c.resumen}</span><Icono nombre="plus" px={24} /></summary>
+              <summary>{c.logo ? <span class="ic ic--marca"><img src={marca(c.logo)} alt="" width="32" height="32" /></span> : <span class="ic"><Icono nombre={c.icono} px={26} /></span>}<span><b>{c.nombre}</b>{c.resumen}</span><Icono nombre="plus" px={24} /></summary>
               <div class="conv__d">
                 <ol>{c.pasos.map((p) => <li><b>{p.titulo}</b><p>{p.texto}</p></li>)}</ol>
                 <a class="boton" href={c.enlace.url}>Activar</a>

@@ -23,48 +23,34 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
           <a class="herr__enlace" href="/horario">
             <span class="ic"><Icono nombre="calendar-days" px={26} /></span>
             <div class="herr__t"><h2>Cuadra tu horario</h2><p>Arma tu semana sin choques con los grupos y cupos del SIA. Para las carreras de la Facultad de Minas.</p></div>
-            <span class="herr__b" aria-hidden="true"><span>Abrir</span></span>
+            <span class="herr__b" aria-hidden="true"><span class="si">Abrir</span><Icono nombre="plus" px={20} /></span>
           </a>
         </div>
         <Herramienta id="corone" nombre="¿Coroné?" texto="Calcula qué nota necesitas en lo que falta para ganar la materia." icono="gauge"
           aviso="La definitiva se aproxima a un decimal (2.95 cuenta como 3.0) y la nota que te mostramos está redondeada hacia arriba para que no te quedes corto. Es una guía: la oficial la define tu docente según el programa de la asignatura.">
-          <div class="dos">
-            <form class="panel corone__editor" id="corone-form" novalidate>
-              <div class="corone__cabecera" aria-hidden="true">
-                <span>#</span><span>Porcentaje</span><span>Nota</span><span></span>
-              </div>
-              <ol class="corone__filas" id="corone-filas"></ol>
-              <button class="mas" id="corone-agregar" type="button"><Icono nombre="plus" px={18} />Agregar nota</button>
+          <form class="panel corone__editor" id="corone-form" novalidate>
+            <div class="corone__cabecera" aria-hidden="true">
+              <span>#</span><span>Porcentaje</span><span>Nota</span><span></span>
+            </div>
+            <ol class="corone__filas" id="corone-filas"></ol>
+            <button class="mas" id="corone-agregar" type="button"><Icono nombre="plus" px={18} />Agregar nota</button>
 
-              <div class="corone__medidor" aria-hidden="true"><div class="corone__medidor-relleno" id="corone-medidor"></div></div>
-              <dl class="corone__resumen">
-                <div><dt>Evaluado</dt><dd id="corone-evaluado">0 %</dd></div>
-                <div><dt>Acumulado</dt><dd id="corone-acumulado">0.00</dd></div>
-                <div><dt>Falta</dt><dd id="corone-falta">100 %</dd></div>
-              </dl>
+            <div class="corone__medidor" aria-hidden="true"><div class="corone__medidor-relleno" id="corone-medidor"></div></div>
+            <dl class="corone__resumen">
+              <div><dt>Evaluado</dt><dd id="corone-evaluado">0 %</dd></div>
+              <div><dt>Acumulado</dt><dd id="corone-acumulado">0.00</dd></div>
+              <div><dt>Falta</dt><dd id="corone-falta">100 %</dd></div>
+            </dl>
 
-              <label class="corone__minima">
-                <span>Para ganar necesito</span>
-                <input id="corone-minima" type="text" inputmode="decimal" value="3.0" autocomplete="off" aria-describedby="corone-minima-ayuda">
-                <small id="corone-minima-ayuda">En pregrado se gana con 3.0 (2.95 se aproxima a 3.0)</small>
-              </label>
-
-              <p class="corone__error" id="corone-error" role="alert" hidden></p>
-              <button class="boton" id="corone-calcular" type="submit">Calcular</button>
-            </form>
-            <section class="panel corone__salida" id="corone-salida" aria-labelledby="corone-salida-titulo" data-estado="espera">
-              <h3 class="solo-lector" id="corone-salida-titulo">Resultado</h3>
-              <pre class="corone__consola" id="corone-consola" aria-hidden="true"></pre>
-              <div class="corone__escena" aria-hidden="true">
-                <div class="corone__chispas" id="corone-chispas"></div>
-                <svg class="corone__pinguino" id="corone-pinguino" viewBox="0 0 16 20" shape-rendering="crispEdges"></svg>
+            <p class="corone__error" id="corone-error" role="alert" hidden></p>
+            <button class="boton" id="corone-calcular" type="submit">Calcular</button>
+            <div id="corone-salida" aria-live="polite">
+              <div class="corone__res" id="corone-res" hidden>
+                <p class="corone__res-nota" id="corone-nota"></p>
+                <p id="corone-texto"></p>
               </div>
-              <div class="corone__globo" id="corone-globo" aria-live="polite">
-                <p class="corone__globo-nota" id="corone-nota"></p>
-                <p class="corone__globo-texto" id="corone-texto">Llena tus notas y dale a <b>Calcular</b>.</p>
-              </div>
-            </section>
-          </div>
+            </div>
+          </form>
         </Herramienta>
         <Herramienta id="papa" nombre="Calculadora PAPA" texto="Proyecta cómo quedará tu PAPA con las notas de este semestre." icono="calculator"
           aviso="Es una proyección con las notas que escribas. El PAPA oficial lo calcula la Universidad.">
@@ -82,13 +68,13 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
                   <small>Sin contar este semestre</small>
                 </label>
               </div>
-              <h3 class="papa__subtitulo">Materias de este semestre</h3>
-              <p class="papa__ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos.</p>
-              <ol class="papa__lista" id="papa-lista" aria-label="Materias del semestre"></ol>
-              <div class="papa__acciones">
-                <button class="mas" id="papa-agregar" type="button"><Icono nombre="plus" px={18} />Agregar asignatura</button>
+              <div class="papa__cab">
+                <h3 class="papa__subtitulo">Materias de este semestre</h3>
                 <button class="enlace" id="papa-reset" type="button">Restablecer ejemplo</button>
+                <p class="papa__ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos.</p>
               </div>
+              <ol class="papa__lista" id="papa-lista" aria-label="Materias del semestre"></ol>
+              <button class="mas" id="papa-agregar" type="button"><Icono nombre="plus" px={18} />Agregar asignatura</button>
             </div>
 
             <div class="panel papa__salida">
@@ -106,21 +92,26 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
             </div>
           </div>
         </Herramienta>
-        <Herramienta id="unir-pdf" nombre="Unir PDF" texto="Junta varios PDF en uno, en el orden que quieras. No se sube nada." icono="files"
-          aviso="Los PDF con contraseña no se pueden unir: quítasela primero. Al cerrar o recargar la página los archivos se borran de la memoria.">
-          <div class="dos">
+        <Herramienta id="pdf" nombre="Herramientas PDF" texto="Une varios PDF, pasa fotos a PDF o saca cada página como imagen. No se sube nada." icono="files"
+          aviso="Los PDF con contraseña no sirven: quítasela primero. Las imágenes muy grandes se reducen a 4096 px por lado. Al cerrar o recargar la página los archivos se borran; solo se recuerdan tus opciones.">
+          <fieldset class="conv__modos">
+            <legend class="solo-lector">Qué quieres hacer</legend>
+            <label><input type="radio" name="pdf-modo" value="unir" checked><span>Unir PDF</span></label>
+            <label><input type="radio" name="pdf-modo" value="a-pdf"><span>Imagen a PDF</span></label>
+            <label><input type="radio" name="pdf-modo" value="a-img"><span>PDF a imagen</span></label>
+          </fieldset>
+          <div class="dos" data-vista="unir">
             <div class="panel">
-
               <label class="unir__zona" id="unir-zona">
                 <input class="solo-lector" id="unir-archivos" type="file" accept="application/pdf,.pdf" multiple>
                 <Icono nombre="upload" px={34} />
                 <span class="unir__zona-titulo">Arrastra tus PDF aquí</span>
                 <span class="unir__zona-sub">o <u>elige archivos</u> · hasta 30, máx. 30 MB cada uno</span>
               </label>
-
               <ol class="unir__lista" id="unir-lista" aria-label="PDF en orden de unión"></ol>
               <p class="unir__vacio" id="unir-vacio">Aún no hay archivos. El orden de la lista es el orden del PDF final.</p>
-
+            </div>
+            <div class="panel">
               <div class="unir__acciones">
                 <label class="unir__nombre">
                   <span>Nombre del archivo</span>
@@ -128,54 +119,26 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
                 </label>
                 <button class="boton" id="unir-boton" type="button" disabled><span id="unir-boton-texto">Unir PDF</span></button>
               </div>
-            </div>
-
-            <div class="panel panel--der">
-              <div class="unir__registro" id="unir-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta">
-              </div>
               <progress class="unir__progreso" id="unir-progreso" max="100" value="0" hidden>0 %</progress>
               <a class="unir__descargar" id="unir-descargar" hidden download>
                 <Icono nombre="download" px={22} />
                 <span>Descargar <b id="unir-descargar-nombre"></b></span>
               </a>
-              <ul class="unir__garantias">
-                <li><Icono nombre="lock" px={20} />Tus archivos nunca salen de tu dispositivo</li>
-                <li><Icono nombre="shield-check" px={20} />Solo acepta PDF reales: se revisa el archivo por dentro, no el nombre</li>
-                <li><Icono nombre="trash-2" px={20} />Quita scripts y adjuntos ocultos del PDF final</li>
-              </ul>
+              <div class="unir__registro" id="unir-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta"></div>
             </div>
           </div>
-          <dialog class="unir__dialogo" id="unir-dialogo" aria-labelledby="unir-dialogo-titulo">
-            <div class="unir__dialogo-cuerpo">
-              <svg class="unir__escena" id="unir-escena" aria-hidden="true"></svg>
-              <h3 class="unir__dialogo-titulo" id="unir-dialogo-titulo">Uniendo tus PDF…</h3>
-              <p class="unir__dialogo-paso" id="unir-dialogo-paso" role="status"><span id="unir-dialogo-texto">preparando</span></p>
-              <div class="unir__dialogo-barra" aria-hidden="true"><div id="unir-dialogo-relleno"></div></div>
-              <p class="unir__dialogo-nota">Todo pasa en tu dispositivo. No cierres la pestaña.</p>
-            </div>
-          </dialog>
-        </Herramienta>
-        <Herramienta id="imagen-pdf" nombre="Imagen a PDF y al revés" texto="Convierte fotos en un PDF o saca cada página de un PDF como imagen. No se sube nada." icono="image"
-          aviso="Los PDF con contraseña no se pueden convertir: quítasela primero. Las imágenes muy grandes se reducen a 4096 px por lado. Al cerrar o recargar la página los archivos se borran; solo se recuerdan tus opciones.">
-          <fieldset class="conv__modos">
-            <legend class="solo-lector">Tipo de conversión</legend>
-            <label><input type="radio" name="conv-modo" value="a-pdf" checked><span>Imagen a PDF</span></label>
-            <label><input type="radio" name="conv-modo" value="a-img"><span>PDF a imagen</span></label>
-          </fieldset>
-
-          <div class="dos">
+          <div class="dos" data-vista="convertir" hidden>
             <div class="panel">
-
               <label class="unir__zona" id="conv-zona">
                 <input class="solo-lector" id="conv-archivos" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
                 <Icono nombre="upload" px={34} />
                 <span class="unir__zona-titulo" id="conv-zona-titulo">Arrastra tus imágenes aquí</span>
                 <span class="unir__zona-sub" id="conv-zona-sub">o <u>elige imágenes</u> · JPG, PNG o WebP · hasta 30, máx. 30 MB cada una</span>
               </label>
-
               <ol class="unir__lista" id="conv-lista" aria-label="Archivos a convertir"></ol>
               <p class="unir__vacio" id="conv-vacio">Aún no hay imágenes. Cada imagen será una página, en el orden de la lista.</p>
-
+            </div>
+            <div class="panel">
               <div class="unir__acciones">
                 <div class="conv__opciones" data-para="a-pdf">
                   <label class="unir__nombre">
@@ -217,24 +180,29 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
                 </label>
                 <button class="boton" id="conv-boton" type="button" disabled><span id="conv-boton-texto">Crear PDF</span></button>
               </div>
-            </div>
-
-            <div class="panel panel--der">
-              <div class="unir__registro" id="conv-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta">
-              </div>
               <progress class="unir__progreso" id="conv-progreso" max="100" value="0" hidden>0 %</progress>
               <a class="unir__descargar" id="conv-descargar" hidden download>
                 <Icono nombre="download" px={22} />
                 <span>Descargar <b id="conv-descargar-nombre"></b></span>
               </a>
               <div class="conv__galeria" id="conv-galeria" hidden aria-label="Páginas convertidas"></div>
-              <ul class="unir__garantias">
-                <li><Icono nombre="lock" px={20} />Tus archivos nunca salen de tu dispositivo</li>
-                <li><Icono nombre="shield-check" px={20} />Revisa el archivo por dentro: solo acepta imágenes y PDF reales</li>
-                <li><Icono nombre="map-pin" px={20} />Quita los datos ocultos de tus fotos (ubicación y cámara)</li>
-              </ul>
+              <div class="unir__registro" id="conv-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta"></div>
             </div>
           </div>
+          <ul class="unir__garantias">
+            <li><Icono nombre="lock" px={20} />Tus archivos nunca salen de tu dispositivo</li>
+            <li><Icono nombre="shield-check" px={20} />Revisa cada archivo por dentro: solo acepta PDF e imágenes reales</li>
+            <li><Icono nombre="trash-2" px={20} />Quita scripts, adjuntos y datos ocultos, como la ubicación de tus fotos</li>
+          </ul>
+          <dialog class="unir__dialogo" id="unir-dialogo" aria-labelledby="unir-dialogo-titulo">
+            <div class="unir__dialogo-cuerpo">
+              <svg class="unir__escena" id="unir-escena" aria-hidden="true"></svg>
+              <h3 class="unir__dialogo-titulo" id="unir-dialogo-titulo">Uniendo tus PDF…</h3>
+              <p class="unir__dialogo-paso" id="unir-dialogo-paso" role="status"><span id="unir-dialogo-texto">preparando</span></p>
+              <div class="unir__dialogo-barra" aria-hidden="true"><div id="unir-dialogo-relleno"></div></div>
+              <p class="unir__dialogo-nota">Todo pasa en tu dispositivo. No cierres la pestaña.</p>
+            </div>
+          </dialog>
           <dialog class="unir__dialogo" id="conv-dialogo" aria-labelledby="conv-dialogo-titulo">
             <div class="unir__dialogo-cuerpo">
               <svg class="unir__escena conv__escena" id="conv-escena" aria-hidden="true"></svg>
@@ -253,8 +221,7 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
     const cargar: Record<string, () => Promise<unknown>> = {
       corone: () => import('../scripts/herramientas/corone.js'),
       papa: () => import('../scripts/herramientas/papa.js'),
-      'unir-pdf': () => import('../scripts/herramientas/unir-pdf.js'),
-      'imagen-pdf': () => import('../scripts/herramientas/imagen-pdf.js'),
+      pdf: () => import('../scripts/herramientas/pdf.js'),
     };
     const cargadas = new Set<string>();
     const tarjetas = [...document.querySelectorAll<HTMLDetailsElement>('.herr')];
@@ -270,8 +237,11 @@ import MesaHerramientas from '../components/MesaHerramientas.astro';
     tarjetas.forEach((d) => d.addEventListener('toggle', () => alAbrir(d)));
     // Los enlaces directos (/herramientas#papa) abren su tarjeta
     function desdeHash() {
-      const d = tarjetas.find((t) => `#${t.id}` === location.hash);
-      if (d) d.open = true;
+      const vieja = ['#unir-pdf', '#imagen-pdf'].includes(location.hash);   // antes eran dos tarjetas
+      const d = tarjetas.find((t) => t.id && `#${t.id}` === (vieja ? '#pdf' : location.hash));
+      if (!d) return;
+      d.open = true;
+      if (vieja) d.scrollIntoView();
     }
     addEventListener('hashchange', desdeHash);
     desdeHash();

@@ -11,7 +11,6 @@ export const rango = (i, f) => hora(i) + '–' + hora(f);
 export const une = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]);
 export const cuantas = (x) => (x === 1 ? '1 hora' : hora(x).replace(':30', ',5') + ' horas');
 export const campus = (a) => (!a || /^virtual/i.test(a) ? null : /^M/i.test(a) ? 'Robledo' : /^0[34]-/.test(a) ? 'El Río' : 'El Volador');
-export const mayus = (s) => s[0].toUpperCase() + s.slice(1);
 export const topan = (a, b) => a.some(([d, i, f]) => b.some(([e, j, k]) => d === e && i < k && j < f));
 /* Hasta qué hora llega el tablero: 8 p. m., o más si alguna clase sale después (siempre en bloques de 2) */
 export const hastaQueHora = (grupos) => Math.max(20, ...grupos.flatMap((g) => g.h.map((x) => Math.ceil(x[2] / 2) * 2)));

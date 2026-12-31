@@ -27,7 +27,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $$('[data-panel] [data-n]').forEach((n) => contar(n));
     gsap.to('.portada__foto', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '[data-portada]', start: 'top top', end: 'bottom top', scrub: 1 } });
   }
-  $$('[data-px]').forEach((n) => gsap.fromTo(n, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: n.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+  $$('[data-px]').forEach((n) => gsap.fromTo(n, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: n.closest('section') ?? n.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
 
   // Solo se esconde lo que aún no se ve: nada visible parpadea al cargar
   const abajo = (n) => n.getBoundingClientRect().top > innerHeight * 0.92;

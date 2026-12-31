@@ -13,7 +13,6 @@
      · Un PDF real de hasta 30 MB y 50 páginas, sin contraseña.
      · Cada página sale como PNG o JPG; si son varias, se ofrecen sueltas y en un .zip.
    ============================================================= */
-import { PDFDocument } from 'pdf-lib';
 import { crearEscenaPintor } from './pinguino-pintor.js';
 import { crearZip } from './zip.js';
 
@@ -33,7 +32,7 @@ const OPCIONES = {
 };
 
 const $ = (s) => document.querySelector(s);
-const raiz = $('#imagen-pdf');
+const raiz = $('#pdf');
 const zona = $('#conv-zona');
 const entrada = $('#conv-archivos');
 const zonaTitulo = $('#conv-zona-titulo');
@@ -333,7 +332,6 @@ lista.addEventListener('click', (e) => {
 /* ---------- Modo y opciones ---------- */
 function aplicarModo() {
   const aPdf = pref.modo === 'a-pdf';
-  raiz.querySelectorAll('input[name="conv-modo"]').forEach((r) => { r.checked = r.value === pref.modo; });
   raiz.querySelectorAll('[data-para]').forEach((el) => { el.hidden = el.dataset.para !== pref.modo; });
   entrada.accept = aPdf ? 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp' : 'application/pdf,.pdf';
   entrada.multiple = aPdf;
@@ -346,13 +344,16 @@ function aplicarModo() {
   pintarLista();
 }
 
-raiz.querySelectorAll('input[name="conv-modo"]').forEach((r) => r.addEventListener('change', () => {
-  if (!r.checked || ocupado) return;
+// El modo «unir» no es de este archivo: lo atiende pdf.js
+const radios = [...raiz.querySelectorAll('input[name="pdf-modo"]')].filter((r) => OPCIONES.modo.includes(r.value));
+radios.forEach((r) => r.addEventListener('change', () => {
+  if (!r.checked || r.value === pref.modo) return;
+  if (ocupado) { radios.find((x) => x.value === pref.modo).checked = true; return; }   // no se cambia a mitad de un trabajo
+  registro.replaceChildren();
   pref.modo = r.value;
   guardarPref();
   limpiarSalida();
   aplicarModo();
-  linea(`Modo: ${pref.modo === 'a-pdf' ? 'imagen a PDF' : 'PDF a imagen'}`, 'dim');
 }));
 for (const [clave, campo] of Object.entries(campos)) {
   campo.value = pref[clave];
@@ -409,6 +410,7 @@ function ofrecer(blob, archivo) {
 
 /* ---------- Imagen a PDF ---------- */
 async function imagenesAPdf(titulo) {
+  const { PDFDocument } = await import('pdf-lib').catch(() => { throw new Rechazo('No se pudo cargar la herramienta: revisa tu conexión.'); }); // pesa: se pide solo al crear el PDF
   const salida = await PDFDocument.create();
   const margen = MARGENES[pref.margen];
   for (const [i, img] of imagenes.entries()) {
@@ -560,4 +562,3 @@ nombre.addEventListener('input', () => { nombres[pref.modo] = nombre.value; limp
 nombre.addEventListener('blur', () => { nombres[pref.modo] = nombre.value = limpiarNombre(nombre.value); });
 
 aplicarModo();
-linea('Listo. Los archivos no salen de este dispositivo.', 'dim');

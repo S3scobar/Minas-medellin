@@ -8,7 +8,7 @@ import { Paginas } from './paginas.js';
 import { descargar } from './descargar.js';
 import oferta from '../../data/horarios/oferta.json';
 
-const { DIAS, DM, HI, hora, rango, une, cuantas, mayus } = C;
+const { DIAS, DM, HI, hora, rango, une } = C;
 const SAL = 'cubic-bezier(.23,1,.32,1)', MOV = 'cubic-bezier(.77,0,.175,1)';
 const TIPO = {
   B: { c: 'fund', n: 'Fundamentación obligatoria', t: 'Obligatoria' }, O: { c: 'fund', n: 'Fundamentación optativa', t: 'Optativa' },
@@ -55,7 +55,6 @@ export class Planeador extends Component {
     const otras = C.abrir(datos).filter((m) => !this.POR[m.cod]);
     this.M = this.M.concat(otras); otras.forEach((m) => { this.POR[m.cod] = m; });
     this.nuevas = this.M.filter((m) => m.sem).map((m) => m.cod);
-    this.viejas = this.M.filter((m) => C.atrasada(m, oferta)).length;
   }
   async conLibre() {
     if (this.state.libre === 'lista' || this.state.libre === 'va') return;
@@ -277,44 +276,16 @@ export class Planeador extends Component {
     this.antes = this.rects(); a.nodo.style.transform = ''; this.setState({ lleva: null, mira: null });
   }
 
-  /* ---- Lo que dice Jarvis ---- */
-  habla(pares) {
-    const s = this.state, m = s.abierta && this.POR[s.abierta], n = pares.length;
-    if (s.mira) {
-      if (s.aviso && s.aviso.de === s.mira.cod + s.mira.g) return s.aviso;
-      const g = this.grupo(s.mira.cod, s.mira.g), t = this.topa(s.mira.cod, g);
-      if (t.length) return { txt: 'El grupo ' + g.id + ' choca con ' + this.corto(t[0].cod) + ', ' + DM[t[0].d].toLowerCase() + ' ' + rango(t[0].i, t[0].f) + '.' };
-      const a = C.medir(pares), b = C.medir(pares.filter((p) => p[0] !== s.mira.cod).concat([[s.mira.cod, g]]));
-      const pierde = a.libres.filter((d) => d && !b.libres.includes(d)), queda = b.libres.filter((d) => d), salto = b.saltos.find((x) => !a.saltos.some((y) => y.d === x.d && y.h === x.h));
-      if (!g.h.length) return { txt: 'Grupo ' + g.id + ': la hora se acuerda con el profe.' };
-      const bien = n && b.hueco < a.hueco ? 'te tapa ' + cuantas(a.hueco - b.hueco) + ' de hueco' : n && queda.length && !pierde.length ? DIAS[queda[queda.length - 1]].toLowerCase() + ' libre' : null;
-      const mal = n && pierde.length ? 'pierdes el ' + DIAS[pierde[0]].toLowerCase() + ' libre' : salto ? 'intercampus el ' + DIAS[salto.d].toLowerCase() : b.hueco > a.hueco ? 'te abre ' + cuantas(b.hueco - a.hueco) + ' de hueco' : null;
-      const q = bien && mal ? bien + ', pero ' + mal : bien || (salto && !pierde.length ? mal + ' sin tiempo entre clases' : mal) || 'no te abre huecos';
-      return { txt: 'Grupo ' + g.id + ': ' + q + '.' };
-    }
-    if (s.lleva) {
-      const c = s.lleva.split('#')[0], hay = this.POR[c].g.filter((g) => g.h.length && g.id !== Object.fromEntries(s.puestas)[c] && !this.topa(c, g).length).length;
-      return { txt: hay ? 'Suéltala en un hueco prendido.' : this.POR[c].g.length === 1 ? this.corto(c) + ' solo tiene este grupo.' : 'Los otros grupos chocan.' };
-    }
+  /* ---- Aviso: lo que se puede deshacer o contestar; si no hay nada, no sale ---- */
+  aviso(pares) {
+    const s = this.state;
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
-    if (s.aviso) return s.aviso;
+    // El de un choque es de una sola tarjeta: al mirar otra se esconde
+    if (s.aviso && !(s.aviso.de && s.mira && s.aviso.de !== s.mira.cod + s.mira.g)) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo.replace('-', '-\u2060')}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
-    if (m && !s.puestas.some((p) => p[0] === m.cod)) {
-      const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
-      if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
-      const b = van[0], dia = b.m.libres.filter((d) => d && van.some((v) => !v.m.libres.includes(d))).pop();
-      if (van.length === 1) return { txt: 'Solo te cabe el grupo ' + b.g.id + '.' };
-      if (dia) return { txt: 'El grupo ' + b.g.id + ' te deja el ' + DIAS[dia].toLowerCase() + ' libre.' };
-      if (van.some((v) => v.m.hueco > b.m.hueco)) return { txt: 'El grupo ' + b.g.id + ' es el que menos huecos deja.' };
-      return { txt: 'Te caben ' + van.length + ' grupos. Mira dónde caen.' };
-    }
     const sems = C.semestres(pares.map(([c]) => this.POR[c]), this.props.periodo);
     if (sems.length > 1) return { txt: 'Ojo: mezclas materias de ' + une(sems) + '.' };
-    const r = C.medir(pares);
-    if (r.saltos.length) { const x = r.saltos[0]; return { txt: 'Ojo el ' + DIAS[x.d].toLowerCase() + ' a las ' + hora(x.h) + ': de ' + x.de + ' a ' + x.a + '.' }; }
-    if (r.mayor) return { txt: 'Hueco de ' + cuantas(r.mayor.g) + ' el ' + DIAS[r.mayor.d].toLowerCase() + '.' };
-    return { txt: mayus(C.cuenta(r)) + '.' };
+    return null;
   }
 
   render({ carrera, datos }, s) {
@@ -412,7 +383,7 @@ export class Planeador extends Component {
     });
     const previas = miraG ? miraG.h.map(([d, i, f], n) => html`<div key=${n} class=${'previa k-' + POR[s.mira.cod].t} data-choca=${miraT.length > 0} style=${pone(d, i, f)}><span>${miraT.length ? 'Grupo ' + miraG.id : (cel ? (s.plegado ? suave(this.corto(s.mira.cod)) : MINI_DE(POR[s.mira.cod])) : null) || POR[s.mira.cod].n}</span></div>`) : [];
     const r = C.medir(pares), cr = s.puestas.reduce((a, [c]) => a + POR[c].cr, 0), porTipo = ORDEN.split('').map((t) => [t, s.puestas.reduce((a, [c]) => a + (POR[c].t === t ? POR[c].cr : 0), 0)]).filter((x) => x[1]);
-    const isla = this.habla(pares), f = s.filtro && s.filtro.split(',').map(Number);
+    const aviso = this.aviso(pares), f = s.filtro && s.filtro.split(',').map(Number);
     const vacio = !s.puestas.length && !s.mira && !opciones.length;
     const tipos = q || !{ fund: 1, disc: 1 }[s.comp] ? [] : Object.entries(TIPO).filter(([, t]) => t.c === s.comp);
 
@@ -510,14 +481,13 @@ export class Planeador extends Component {
             ${s.variantes.length > 1 && html`<button class="variantes__x" type="button" aria-label=${'Borrar la variante ' + LETRAS[s.v]} title=${'Borrar la variante ' + LETRAS[s.v]} onClick=${() => this.borra()}>${svg('basura')}</button>`}
           </div>
           </div>
-          <div class="isla" role="status" aria-live="polite">
-            <b>jarvis</b><p>${isla.txt}</p>
-            ${isla.pasos && html`
-              <button class="isla__p" type="button" aria-label="Anterior opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i - 1)}>Anterior</button>
-              <button class="isla__p" type="button" aria-label="Siguiente opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i + 1)}>Siguiente</button>`}
-            ${isla.accion && html`<button type="button" onClick=${isla.haz}>${isla.accion}</button>`}
-            ${isla.otra && html`<button type="button" onClick=${isla.hazOtra}>${isla.otra}</button>`}
-          </div>
+          <div class="aviso" role="status" aria-live="polite">${aviso && html`
+            <p>${aviso.txt}</p>
+            ${aviso.pasos && html`
+              <button type="button" aria-label="Anterior opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i - 1)}>Anterior</button>
+              <button type="button" aria-label="Siguiente opción" onClick=${() => this.acomoda(s.combos.criterio, s.combos.i + 1)}>Siguiente</button>`}
+            ${aviso.accion && html`<button type="button" onClick=${aviso.haz}>${aviso.accion}</button>`}
+            ${aviso.otra && html`<button type="button" onClick=${aviso.hazOtra}>${aviso.otra}</button>`}`}</div>
           <div class="acciones">
             <button class="accion" type="button" disabled=${!s.puestas.length} aria-expanded=${s.menu === 'a'} onClick=${() => this.setState({ menu: s.menu === 'a' ? null : 'a' })}>${svg('mezcla')}Acomodar</button>
             <button class="accion accion--p" type="button" disabled=${!s.puestas.length} aria-expanded=${s.menu === 's'} onClick=${() => this.setState({ menu: s.menu === 's' ? null : 's' })}>${svg('lista')}<span class="lar">Lista para el SIA</span><span class="breve">Lista</span></button>

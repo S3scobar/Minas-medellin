@@ -8,6 +8,7 @@ import MesaCarreras from '../components/MesaCarreras.astro';
 import Paso from '../components/Paso.astro';
 import Pregunta from '../components/Pregunta.astro';
 import { CARRERAS } from '../data/carreras.js';
+import { logo } from '../data/tiras.js';
 const ALFABETO = [...CARRERAS].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 const FACULTADES = [
   { nombre: 'Minas', aqui: true, carreras: ['Las doce de esta página'] },
@@ -35,7 +36,7 @@ const PASOS = [
         {CARRERAS.map((c, i) => (
           <li>
             <article class="tj" style={`--fo:${c.fondo};--ac:${c.acento}`}>
-              <div class="tj__l"><img src={`/img/logo-${c.id}.webp`} alt="" width="122" height="122" loading={i < 6 ? undefined : 'lazy'} /></div>
+              <div class="tj__l"><img {...logo(c.id)} alt="" width="122" height="122" loading={i < 6 ? undefined : 'lazy'} /></div>
               <div class="tj__t">
                 <h2><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</h2><p>{c.texto}</p>
                 {c.url
@@ -51,7 +52,7 @@ const PASOS = [
         <Pregunta icono="hard-hat" titulo="¿Qué carreras tiene la Facultad de Minas?" abierta>
           <p>Doce ingenierías, todas con <b>acreditación de alta calidad</b>.</p>
           <ul class="doce">
-            {ALFABETO.map((c) => <li><img src={`/img/logo-${c.id}.webp`} alt="" width="44" height="44" loading="lazy" /><span><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</span></li>)}
+            {ALFABETO.map((c) => <li><img {...logo(c.id)} alt="" width="44" height="44" loading="lazy" /><span><span class="solo-lector">Ingeniería {c.de && 'de '}</span>{c.nombre}</span></li>)}
           </ul>
         </Pregunta>
         <Pregunta icono="landmark" titulo="¿Hay más ingenierías en la UNAL Medellín?">
