@@ -12,8 +12,11 @@
    scripts, lanzadores y anotaciones con archivos o multimedia. Antes de ofrecerlo se vuelve
    a leer para confirmar que es un PDF válido con el número de páginas esperado.
    ============================================================= */
-import { PDFDocument, PDFName, PDFDict, PDFArray } from 'pdf-lib';
 import { crearEscena } from './pinguino-dev.js';
+
+// pdf-lib pesa: se pide con el primer archivo y no al abrir la tarjeta
+let PDFDocument, PDFName, PDFDict, PDFArray;
+async function cargarPdfLib() { ({ PDFDocument, PDFName, PDFDict, PDFArray } = await import('pdf-lib')); }
 
 const MB = 1024 * 1024;
 // Solo los mensajes de esta clase se muestran tal cual; cualquier otro error sale como uno genérico
@@ -84,6 +87,7 @@ async function validar(archivo) {
   if (inicio < 0 || !/^[12]\.$/.test(version)) throw new RechazoPdf('no es un PDF real (su contenido no empieza como PDF)');
   if (buscar(bytes, '%%EOF', bytes.length - 2048, bytes.length) < 0) throw new RechazoPdf('está incompleto o dañado (no tiene fin de PDF)');
 
+  await cargarPdfLib().catch(() => { throw new RechazoPdf('no se pudo cargar la herramienta: revisa tu conexión'); });
   let doc;
   try {
     doc = await PDFDocument.load(bytes, { updateMetadata: false, throwOnInvalidObject: false });
@@ -299,4 +303,3 @@ nombre.addEventListener('input', limpiarSalida);
 nombre.addEventListener('blur', () => { nombre.value = limpiarNombre(nombre.value); });
 
 pintarLista();
-linea('Listo. Los archivos no salen de este dispositivo.', 'dim');

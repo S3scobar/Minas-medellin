@@ -148,7 +148,7 @@
 .gratis {
   margin-top: 48px;
 }
-.gratis > img {
+.gratis img {
   display: block;
   width: 100%;
   height: 500px;
@@ -321,7 +321,7 @@ a.sello:active img {
   overflow: hidden;
   padding: 120px 0;
 }
-.contacto > img {
+.contacto picture img {
   position: absolute;
   inset: -8% 0;
   z-index: -1;
@@ -447,7 +447,7 @@ body:has(dialog[open]) .pista {
   .escenas__f {
     aspect-ratio: 3 / 2;
   }
-  .gratis > img {
+  .gratis img {
     height: auto;
     aspect-ratio: 4 / 3;
   }
@@ -565,8 +565,9 @@ body:has(dialog[open]) .pista {
   .portada {
     min-height: min(920px, 100svh);
   }
+  /* La foto del celular ya viene recortada (tools/imagenes.mjs) */
   .portada__foto img {
-    object-position: 33% 30%;
+    object-position: 50% 30%;
   }
   /* El panel queda justo encima del menú de abajo */
   .portada__in {
@@ -652,7 +653,7 @@ body:has(dialog[open]) .pista {
   .contacto {
     padding: 330px 0 14px;
   }
-  .contacto > img {
+  .contacto picture img {
     inset: 0;
     height: 100%;
     object-position: 62% 0;

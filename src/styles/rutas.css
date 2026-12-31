@@ -47,8 +47,8 @@
 .mapa {
   position: relative;
   isolation: isolate;
-  min-height: 500px;
-  margin-top: 18px;
+  min-height: 550px;
+  margin-top: 28px;
   border-radius: 32px;
   overflow: hidden;
   background: #e3e8e6;
@@ -187,11 +187,37 @@
   position: absolute;
   inset: 22px 22px 22px auto;
   width: 388px;
-  padding: 26px 28px;
+  padding: 10px 28px 26px;
   border-radius: 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+/* Pestañas del panel: la raya amarilla marca el tipo de viaje, y las pastillas quedan para elegir campus */
+.salida .seg--modo {
+  margin: 0 -28px 6px;
+  padding: 0 28px;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px rgba(67, 74, 84, 0.22);
+}
+.seg--modo .ind {
+  inset: auto auto 0 28px;
+  width: calc((100% - 56px) / var(--n));
+  height: 4px;
+}
+.salida .seg--modo button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  font-size: 17px;
+  color: var(--piz);
+}
+.salida .seg--modo [aria-pressed='true'] {
+  color: var(--car);
+  font-weight: 700;
 }
 .opciones {
   display: grid;
@@ -428,6 +454,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Con espacio, El Volador va hacia la derecha para no tapar el bus cuando llega */
+@media (min-width: 601px) and (max-width: 980px), (min-width: 1061px) {
+  .mapa:not([data-vista='metro']) .campus--reves {
+    flex-direction: row;
+    padding: 0 18px 0 12px;
+    transform: translate(-22px, -50%);
+  }
+}
 @media (max-width: 600px) {
   .pagina__cab .aviso {
     font-size: 15px;
@@ -439,7 +473,7 @@
     font-size: 15.5px;
   }
   .mapa {
-    margin-top: 12px;
+    margin-top: 18px;
   }
   .mapa__d {
     padding-bottom: 46px;
@@ -475,8 +509,16 @@
   .salida {
     gap: 12px;
     margin: -46px 8px 0;
-    padding: 16px 18px;
+    padding: 6px 18px 16px;
     border-radius: 24px;
+  }
+  .salida .seg--modo {
+    margin: 0 -18px 4px;
+    padding: 0 18px;
+  }
+  .seg--modo .ind {
+    left: 18px;
+    width: calc((100% - 36px) / var(--n));
   }
   .cuando {
     gap: 0 12px;

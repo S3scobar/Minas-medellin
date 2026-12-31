@@ -1,4 +1,5 @@
 // Para agregar una carrera: id, nombre, colores, texto, url y su logo en public/img/logo-<id>.webp. Sin url, la tarjeta muestra «Pronto».
+// Al cambiar un logo o el orden: node tools/imagenes.mjs
 // «de»: se dice «Ingeniería de Control», pero «Ingeniería Civil»
 export const completo = (c) => `Ingeniería ${c.de ? 'de ' : ''}${c.nombre}`;
 

@@ -1,4 +1,5 @@
 // Fotos de la galería del inicio (public/img). Las «g-» son de la Facultad de Minas; las «s-», de la Semana de Sistemas.
+// Al cambiar una foto o el orden: node tools/imagenes.mjs
 export const FOTOS = [
   { archivo: 's-grupo', ancho: 1080, alto: 810, texto: 'Estudiantes en las escaleras de la entrada, bajo los banderines' },
   { archivo: 'g-escalas', ancho: 640, alto: 480, texto: 'Camino a clase por las escalas del bloque M3' },

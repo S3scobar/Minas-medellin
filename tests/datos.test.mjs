@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { CARRERAS } from '../src/data/carreras.js';
 import { FOTOS } from '../src/data/fotos.js';
+import { foto, foto2, logo, pantalla } from '../src/data/tiras.js';
 
 const raiz = new URL('../', import.meta.url);
 const existe = (ruta) => existsSync(new URL(`public${ruta}`, raiz));
@@ -12,9 +14,19 @@ test('cada carrera y cada foto tiene su imagen', () => {
   for (const f of FOTOS) assert.ok(existe(`/img/${f.archivo}.webp`), f.archivo);
 });
 
+// Si falla: node tools/imagenes.mjs
+test('cada logo y cada foto está en su tira', () => {
+  for (const c of CARRERAS) assert.match(logo(c.id).style, /object-position:[\d.]+%/, c.id);
+  FOTOS.forEach((f, i) => assert.match((i < 8 ? foto : foto2)(f.archivo).style, /object-position:[\d.]+%/, f.archivo));
+  for (const { src } of [logo('civil'), pantalla('rutas'), foto(FOTOS[0].archivo), foto2(FOTOS[8].archivo)]) {
+    const [ruta, v] = src.split('?v=');
+    assert.equal(createHash('sha256').update(readFileSync(new URL(`public${ruta}`, raiz))).digest('hex').slice(0, 8), v, ruta);
+  }
+});
+
 test('las imágenes escritas en las páginas existen', () => {
   const paginas = readdirSync(new URL('src', raiz), { recursive: true }).map((f) => new URL(`src/${f.replaceAll('\\', '/')}`, raiz)).filter((f) => statSync(f).isFile() && /\.astro$/.test(f.pathname));
-  for (const p of paginas) for (const [, ruta] of readFileSync(p, 'utf8').matchAll(/"(\/img\/[\w.-]+)"/g)) assert.ok(existe(ruta), `${p.pathname}: ${ruta}`);
+  for (const p of paginas) for (const [, ruta] of readFileSync(p, 'utf8').matchAll(/"(\/img\/[\w./-]+)"/g)) assert.ok(existe(ruta), `${p.pathname}: ${ruta}`);
 });
 
 test('la app tiene sus íconos y sus accesos llevan a páginas que existen', () => {
