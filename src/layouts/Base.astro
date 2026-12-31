@@ -52,6 +52,8 @@ const datos = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="author" content={AUTORES.map((a) => a.nombre).join(', ')} />
     {indexar ? <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} /></> : <meta name="robots" content="noindex" />}
+    {/* Google no acepta el SVG: usa el PNG. Las direcciones no deben cambiar. */}
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
